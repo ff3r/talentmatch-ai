@@ -1,17 +1,15 @@
 -- ==============================================================================
--- SISTEMA: TALENTMATCH AI (talentmatch-ai-V2)
--- DESCRIPCION: Script DML de Inserción y Reinicio de Datos Semilla (Seeds)
--- MOTOR: MySQL 8.0+ / MariaDB 10.4+ (InnoDB, UTF-8 Multilingüe)
--- NOTA: Este script limpia las tablas y vuelve a insertar los datos correctamente en UTF-8.
+-- SISTEMA: TALENTMATCH
+-- DESCRIPCION: Script DML de Inserción de Datos Semilla
+-- MOTOR: MySQL 8.0+
 -- ==============================================================================
 
 USE talentmatch_db;
 
--- 1. Forzar codificación UTF-8 Multilingüe para tildes y caracteres especiales
 SET NAMES utf8mb4;
 SET CHARACTER SET utf8mb4;
 
--- 2. Limpieza de datos existentes (Reinicia IDs y evita duplicados o caracteres dañados)
+-- Limpieza preventiva de datos
 SET FOREIGN_KEY_CHECKS = 0;
 TRUNCATE TABLE evaluacion_ia;
 TRUNCATE TABLE postulacion;
@@ -27,29 +25,16 @@ TRUNCATE TABLE rol;
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- ==============================================================================
--- 1. TABLA: rol
+-- TABLA: rol
 -- ==============================================================================
 INSERT INTO rol (id_rol, nombre, descripcion) VALUES
 (1, 'Empresa', 'Acceso al panel corporativo, gestión de ofertas de empleo y equipo de reclutadores'),
-(2, 'Reclutador', 'Gestión de procesos de selección, evaluación de postulantes y matching con IA'),
+(2, 'Reclutador', 'Gestión de procesos de selección, evaluación de postulantes y filtros de talento'),
 (3, 'Postulante', 'Búsqueda de empleo, registro de perfil profesional, CV y seguimiento de postulaciones'),
 (4, 'Administrador', 'Control maestro del sistema, gestión de catálogos y parámetros globales');
 
 -- ==============================================================================
--- 2. TABLA: usuario
--- Ciberseguridad / OWASP:
--- Las contraseñas están almacenadas mediante hash bcrypt irreversible ($2y$10$...).
---
--- Credenciales de demostración para pruebas y sustentación académica:
--- +-------------------------------+-------------------+---------------+
--- | Correo Electrónico            | Rol               | Contraseña    |
--- +-------------------------------+-------------------+---------------+
--- | empresa@talentmatch.com       | Empresa (Admin)   | Empresa2026*  |
--- | reclutador@talentmatch.com    | Reclutador Senior | Reclutador2026*|
--- | postulante@talentmatch.com    | Postulante        | Postulante2026*|
--- | admin@talentmatch.com         | Administrador     | Admin2026*    |
--- | maria.invitada@techcorp.com   | Reclutador Pend.  | (Por activar) |
--- +-------------------------------+-------------------+---------------+
+-- TABLA: usuario
 -- ==============================================================================
 INSERT INTO usuario (id_usuario, id_rol, email, password_hash, nombre_completo, telefono, estado, token_activacion, token_expira_at) VALUES
 (1, 1, 'empresa@talentmatch.com',    '$2y$10$B4zOXpnL5HYtNMRQCHsEzerx.O2Z8y.zmv2EbokYQrvYM6uSsn5LW', 'TechCorp Internacional S.A.', '+51 987654321', 'activo', NULL, NULL),
@@ -59,44 +44,44 @@ INSERT INTO usuario (id_usuario, id_rol, email, password_hash, nombre_completo, 
 (5, 2, 'maria.invitada@techcorp.com','$2y$10$t2sBO07OuRIAPGUoh5HkGO/AbUjwAC1HuEEcgW2N7h1I54SYIdLZW', 'María Fernanda Gómez',        NULL,            'pendiente', 'tok_act_98f7a1c4e2b0', '2026-11-01 23:59:59');
 
 -- ==============================================================================
--- 3. TABLA: empresa (1:1 con usuario id_usuario = 1)
+-- TABLA: empresa
 -- ==============================================================================
 INSERT INTO empresa (id_empresa, id_usuario, ruc, razon_social, sector_industrial, ubicacion_sede, sitio_web) VALUES
 (1, 1, '20601234567', 'TechCorp Internacional S.A.', 'Tecnología y Desarrollo de Software', 'San Isidro, Lima, Perú', 'https://techcorp.example.com');
 
 -- ==============================================================================
--- 4. TABLA: reclutador (1:1 con usuario, 1:N con empresa)
+-- TABLA: reclutador
 -- ==============================================================================
 INSERT INTO reclutador (id_reclutador, id_usuario, id_empresa, numero_documento, cargo_empresa, area_departamento) VALUES
 (1, 2, 1, '72345678', 'Reclutador Senior', 'Recursos Humanos y Atracción de Talento'),
 (2, 5, 1, NULL,       'Reclutador',        'Recursos Humanos y Atracción de Talento');
 
 -- ==============================================================================
--- 5. TABLA: postulante (1:1 con usuario id_usuario = 3)
+-- TABLA: postulante
 -- ==============================================================================
 INSERT INTO postulante (id_postulante, id_usuario, numero_documento, tipo_documento, titular_profesional, resumen_biografico, anos_experiencia, url_curriculum_pdf, porcentaje_completitud) VALUES
-(1, 3, '45678912', 'DNI', 'Desarrollador Full Stack & Arquitecto de Software', 'Ingeniero de Sistemas con más de 5 años diseñando aplicaciones web de alto rendimiento y soluciones escalables con IA.', 5, 'https://talentmatch.example.com/cvs/carlos-eduardo-lopez.pdf', 95.00);
+(1, 3, '45678912', 'DNI', 'Desarrollador Full Stack & Arquitecto de Software', 'Ingeniero de Sistemas con más de 5 años diseñando aplicaciones web de alto rendimiento y arquitecturas escalables.', 5, 'https://talentmatch.example.com/cvs/carlos-eduardo-lopez.pdf', 95.00);
 
 -- ==============================================================================
--- 6. TABLA: formacion (Entidad débil de postulante)
+-- TABLA: formacion
 -- ==============================================================================
 INSERT INTO formacion (id_formacion, id_postulante, institucion, grado_obtenido, anio_egreso) VALUES
 (1, 1, 'Universidad Nacional Mayor de San Marcos', 'Bachiller en Ingeniería de Sistemas', 2021);
 
 -- ==============================================================================
--- 7. TABLA: experiencia (Entidad débil de postulante)
+-- TABLA: experiencia
 -- ==============================================================================
 INSERT INTO experiencia (id_experiencia, id_postulante, empresa, cargo, periodo, funciones_desempenadas) VALUES
 (1, 1, 'Innovatech Latam', 'Senior Software Engineer', '2022 - Actualidad', 'Liderazgo técnico en desarrollo de microservicios, optimización de queries SQL y arquitectura frontend.');
 
 -- ==============================================================================
--- 8. TABLA: oferta_laboral (1:N con empresa, 1:N opcional con reclutador)
+-- TABLA: oferta_laboral
 -- ==============================================================================
 INSERT INTO oferta_laboral (id_oferta_laboral, id_empresa, id_reclutador, codigo_oferta, titulo_puesto, area_puesto, descripcion, modalidad, ubicacion, anos_experiencia_minima, estado) VALUES
 (1, 1, 1, 'OFE-2026-001', 'Desarrollador Full Stack Senior', 'Tecnología', 'Buscamos un Ingeniero de Software para liderar el desarrollo de nuestros servicios cloud con PHP, MySQL y frontend reactivo.', 'Hibrido', 'Lima, Perú', 4, 'activa');
 
 -- ==============================================================================
--- 9. TABLA: requisito_oferta (Entidad débil de oferta_laboral)
+-- TABLA: requisito_oferta
 -- ==============================================================================
 INSERT INTO requisito_oferta (id_requisito_oferta, id_oferta_laboral, descripcion_habilidad, tipo, nivel_requerido) VALUES
 (1, 1, 'JavaScript / TypeScript', 'tecnico', 'Obligatorio'),
@@ -104,13 +89,13 @@ INSERT INTO requisito_oferta (id_requisito_oferta, id_oferta_laboral, descripcio
 (3, 1, 'Inglés Intermedio / Técnico', 'idioma', 'Deseable');
 
 -- ==============================================================================
--- 10. TABLA: postulacion (Resuelve N:M entre postulante y oferta_laboral)
+-- TABLA: postulacion
 -- ==============================================================================
 INSERT INTO postulacion (id_postulacion, id_oferta_laboral, id_postulante, codigo_postulacion, fecha_postulacion, estado) VALUES
 (1, 1, 1, 'POST-2026-001', CURRENT_TIMESTAMP, 'Preseleccionado');
 
 -- ==============================================================================
--- 11. TABLA: evaluacion_ia (1:1 con postulacion)
+-- TABLA: evaluacion_ia
 -- ==============================================================================
 INSERT INTO evaluacion_ia (id_evaluacion_ia, id_postulacion, puntaje_matching, clasificacion, justificacion_semantica, modelo_ia_utilizado) VALUES
 (1, 1, 95.00, 'Alto', 'El postulante cuenta con sólida formación en Ingeniería de Sistemas y 5 años de experiencia en desarrollo Full Stack y SQL, cumpliendo con todos los requisitos obligatorios del puesto.', 'TalentMatch-SentenceBERT-v1');
