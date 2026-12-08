@@ -24,7 +24,7 @@ El sistema está estructurado bajo una arquitectura de tres capas limpiamente de
 
 3. **Capa de Persistencia (Base de Datos):**
    * Motor: **MySQL 8.0+** / **MariaDB 10.4+** (InnoDB, UTF-8 Multilingüe `utf8mb4`).
-   * Modelo relacional con **11 entidades normalizadas en 3FN**.
+   * Esquema v2 con **27 tablas**.
    * Claves primarias numéricas subrogadas, claves foráneas con restricciones referenciales y claves alternas únicas.
 
 ---
@@ -54,41 +54,34 @@ cd talentmatch-ai
 3. Ejecute los scripts en el siguiente orden estricto:
    - **1° Creación de estructura (DDL):**
      ```text
-     database/schema.sql
+     database/schema_v2.sql
      ```
-     Crea la base de datos `talentmatch_db` y las 11 tablas normalizadas en Tercera Forma Normal (3FN) con sus restricciones e índices.
+     Crea la base de datos `talentmatch_db` y sus 27 tablas.
    - **2° Inserción de datos iniciales (DML):**
      ```text
-     database/datos_semilla.sql
+     database/datos_semilla_v2.sql
      ```
      Inserta los roles, usuarios con hashes seguros `bcrypt`, empresa, reclutadores, postulante, ofertas, requisitos, postulación y evaluación IA.
 
-### Paso 3: Configurar Conexión (Opcional si usa valores estándar)
-La conexión por defecto en `api/config/database.php` apunta a:
-* **Host:** `127.0.0.1:3306`
-* **Base de datos:** `talentmatch_db`
-* **Usuario:** `root`
-* **Contraseña:** `""` (vacía)
+### Paso 3: Configurar la conexión
 
-*(Si su instalación de MySQL utiliza una contraseña o puerto diferente, puede modificarlo directamente en `api/config/database.php` o definir las variables de entorno `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`).*
+Copie `.env.example` como `.env` en la raíz del proyecto y ajuste `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASS` según su instalación. Las variables del entorno del servidor tienen prioridad sobre el archivo local.
 
-### Paso 4: Iniciar el Servidor de Desarrollo
-Abra una terminal en la raíz del proyecto y ejecute el servidor web integrado de PHP:
-```bash
-php -S localhost:8000
-```
+### Paso 4: Iniciar Apache desde XAMPP
+
+Sirva el proyecto desde Apache con `AllowOverride All` en el directorio del sitio para que se aplique el bloqueo de `.env`. Para usar los enlaces siguientes, coloque la carpeta `talentmatch-ai` dentro de `htdocs`.
 
 ### Paso 5: Abrir la Aplicación
 Abra su navegador web e ingrese a:
-* **Página Principal (Landing):** [http://localhost:8000/index.html](http://localhost:8000/index.html)
-* **Diagnóstico de Conexión:** [http://localhost:8000/api/db.php](http://localhost:8000/api/db.php) (devuelve el estado de la BD en formato JSON).
-* **Inicio de Sesión:** [http://localhost:8000/auth/login.html](http://localhost:8000/auth/login.html)
+* [Página principal](http://localhost/talentmatch-ai/index.html)
+* [Diagnóstico de conexión](http://localhost/talentmatch-ai/api/db.php)
+* [Inicio de sesión](http://localhost/talentmatch-ai/auth/login.html)
 
 ---
 
 ## 4. Credenciales de Prueba (Cuentas Semilla)
 
-Para evaluar los diferentes perfiles del sistema, el script `database/datos_semilla.sql` incluye las siguientes cuentas preconfiguradas con hash `bcrypt`:
+El script `database/datos_semilla_v2.sql` incluye las siguientes cuentas de prueba con hash `bcrypt`:
 
 | Perfil / Rol | Correo Electrónico | Contraseña | Panel Destino | Estado |
 | :--- | :--- | :--- | :--- | :--- |
@@ -125,8 +118,8 @@ talentmatch-ai/
 ├── index.html                      # Landing page principal del producto
 ├── README.md                       # Documentación técnica y guía de despliegue
 ├── database/
-│   ├── schema.sql                  # Script DDL (3FN): creación de base de datos y 11 tablas
-│   └── datos_semilla.sql           # Script DML: inserciones iniciales y datos de prueba
+│   ├── schema_v2.sql               # Creación de base de datos y 27 tablas
+│   └── datos_semilla_v2.sql        # Datos de prueba
 ├── api/                            # Backend RESTful en PHP 8 / PDO
 │   ├── config/
 │   │   └── database.php            # Conector Singleton PDO con sentencias preparadas

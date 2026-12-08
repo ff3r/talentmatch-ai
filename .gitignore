@@ -3,3 +3,6 @@
 *.md
 !README.md
 .idea/
+/.env
+/storage/cv/*
+!/storage/cv/.htaccess

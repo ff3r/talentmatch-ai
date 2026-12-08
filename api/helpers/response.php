@@ -1,72 +1,56 @@
 <?php
-/**
- * TalentMatch AI - Helpers de Respuesta JSON y Encabezados HTTP
- */
 
-// Encabezados estándar de API REST y CORS
-function setApiHeaders(): void {
+function setApiHeaders(): void
+{
+    ini_set('display_errors', '0');
     if (!headers_sent()) {
         header('Content-Type: application/json; charset=UTF-8');
-        header('Access-Control-Allow-Origin: *');
-        header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
-        header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
+        header('Cache-Control: no-store');
+        header('X-Content-Type-Options: nosniff');
+        header('Cross-Origin-Resource-Policy: same-origin');
+        header('Access-Control-Allow-Headers: Content-Type, X-CSRF-Token');
     }
 
-    // Manejar preflight OPTIONS de CORS
-    if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-        http_response_code(200);
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+        http_response_code(204);
         exit;
     }
 }
 
-/**
- * Retorna una respuesta JSON exitosa
- *
- * @param mixed $data Datos de respuesta
- * @param string $message Mensaje descriptivo
- * @param int $code Código HTTP
- */
-function jsonSuccess($data = null, string $message = 'Operación exitosa', int $code = 200): void {
-    setApiHeaders();
-    http_response_code($code);
-    echo json_encode([
+function jsonSuccess($data = null, string $message = 'Operación exitosa', int $code = 200): void
+{
+    sendJson([
         'success' => true,
         'message' => $message,
-        'data'    => $data,
-        'timestamp' => date('c')
-    ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-    exit;
+        'data' => $data,
+    ], $code);
 }
 
-/**
- * Retorna una respuesta JSON de error
- *
- * @param string $message Mensaje de error
- * @param int $code Código HTTP (400, 401, 403, 404, 500)
- * @param mixed $errors Detalles opcionales de validación
- */
-function jsonError(string $message = 'Error en la solicitud', int $code = 400, $errors = null): void {
-    setApiHeaders();
-    http_response_code($code);
-    echo json_encode([
+function jsonError(string $message = 'Error en la solicitud', int $code = 400, $errors = null): void
+{
+    sendJson([
         'success' => false,
         'message' => $message,
-        'errors'  => $errors,
-        'timestamp' => date('c')
-    ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        'errors' => $code >= 500 ? null : $errors,
+    ], $code);
+}
+
+function sendJson(array $body, int $code): void
+{
+    setApiHeaders();
+    http_response_code($code);
+    $body['timestamp'] = date('c');
+    echo json_encode($body, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
 }
 
-/**
- * Obtiene el cuerpo de la petición parseado como JSON
- *
- * @return array
- */
-function getJsonInput(): array {
+function getJsonInput(): array
+{
     $raw = file_get_contents('php://input');
-    if (empty($raw)) {
+    if ($raw === false || $raw === '') {
         return $_POST;
     }
+
     $decoded = json_decode($raw, true);
     return is_array($decoded) ? $decoded : [];
 }

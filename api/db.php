@@ -1,36 +1,39 @@
 <?php
-/**
- * TalentMatch AI - Punto de Entrada y Diagnóstico de Conexión de Base de Datos
- * Puede incluirse en otros scripts o llamarse directamente vía GET /api/db.php para testear la conexión.
- */
 
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/helpers/response.php';
 
-// Si se accede directamente a este archivo vía navegador o curl, responder con diagnóstico de salud
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'db.php') {
     setApiHeaders();
-    try {
-        $pdo = Database::getConnection();
-        
-        // Obtener versión de MySQL y conteo de tablas
-        $versionStmt = $pdo->query("SELECT VERSION() as version, DATABASE() as db");
-        $serverInfo = $versionStmt->fetch();
 
-        $tablesStmt = $pdo->query("SHOW TABLES");
-        $tables = $tablesStmt->fetchAll(PDO::FETCH_COLUMN);
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
+        header('Allow: GET, OPTIONS');
+        jsonError('Método no permitido. Utilice GET.', 405);
+    }
+
+    $appEnv = 'production';
+    try {
+        $appEnv = Database::setting('APP_ENV', 'production');
+        $pdo = Database::getConnection();
+        $status = $pdo->query("
+            SELECT
+                COUNT(TABLE_NAME) AS tables_count,
+                @@character_set_connection AS charset
+            FROM information_schema.TABLES
+            WHERE TABLE_SCHEMA = DATABASE()
+                AND TABLE_TYPE = 'BASE TABLE'
+        ")->fetch();
 
         jsonSuccess([
-            'database' => $serverInfo['db'],
-            'version'  => $serverInfo['version'],
-            'charset'  => 'utf8mb4',
-            'tables_count' => count($tables),
-            'tables'   => $tables
-        ], 'Conexión a la base de datos establecida con éxito mediante PDO');
-    } catch (PDOException $e) {
-        jsonError('No se pudo conectar a la base de datos MySQL', 500, [
-            'error' => $e->getMessage(),
-            'hint'  => 'Asegúrate de que MySQL esté iniciado (puerto 3306) y que la base de datos talentmatch_db haya sido creada con schema.sql'
-        ]);
+            'charset' => $status['charset'],
+            'tables_count' => (int) $status['tables_count'],
+        ], 'Conexión a la base de datos establecida.');
+    } catch (Throwable $e) {
+        error_log('Diagnóstico de base de datos: ' . $e->getMessage());
+        $message = 'No se pudo consultar la base de datos.';
+        if ($appEnv === 'local') {
+            $message .= ' Verifica la conexión y la instalación de schema_v2.sql.';
+        }
+        jsonError($message, 500);
     }
 }
