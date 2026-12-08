@@ -96,7 +96,26 @@ try {
         ]);
         $idOferta = (int)$pdo->lastInsertId();
 
-        // Insertar requisitos atómicos en 3FN
+        // sincronizar area con el catalogo sin bloquear la publicacion
+        if ($area !== '') {
+            $busqArea = $pdo->prepare("SELECT id_catalogo_item FROM catalogo_item WHERE categoria = 'area' AND LOWER(nombre) = LOWER(:nom) LIMIT 1");
+            $busqArea->execute([':nom' => $area]);
+            $areaExistente = $busqArea->fetch();
+
+            if ($areaExistente) {
+                $updUso = $pdo->prepare("UPDATE catalogo_item SET usos_referencia = usos_referencia + 1 WHERE id_catalogo_item = :id");
+                $updUso->execute([':id' => $areaExistente['id_catalogo_item']]);
+            } else {
+                $codArea = 'SUG-' . strtoupper(substr(preg_replace('/[^a-zA-Z0-9]/', '', $area), 0, 4)) . rand(10, 99);
+                $insCat = $pdo->prepare("
+                    INSERT INTO catalogo_item (categoria, codigo, nombre, descripcion, origen, estado, usos_referencia)
+                    VALUES ('area', :cod, :nom, 'Sugerida al publicar una oferta laboral', 'usuario', 'pendiente_revision', 1)
+                ");
+                $insCat->execute([':cod' => $codArea, ':nom' => $area]);
+            }
+        }
+
+        // insertar requisitos atomicos en 3fn
         if (!empty($requisitos)) {
             $insReq = $pdo->prepare("
                 INSERT INTO requisito_oferta (id_oferta_laboral, descripcion_habilidad, tipo, nivel_requerido)

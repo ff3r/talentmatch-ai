@@ -130,13 +130,15 @@
                   <label for="area" class="tm-form__label">Área</label>
                   <select id="area" name="area" class="tm-form__input" required>
                     <option value="">Seleccionar área</option>
-                    <option value="tecnologia">Tecnología</option>
-                    <option value="diseno">Diseño</option>
-                    <option value="marketing">Marketing</option>
-                    <option value="ventas">Ventas</option>
-                    <option value="finanzas">Finanzas</option>
-                    <option value="rrhh">Recursos Humanos</option>
+                    <option value="Desarrollo de Software">Desarrollo de Software</option>
+                    <option value="Datos e Inteligencia Artificial">Datos e Inteligencia Artificial</option>
+                    <option value="Diseño UX / UI">Diseño UX / UI</option>
+                    <option value="Marketing Digital">Marketing Digital</option>
+                    <option value="Finanzas y Contabilidad">Finanzas y Contabilidad</option>
+                    <option value="Recursos Humanos">Recursos Humanos</option>
+                    <option value="__otra__">Otra área (especificar)</option>
                   </select>
+                  <input type="text" id="otraAreaInput" class="tm-form__input" placeholder="Escribe el nombre de la nueva área..." style="display: none; margin-top: 8px;">
                 </div>
                 <div class="tm-form__group tm-form__group--full">
                   <label for="descripcion" class="tm-form__label">Descripción de la Oferta</label>
@@ -264,7 +266,34 @@
         });
       }
 
-      // Conexión del formulario de oferta con API MySQL
+      // cargar areas activas desde el catalogo oficial sin bloquear opciones nuevas
+      const areaSelectEl = document.getElementById('area');
+      const otraAreaInput = document.getElementById('otraAreaInput');
+      if (areaSelectEl && otraAreaInput) {
+        areaSelectEl.addEventListener('change', () => {
+          const esOtra = areaSelectEl.value === '__otra__';
+          otraAreaInput.style.display = esOtra ? 'block' : 'none';
+          otraAreaInput.required = esOtra;
+          if (esOtra) otraAreaInput.focus();
+        });
+
+        (async () => {
+          try {
+            if (typeof ApiClient !== 'undefined') {
+              const res = await ApiClient.getAdminCatalogos('area', true);
+              if (res && res.success && res.data && Array.isArray(res.data.items) && res.data.items.length > 0) {
+                areaSelectEl.innerHTML = '<option value="">Seleccionar área</option>'
+                  + res.data.items.map(i => `<option value="${i.nombre}">${i.nombre}</option>`).join('')
+                  + '<option value="__otra__">Otra área (especificar)</option>';
+              }
+            }
+          } catch (err) {
+            console.warn('catalogo offline, usando lista base de areas:', err);
+          }
+        })();
+      }
+
+      // conexion del formulario de oferta con api mysql
       const formOferta = document.getElementById('crearOfertaForm');
       if (formOferta) {
         formOferta.addEventListener('submit', async (e) => {
@@ -278,14 +307,17 @@
           }
 
           const puesto = document.getElementById('puesto').value.trim();
-          const area = document.getElementById('area').value;
+          const areaSeleccionada = document.getElementById('area').value;
+          const area = areaSeleccionada === '__otra__'
+            ? (document.getElementById('otraAreaInput').value || '').trim()
+            : areaSeleccionada;
           const descripcion = document.getElementById('descripcion').value.trim();
           const modalidadSelect = document.getElementById('modalidad').value;
           const ubicacion = document.getElementById('ubicacion').value.trim();
           const expVal = document.getElementById('experiencia').value;
           const anosExp = parseInt(expVal) || 0;
 
-          // Mapear modalidad a enum MySQL ('Remoto', 'Presencial', 'Hibrido')
+          // mapear modalidad al enum de mysql
           let modalidad = 'Presencial';
           if (modalidadSelect === 'remoto') modalidad = 'Remoto';
           if (modalidadSelect === 'hibrido') modalidad = 'Hibrido';
@@ -300,7 +332,7 @@
           const payload = {
             id_empresa: 1,
             titulo_puesto: puesto,
-            area_puesto: area.charAt(0).toUpperCase() + area.slice(1),
+            area_puesto: area || 'General',
             descripcion: descripcion,
             modalidad: modalidad,
             ubicacion: ubicacion,
