@@ -57,6 +57,7 @@ CREATE TABLE empresa (
     sector_industrial VARCHAR(100) NULL,
     ubicacion_sede VARCHAR(150) NOT NULL,
     sitio_web VARCHAR(255) NULL,
+    estado_verificacion ENUM('pendiente', 'verificada', 'suspendida') NOT NULL DEFAULT 'pendiente',
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT pk_empresa PRIMARY KEY (id_empresa),
     CONSTRAINT uk_empresa_usuario UNIQUE (id_usuario),
@@ -229,4 +230,56 @@ CREATE TABLE evaluacion_ia (
     CONSTRAINT fk_evaluacion_postulacion FOREIGN KEY (id_postulacion)
         REFERENCES postulacion(id_postulacion)
         ON DELETE CASCADE
+);
+
+-- ==============================================================================
+-- tabla: catalogo_item
+-- opciones base y sugerencias de usuarios para curacion administrativa
+-- ==============================================================================
+CREATE TABLE catalogo_item (
+    id_catalogo_item INT AUTO_INCREMENT,
+    categoria ENUM('area', 'habilidad', 'tecnologia', 'idioma', 'formacion') NOT NULL,
+    codigo VARCHAR(30) NOT NULL,
+    nombre VARCHAR(150) NOT NULL,
+    descripcion VARCHAR(255) NULL,
+    origen ENUM('sistema', 'usuario') NOT NULL DEFAULT 'sistema',
+    estado ENUM('activo', 'inactivo', 'pendiente_revision') NOT NULL DEFAULT 'activo',
+    usos_referencia INT NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT pk_catalogo_item PRIMARY KEY (id_catalogo_item),
+    CONSTRAINT uk_catalogo_categoria_nombre UNIQUE (categoria, nombre)
+);
+
+-- ==============================================================================
+-- tabla: parametro_sistema
+-- configuracion global aplicada de forma inmediata
+-- ==============================================================================
+CREATE TABLE parametro_sistema (
+    clave VARCHAR(80) NOT NULL,
+    valor VARCHAR(255) NOT NULL,
+    descripcion VARCHAR(255) NULL,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_by VARCHAR(150) NULL,
+    CONSTRAINT pk_parametro_sistema PRIMARY KEY (clave)
+);
+
+-- ==============================================================================
+-- tabla: auditoria_evento
+-- registro de acciones administrativas y eventos de acceso
+-- ==============================================================================
+CREATE TABLE auditoria_evento (
+    id_evento INT AUTO_INCREMENT,
+    categoria ENUM('empresa', 'cuenta', 'catalogo', 'parametro', 'seguridad') NOT NULL,
+    accion VARCHAR(100) NOT NULL,
+    id_usuario_actor INT NULL,
+    actor_nombre VARCHAR(150) NOT NULL,
+    entidad_objetivo VARCHAR(150) NULL,
+    detalle TEXT NOT NULL,
+    ip_origen VARCHAR(45) NULL,
+    resultado VARCHAR(50) NOT NULL DEFAULT 'OK',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT pk_auditoria_evento PRIMARY KEY (id_evento),
+    CONSTRAINT fk_auditoria_usuario FOREIGN KEY (id_usuario_actor)
+        REFERENCES usuario(id_usuario)
+        ON DELETE SET NULL
 );
