@@ -1,8 +1,14 @@
--- TalentMatch AI: esquema v2 para una instalación nueva.
--- No modifica ni migra una base existente. Crear previamente una base vacía
--- y seleccionarla en el cliente; no ejecutar sobre talentmatch_db en uso.
--- Las sesiones, autorizaciones, transiciones y recálculos corresponden a PHP.
--- Fechas y horas DATETIME se almacenan en UTC por acuerdo de la aplicación.
+-- sistema: talentmatch
+-- descripcion: script ddl de creacion de base de datos y tablas normalizadas
+-- motor: mysql 8.0+ / mariadb 10.4+
+
+DROP DATABASE IF EXISTS talentmatch_db;
+CREATE DATABASE talentmatch_db
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE talentmatch_db;
+SET NAMES utf8mb4;
 
 CREATE TABLE rol (
     id_rol INT NOT NULL AUTO_INCREMENT,
@@ -66,7 +72,7 @@ CREATE TABLE reclutador (
     CONSTRAINT fk_reclutador_empresa FOREIGN KEY (id_empresa) REFERENCES empresa (id_empresa) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- Los términos pendientes son visibles a su creador hasta aprobarse.
+-- terminos sugeridos quedan pendientes de revision hasta aprobarse o fusionarse
 CREATE TABLE catalogo_item (
     id_catalogo_item INT NOT NULL AUTO_INCREMENT,
     categoria ENUM('area', 'habilidad', 'tecnologia', 'idioma', 'formacion', 'certificacion') NOT NULL,
@@ -185,7 +191,7 @@ CREATE TABLE proyecto_postulante (
     CONSTRAINT fk_proyecto_postulante FOREIGN KEY (id_postulante) REFERENCES postulante (id_postulante) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- Cada fila representa una versión de archivo que no debe sobrescribirse.
+-- cada fila guarda una version de archivo sin sobrescribir las anteriores
 CREATE TABLE curriculum (
     id_curriculum INT NOT NULL AUTO_INCREMENT,
     id_postulante INT NOT NULL,
@@ -330,7 +336,7 @@ CREATE TABLE mensaje_seleccion (
     CONSTRAINT fk_mensaje_destinatario FOREIGN KEY (id_destinatario) REFERENCES usuario (id_usuario) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- La pareja existe antes o después de una postulación; apunta a una evaluación vigente.
+-- pareja oferta y postulante con referencia a su evaluacion vigente
 CREATE TABLE coincidencia (
     id_coincidencia INT NOT NULL AUTO_INCREMENT,
     id_oferta_laboral INT NOT NULL,
