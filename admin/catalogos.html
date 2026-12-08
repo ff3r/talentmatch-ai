@@ -77,7 +77,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
           </svg>
-          <span class="tm-sidebar__label">Usuarios</span>
+          <span class="tm-sidebar__label">Empresas y Cuentas</span>
         </a>
         <a href="catalogos.html" class="tm-sidebar__item tm-sidebar__item--active">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -107,10 +107,9 @@
       </div>
 
       <div class="tm-navbar__right">
-        <!-- Indicador de Motor IA -->
         <div class="tm-health-indicator" style="margin-right: var(--space-2); display: flex; align-items: center; gap: 6px;">
           <span class="tm-health-dot"></span>
-          <span style="font-size: var(--text-caption); font-weight: 700; color: #2E7D32;">Motor IA Operativo</span>
+          <span style="font-size: var(--text-caption); font-weight: 700; color: #2E7D32;">Sistema en línea</span>
         </div>
 
         <!-- Dropdown Usuario Administrador -->
@@ -127,7 +126,7 @@
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
               <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900); margin: 0 0 2px 0;">Administrador del Sistema</p>
               <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600); margin: 0 0 var(--space-2) 0;">admin@talentmatch.com</p>
-              <span class="tm-badge tm-badge--error" style="font-size: 11px; font-weight: 700;">Super Administrador</span>
+              <span class="tm-badge tm-badge--primary" style="font-size: 11px; font-weight: 700;">Administrador</span>
             </div>
             <div style="padding: var(--space-2);">
               <a href="dashboard.html" class="tm-dropdown__item">
@@ -136,7 +135,7 @@
               </a>
               <a href="usuarios.html" class="tm-dropdown__item">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                Gestión de Usuarios
+                Empresas y Cuentas
               </a>
               <a href="parametros.html" class="tm-dropdown__item">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -156,18 +155,18 @@
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="tm-main tm-page-content">
-      <div class="tm-admin-dashboard" style="max-width: 1240px; margin: 0 auto;">
+      <div class="tm-admin-dashboard" style="max-width: 1300px; margin: 0 auto;">
 
         <!-- HERO HEADER -->
-        <div class="tm-admin-hero" style="margin-bottom: var(--space-6);">
+        <div class="tm-admin-hero">
           <div>
-            <h2 class="tm-admin-hero__title" style="font-size: 1.85rem;">Catálogos y Opciones del Sistema</h2>
-            <p class="tm-admin-hero__subtitle" style="font-size: 1rem; color: var(--color-neutral-600); max-width: 750px;">
-              Administra las listas desplegables que usan las empresas y postulantes al crear ofertas o registrar su perfil.
+            <h2 class="tm-admin-hero__title">Curación de Catálogos</h2>
+            <p class="tm-admin-hero__subtitle" style="max-width: 780px;">
+              Lista base para autocompletado y curación de términos nuevos ingresados por empresas o postulantes sin bloquear registros.
             </p>
           </div>
           <div style="display: flex; gap: var(--space-3); align-items: center;">
-            <button class="tm-btn tm-btn--primary" onclick="abrirModalCrear()" style="min-height: 46px; padding: 0 var(--space-6); font-weight: 700; font-size: 1rem;">
+            <button class="tm-btn tm-btn--primary" onclick="abrirModalCrear()">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
               </svg>
@@ -176,88 +175,123 @@
           </div>
         </div>
 
-        <!-- 3 KPIS SIMPLES Y REALISTAS -->
-        <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-6); margin-bottom: var(--space-8);">
-          
-          <div style="background: white; border: 1.5px solid var(--color-neutral-200); border-radius: var(--radius-xl); padding: var(--space-6); box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
-            <span style="font-size: 0.95rem; font-weight: 700; color: var(--color-neutral-500); display: block; margin-bottom: 6px;">
-              Total Opciones Registradas
-            </span>
-            <span id="kpiTotalItems" style="font-size: 2.2rem; font-weight: 800; color: var(--color-neutral-900); font-family: var(--font-family-sans); display: block;">
-              72
-            </span>
-            <span style="font-size: 13px; color: var(--color-neutral-600); font-weight: 600;">
-              En los 5 catálogos
-            </span>
+        <!-- kpis de curacion -->
+        <section class="tm-kpi-grid">
+          <div class="tm-kpi-card">
+            <div>
+              <div class="tm-kpi-card__header">
+                <div class="tm-kpi-card__icon tm-kpi-card__icon--primary">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  </svg>
+                </div>
+                <span class="tm-badge tm-badge--primary" style="font-weight: 700;">5 catálogos</span>
+              </div>
+              <p class="tm-kpi-card__value" id="kpiTotalItems">0</p>
+              <p class="tm-kpi-card__label">Total Opciones</p>
+            </div>
+            <div class="tm-kpi-card__footer">
+              <span>Opciones registradas en BD</span>
+            </div>
           </div>
 
-          <div style="background: white; border: 1.5px solid var(--color-neutral-200); border-radius: var(--radius-xl); padding: var(--space-6); box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
-            <span style="font-size: 0.95rem; font-weight: 700; color: #2E7D32; display: block; margin-bottom: 6px;">
-              Opciones Visibles (Activas)
-            </span>
-            <span id="kpiActivos" style="font-size: 2.2rem; font-weight: 800; color: #2E7D32; font-family: var(--font-family-sans); display: block;">
-              68
-            </span>
-            <span style="font-size: 13px; color: var(--color-neutral-600); font-weight: 600;">
-              Disponibles para elegir
-            </span>
+          <div class="tm-kpi-card">
+            <div>
+              <div class="tm-kpi-card__header">
+                <div class="tm-kpi-card__icon tm-kpi-card__icon--success">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </div>
+                <span class="tm-badge tm-badge--success" style="font-weight: 700;">Oficiales</span>
+              </div>
+              <p class="tm-kpi-card__value" id="kpiActivos">0</p>
+              <p class="tm-kpi-card__label">Opciones Visibles</p>
+            </div>
+            <div class="tm-kpi-card__footer">
+              <span style="color: #2E7D32;">Disponibles en autocompletado</span>
+            </div>
           </div>
 
-          <div style="background: white; border: 1.5px solid var(--color-neutral-200); border-radius: var(--radius-xl); padding: var(--space-6); box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
-            <span style="font-size: 0.95rem; font-weight: 700; color: #C62828; display: block; margin-bottom: 6px;">
-              Opciones Ocultas (Inactivas)
-            </span>
-            <span id="kpiInactivos" style="font-size: 2.2rem; font-weight: 800; color: #C62828; font-family: var(--font-family-sans); display: block;">
-              4
-            </span>
-            <span style="font-size: 13px; color: var(--color-neutral-600); font-weight: 600;">
-              No aparecen en nuevos registros
-            </span>
+          <div class="tm-kpi-card">
+            <div>
+              <div class="tm-kpi-card__header">
+                <div class="tm-kpi-card__icon tm-kpi-card__icon--warning">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <span class="tm-badge tm-badge--warning" style="font-weight: 700;">Por curar</span>
+              </div>
+              <p class="tm-kpi-card__value" id="kpiPendientes">0</p>
+              <p class="tm-kpi-card__label">Sugeridas por Usuarios</p>
+            </div>
+            <div class="tm-kpi-card__footer">
+              <span>Pendientes de aprobar o fusionar</span>
+            </div>
           </div>
 
+          <div class="tm-kpi-card">
+            <div>
+              <div class="tm-kpi-card__header">
+                <div class="tm-kpi-card__icon tm-kpi-card__icon--warning" style="background: #FFEBEE; color: #C62828;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                  </svg>
+                </div>
+                <span class="tm-badge tm-badge--neutral" style="font-weight: 700;">Archivadas</span>
+              </div>
+              <p class="tm-kpi-card__value" id="kpiInactivos" style="color: var(--color-neutral-700);">0</p>
+              <p class="tm-kpi-card__label">Ocultas o Fusionadas</p>
+            </div>
+            <div class="tm-kpi-card__footer">
+              <span>No aparecen en nuevos formularios</span>
+            </div>
+          </div>
         </section>
 
         <!-- SECCIÓN PRINCIPAL: TABS Y TABLA -->
-        <section class="tm-param-card" style="padding: var(--space-8); box-shadow: 0 4px 20px rgba(0,0,0,0.04);">
-          
-          <!-- PESTAÑAS CLARAS DE LOS 5 CATÁLOGOS -->
+        <section class="tm-feed-card">
           <div style="border-bottom: 2px solid var(--color-neutral-200); display: flex; gap: var(--space-2); overflow-x: auto; margin-bottom: var(--space-6);">
-            <button class="tm-cat-tab-btn tm-cat-tab-btn--active" onclick="cambiarCatalogo('areas', this)">
-              Áreas Laborales <span class="tm-cat-tab-badge">10</span>
+            <button class="tm-cat-tab-btn" onclick="cambiarCatalogo('pendientes', this)">
+              Pendientes de Curación <span class="tm-cat-tab-badge" id="badgeTabPendientes">0</span>
             </button>
-            <button class="tm-cat-tab-btn" onclick="cambiarCatalogo('competencias', this)">
-              Habilidades <span class="tm-cat-tab-badge">10</span>
+            <button class="tm-cat-tab-btn tm-cat-tab-btn--active" onclick="cambiarCatalogo('area', this)">
+              Áreas Laborales <span class="tm-cat-tab-badge" id="badgeTabArea">0</span>
             </button>
-            <button class="tm-cat-tab-btn" onclick="cambiarCatalogo('tecnologias', this)">
-              Tecnologías <span class="tm-cat-tab-badge">10</span>
+            <button class="tm-cat-tab-btn" onclick="cambiarCatalogo('habilidad', this)">
+              Habilidades <span class="tm-cat-tab-badge" id="badgeTabHabilidad">0</span>
             </button>
-            <button class="tm-cat-tab-btn" onclick="cambiarCatalogo('idiomas', this)">
-              Idiomas <span class="tm-cat-tab-badge">5</span>
+            <button class="tm-cat-tab-btn" onclick="cambiarCatalogo('tecnologia', this)">
+              Tecnologías <span class="tm-cat-tab-badge" id="badgeTabTecnologia">0</span>
+            </button>
+            <button class="tm-cat-tab-btn" onclick="cambiarCatalogo('idioma', this)">
+              Idiomas <span class="tm-cat-tab-badge" id="badgeTabIdioma">0</span>
             </button>
             <button class="tm-cat-tab-btn" onclick="cambiarCatalogo('formacion', this)">
-              Niveles de Estudio <span class="tm-cat-tab-badge">5</span>
+              Niveles de Estudio <span class="tm-cat-tab-badge" id="badgeTabFormacion">0</span>
             </button>
           </div>
 
-          <!-- CONTROLES: TÍTULO DEL CATÁLOGO + BUSCADOR SENCILLO -->
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
             <div>
               <h3 id="catalogoTitulo" style="font-size: 1.35rem; font-weight: 800; color: var(--color-neutral-900); margin: 0;">
                 Áreas Laborales
               </h3>
               <p id="catalogoSubtitulo" style="font-size: 0.95rem; color: var(--color-neutral-500); margin: 4px 0 0;">
-                Ramas profesionales seleccionables en ofertas de trabajo y perfiles.
+                Ramas profesionales base y términos sugeridos por empresas al publicar vacantes.
               </p>
             </div>
             
-            <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; width: 100%; max-width: 480px; justify-content: flex-end;">
-              <select id="filtroEstadoSelect" class="tm-param-input-lg" style="width: 140px; height: 44px; font-size: 0.95rem;" onchange="filtrarCatalogo()">
+            <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; width: 100%; max-width: 500px; justify-content: flex-end;">
+              <select id="filtroEstadoSelect" class="tm-form__input" style="width: 170px;" onchange="filtrarCatalogo()">
                 <option value="todos">Todos</option>
                 <option value="activo">Solo Visibles</option>
+                <option value="pendiente_revision">Por Curar</option>
                 <option value="inactivo">Solo Ocultos</option>
               </select>
               <div style="flex: 1; min-width: 200px;">
-                <input type="search" id="catalogoSearchInput" class="tm-param-input-lg" style="height: 44px; font-size: 0.95rem; width: 100%;" placeholder="Buscar por nombre..." oninput="filtrarCatalogo()">
+                <input type="search" id="catalogoSearchInput" class="tm-form__input" style="width: 100%;" placeholder="Buscar por nombre..." oninput="filtrarCatalogo()">
               </div>
             </div>
           </div>
@@ -309,26 +343,26 @@
         <form id="formCatalogoItem" onsubmit="guardarItemCatalogo(event)">
           <input type="hidden" id="itemModalId">
           
-          <div class="tm-param-field" style="margin-bottom: var(--space-4);">
-            <label class="tm-param-field__label" for="itemCodigoInput">Código Corto</label>
-            <input type="text" id="itemCodigoInput" class="tm-param-input-lg" placeholder="ej. DEV-BACK" required>
+          <div class="tm-form__group" style="margin-bottom: var(--space-4);">
+            <label class="tm-form__label" for="itemCodigoInput">Código Corto</label>
+            <input type="text" id="itemCodigoInput" class="tm-form__input" placeholder="ej. DEV-BACK" required>
           </div>
 
-          <div class="tm-param-field" style="margin-bottom: var(--space-4);">
-            <label class="tm-param-field__label" for="itemNombreInput">Nombre de la Opción</label>
-            <input type="text" id="itemNombreInput" class="tm-param-input-lg" placeholder="ej. Inteligencia Artificial" required>
+          <div class="tm-form__group" style="margin-bottom: var(--space-4);">
+            <label class="tm-form__label" for="itemNombreInput">Nombre de la Opción</label>
+            <input type="text" id="itemNombreInput" class="tm-form__input" placeholder="ej. Desarrollo Cloud" required>
           </div>
 
-          <div class="tm-param-field" style="margin-bottom: var(--space-4);">
-            <label class="tm-param-field__label" for="itemDetalleInput">Descripción (opcional)</label>
-            <input type="text" id="itemDetalleInput" class="tm-param-input-lg" placeholder="ej. Machine learning y analítica">
+          <div class="tm-form__group" style="margin-bottom: var(--space-4);">
+            <label class="tm-form__label" for="itemDetalleInput">Descripción (opcional)</label>
+            <input type="text" id="itemDetalleInput" class="tm-form__input" placeholder="Breve descripción de la opción">
           </div>
 
-          <div class="tm-param-field" style="margin-bottom: var(--space-4);">
-            <label class="tm-param-field__label" for="itemEstadoSelect">Visibilidad</label>
-            <select id="itemEstadoSelect" class="tm-param-input-lg">
-              <option value="Activo">Visible (aparece en los formularios)</option>
-              <option value="Inactivo">Oculto (no aparece para nuevas ofertas)</option>
+          <div class="tm-form__group" style="margin-bottom: var(--space-4);">
+            <label class="tm-form__label" for="itemEstadoSelect">Visibilidad</label>
+            <select id="itemEstadoSelect" class="tm-form__input">
+              <option value="activo">Visible (aparece en los formularios)</option>
+              <option value="inactivo">Oculto (no aparece para nuevas ofertas)</option>
             </select>
           </div>
 
@@ -360,10 +394,10 @@
           </p>
         </div>
 
-        <div class="tm-param-field" style="margin-bottom: var(--space-4);">
-          <label class="tm-param-field__label" for="selectOpcionDestino">Seleccionar Opción de Destino Principal</label>
-          <select id="selectOpcionDestino" class="tm-param-input-lg" style="width: 100%;">
-            <!-- Opciones del catálogo activo -->
+        <div class="tm-form__group" style="margin-bottom: var(--space-4);">
+          <label class="tm-form__label" for="selectOpcionDestino">Seleccionar Opción de Destino Principal</label>
+          <select id="selectOpcionDestino" class="tm-form__input" style="width: 100%;">
+            <!-- opciones del catalogo activo -->
           </select>
         </div>
 
@@ -406,84 +440,36 @@
     </div>
   </div>
 
-  <!-- SCRIPTS -->
-  <script src="../js/auth/auth-guard.js"></script>
+  <script src="../js/services/api-client.js"></script>
+  <script src="../js/auth.js"></script>
   <script>
-    // DATA REALISTA
-    const catalogosData = {
-      areas: [
-        { id: 'ARE-01', codigo: 'DEV-SOFT', nombre: 'Desarrollo de Software', detalle: 'Frontend, Backend, Full Stack y Apps', uso: 48, estado: 'Activo' },
-        { id: 'ARE-02', codigo: 'DATA-AI', nombre: 'Datos e Inteligencia Artificial', detalle: 'Ciencia de datos, analítica y machine learning', uso: 32, estado: 'Activo' },
-        { id: 'ARE-03', codigo: 'UX-UI', nombre: 'Diseño UX / UI', detalle: 'Interfaces de usuario y prototipado', uso: 19, estado: 'Activo' },
-        { id: 'ARE-04', codigo: 'DEVOPS', nombre: 'DevOps & Infraestructura', detalle: 'Nube, servidores y CI/CD', uso: 24, estado: 'Activo' },
-        { id: 'ARE-05', codigo: 'CYBER-SEC', nombre: 'Ciberseguridad', detalle: 'Seguridad informática y redes', uso: 14, estado: 'Activo' },
-        { id: 'ARE-06', codigo: 'QA-AUTO', nombre: 'QA & Testing', detalle: 'Pruebas manuales y automatizadas', uso: 16, estado: 'Activo' },
-        { id: 'ARE-07', codigo: 'MOBILE', nombre: 'Desarrollo Móvil', detalle: 'Apps iOS y Android', uso: 21, estado: 'Activo' },
-        { id: 'ARE-08', codigo: 'AGILE-PM', nombre: 'Gestión de Proyectos', detalle: 'Scrum, Agile y líderes técnicos', uso: 15, estado: 'Activo' },
-        { id: 'ARE-09', codigo: 'SUPPORT', nombre: 'Soporte Técnico', detalle: 'Mantenimiento de hardware y sistemas', uso: 0, estado: 'Inactivo' },
-        { id: 'ARE-10', codigo: 'MARKET-D', nombre: 'Marketing Digital', detalle: 'Redes y publicidad web', uso: 0, estado: 'Inactivo' }
-      ],
-      competencias: [
-        { id: 'COM-01', codigo: 'LID-01', nombre: 'Liderazgo de Equipos', detalle: 'Coordinación y guía de equipos', uso: 62, estado: 'Activo' },
-        { id: 'COM-02', codigo: 'COM-02', nombre: 'Comunicación Clara', detalle: 'Transmisión de ideas con claridad', uso: 95, estado: 'Activo' },
-        { id: 'COM-03', codigo: 'RES-03', nombre: 'Resolución de Problemas', detalle: 'Capacidad analítica ante fallas', uso: 88, estado: 'Activo' },
-        { id: 'COM-04', codigo: 'PRO-04', nombre: 'Autonomía', detalle: 'Iniciativa y trabajo independiente', uso: 74, estado: 'Activo' },
-        { id: 'COM-05', codigo: 'COL-05', nombre: 'Trabajo en Equipo', detalle: 'Colaboración efectiva en grupos', uso: 90, estado: 'Activo' },
-        { id: 'COM-06', codigo: 'PEN-06', nombre: 'Pensamiento Analítico', detalle: 'Evaluación lógica de datos', uso: 55, estado: 'Activo' },
-        { id: 'COM-07', codigo: 'NEG-07', nombre: 'Negociación', detalle: 'Acuerdos comerciales y técnicos', uso: 38, estado: 'Activo' },
-        { id: 'COM-08', codigo: 'ADA-08', nombre: 'Adaptabilidad', detalle: 'Acomodo rápido a cambios', uso: 82, estado: 'Activo' },
-        { id: 'COM-09', codigo: 'ETI-09', nombre: 'Responsabilidad', detalle: 'Cumplimiento y puntualidad', uso: 70, estado: 'Activo' },
-        { id: 'COM-10', codigo: 'GES-10', nombre: 'Gestión del Tiempo', detalle: 'Priorización de tareas clave', uso: 0, estado: 'Activo' }
-      ],
-      tecnologias: [
-        { id: 'TEC-01', codigo: 'PHP-LAR', nombre: 'PHP & Laravel', detalle: 'Desarrollo web del lado del servidor', uso: 78, estado: 'Activo' },
-        { id: 'TEC-02', codigo: 'JS-TS', nombre: 'JavaScript & TypeScript', detalle: 'Lógica web moderna para frontend y backend', uso: 110, estado: 'Activo' },
-        { id: 'TEC-03', codigo: 'REACT', nombre: 'React.js', detalle: 'Librería de interfaces de usuario', uso: 85, estado: 'Activo' },
-        { id: 'TEC-04', codigo: 'PYTHON', nombre: 'Python', detalle: 'Automatización, APIs y análisis', uso: 72, estado: 'Activo' },
-        { id: 'TEC-05', codigo: 'SQL-PG', nombre: 'SQL (PostgreSQL / MySQL)', detalle: 'Bases de datos relacionales', uso: 92, estado: 'Activo' },
-        { id: 'TEC-06', codigo: 'DOCKER', nombre: 'Docker', detalle: 'Contenedores para despliegue', uso: 65, estado: 'Activo' },
-        { id: 'TEC-07', codigo: 'AWS-CL', nombre: 'Amazon Web Services (AWS)', detalle: 'Servicios en la nube', uso: 58, estado: 'Activo' },
-        { id: 'TEC-08', codigo: 'GIT-HUB', nombre: 'Git & GitHub', detalle: 'Control de versiones en equipo', uso: 120, estado: 'Activo' },
-        { id: 'TEC-09', codigo: 'CSS3', nombre: 'CSS3 & Diseño Web', detalle: 'Estilos visuales y adaptabilidad móvil', uso: 84, estado: 'Activo' },
-        { id: 'TEC-10', codigo: 'TESTING', nombre: 'Testing Automatizado', detalle: 'Pruebas de calidad de código', uso: 0, estado: 'Activo' }
-      ],
-      idiomas: [
-        { id: 'IDI-01', codigo: 'ES-NAT', nombre: 'Español Nativo', detalle: 'Idioma principal', uso: 140, estado: 'Activo' },
-        { id: 'IDI-02', codigo: 'EN-B2', nombre: 'Inglés Intermedio (B2)', detalle: 'Conversación fluida de trabajo', uso: 89, estado: 'Activo' },
-        { id: 'IDI-03', codigo: 'EN-C1', nombre: 'Inglés Avanzado (C1/C2)', detalle: 'Dominio completo profesional', uso: 56, estado: 'Activo' },
-        { id: 'IDI-04', codigo: 'PT-B1', nombre: 'Portugués', detalle: 'Nivel conversacional', uso: 22, estado: 'Activo' },
-        { id: 'IDI-05', codigo: 'FR-A2', nombre: 'Francés', detalle: 'Nivel básico', uso: 0, estado: 'Inactivo' }
-      ],
-      formacion: [
-        { id: 'FOR-01', codigo: 'SEC-COM', nombre: 'Secundaria Completa', detalle: 'Educación escolar', uso: 12, estado: 'Activo' },
-        { id: 'FOR-02', codigo: 'TEC-TIT', nombre: 'Técnico Titulado', detalle: 'Carrera técnica completa', uso: 54, estado: 'Activo' },
-        { id: 'FOR-03', codigo: 'UNI-BAC', nombre: 'Universitario Egresado / Bachiller', detalle: 'Estudios superiores concluidos', uso: 85, estado: 'Activo' },
-        { id: 'FOR-04', codigo: 'UNI-TIT', nombre: 'Universitario Titulado', detalle: 'Título universitario acreditado', uso: 62, estado: 'Activo' },
-        { id: 'FOR-05', codigo: 'POS-MAS', nombre: 'Maestría / Posgrado', detalle: 'Especializaciones de posgrado', uso: 0, estado: 'Activo' }
-      ]
-    };
-
-    let catalogoActual = 'areas';
+    let itemsCatalogo = [];
+    let catalogoActual = 'area';
     let itemAEliminarId = null;
     let itemAFusionar = null;
 
     const catalogoMeta = {
-      areas: {
+      pendientes: {
+        titulo: 'Pendientes de Curación',
+        subtitulo: 'Términos nuevos escritos por empresas o postulantes. Aprueba los válidos o fusiónalos con una opción oficial.',
+        modalTitle: 'Opción de Catálogo'
+      },
+      area: {
         titulo: 'Áreas Laborales',
-        subtitulo: 'Ramas profesionales seleccionables en ofertas de trabajo y perfiles.',
+        subtitulo: 'Ramas profesionales base y términos sugeridos por empresas al publicar vacantes.',
         modalTitle: 'Área Laboral'
       },
-      competencias: {
+      habilidad: {
         titulo: 'Habilidades',
-        subtitulo: 'Habilidades personales y profesionales para los perfiles.',
+        subtitulo: 'Habilidades personales y profesionales para perfiles y requisitos.',
         modalTitle: 'Habilidad'
       },
-      tecnologias: {
+      tecnologia: {
         titulo: 'Tecnologías',
-        subtitulo: 'Lenguajes, librerías y herramientas técnicas.',
+        subtitulo: 'Lenguajes, librerías y herramientas técnicas estandarizadas.',
         modalTitle: 'Tecnología'
       },
-      idiomas: {
+      idioma: {
         titulo: 'Idiomas',
         subtitulo: 'Idiomas y niveles requeridos para postulaciones.',
         modalTitle: 'Idioma'
@@ -495,111 +481,131 @@
       }
     };
 
-    // Renderizado de tabla
+    async function cargarCatalogosBD() {
+      try {
+        const res = await ApiClient.getAdminCatalogos('', false, '');
+        if (res && res.success && res.data) {
+          itemsCatalogo = Array.isArray(res.data.items) ? res.data.items : [];
+          actualizarResumen(res.data.resumen);
+          renderizarTabla();
+        }
+      } catch (err) {
+        console.warn('backend offline en catalogos:', err);
+        showToast('No se pudo conectar con la base de datos de catálogos', 'info');
+      }
+    }
+
+    function actualizarResumen(resumen) {
+      if (!resumen) return;
+      document.getElementById('kpiTotalItems').textContent = resumen.total || 0;
+      document.getElementById('kpiActivos').textContent = resumen.activos || 0;
+      document.getElementById('kpiPendientes').textContent = resumen.pendientes || 0;
+      document.getElementById('kpiInactivos').textContent = resumen.inactivos || 0;
+
+      document.getElementById('badgeTabPendientes').textContent = resumen.pendientes || 0;
+      const pc = resumen.por_categoria || {};
+      document.getElementById('badgeTabArea').textContent = pc.area || 0;
+      document.getElementById('badgeTabHabilidad').textContent = pc.habilidad || 0;
+      document.getElementById('badgeTabTecnologia').textContent = pc.tecnologia || 0;
+      document.getElementById('badgeTabIdioma').textContent = pc.idioma || 0;
+      document.getElementById('badgeTabFormacion').textContent = pc.formacion || 0;
+    }
+
     function renderizarTabla() {
       const tbody = document.getElementById('catalogoTableBody');
       const emptyState = document.getElementById('catalogoEmptyState');
       const query = document.getElementById('catalogoSearchInput').value.toLowerCase().trim();
       const estadoFiltro = document.getElementById('filtroEstadoSelect').value;
 
-      const items = catalogosData[catalogoActual] || [];
-      
-      const filtrados = items.filter(item => {
-        const matchesQuery = !query || 
-          item.nombre.toLowerCase().includes(query) || 
-          item.codigo.toLowerCase().includes(query) || 
-          (item.detalle && item.detalle.toLowerCase().includes(query));
-        
-        const matchesEstado = estadoFiltro === 'todos' || item.estado.toLowerCase() === estadoFiltro;
-        
+      const filtrados = itemsCatalogo.filter(item => {
+        const matchesTab = catalogoActual === 'pendientes'
+          ? item.estado === 'pendiente_revision'
+          : item.categoria === catalogoActual;
+        if (!matchesTab) return false;
+
+        const matchesQuery = !query ||
+          item.nombre.toLowerCase().includes(query) ||
+          item.codigo.toLowerCase().includes(query) ||
+          (item.descripcion && item.descripcion.toLowerCase().includes(query));
+
+        const matchesEstado = catalogoActual === 'pendientes'
+          || estadoFiltro === 'todos'
+          || item.estado === estadoFiltro;
+
         return matchesQuery && matchesEstado;
       });
 
       if (filtrados.length === 0) {
         tbody.innerHTML = '';
         emptyState.style.display = 'block';
-      } else {
-        emptyState.style.display = 'none';
-        tbody.innerHTML = filtrados.map(item => {
-          const badgeClass = item.estado === 'Activo' ? 'tm-badge--success' : 'tm-badge--neutral';
-          const toggleActionText = item.estado === 'Activo' ? 'Ocultar' : 'Mostrar';
-          const toggleStyle = item.estado === 'Activo' ? '' : 'color: #2E7D32; border-color: #A5D6A7; background-color: #F1F8E9;';
-
-          // Regla real: Si tiene uso > 0, NO se puede eliminar (mostrar botón de Fusionar o candado)
-          let accionFinalHtml = '';
-          if (item.uso > 0) {
-            accionFinalHtml = `
-              <button class="tm-btn tm-btn--secondary tm-btn--sm" title="Unificar con otra opción para no romper datos" onclick="abrirModalFusionar('${item.id}')">
-                Fusionar
-              </button>
-            `;
-          } else {
-            accionFinalHtml = `
-              <button class="tm-btn tm-btn--danger tm-btn--sm" title="Eliminar opción sin perfiles vinculados" onclick="solicitarEliminar('${item.id}', '${item.nombre.replace(/'/g, "\\'")}')">
-                Eliminar
-              </button>
-            `;
-          }
-
-          return `
-            <tr>
-              <td style="padding: 14px 16px;">
-                <span style="font-family: monospace; font-size: 12px; font-weight: 700; background: var(--color-neutral-100); padding: 4px 8px; border-radius: 4px; color: var(--color-neutral-800);">
-                  ${item.codigo}
-                </span>
-              </td>
-              <td style="padding: 14px 16px;">
-                <strong style="color: var(--color-neutral-900); font-size: 1rem;">${item.nombre}</strong>
-              </td>
-              <td style="padding: 14px 16px; color: var(--color-neutral-600); max-width: 320px; white-space: normal; font-size: 0.92rem;">
-                ${item.detalle || '—'}
-              </td>
-              <td style="padding: 14px 16px; text-align: center;">
-                <strong style="color: ${item.uso > 0 ? 'var(--color-neutral-900)' : 'var(--color-neutral-400)'};">${item.uso}</strong>
-              </td>
-              <td style="padding: 14px 16px;">
-                <span class="tm-badge ${badgeClass}" style="font-weight: 700; font-size: 12px; padding: 4px 8px;">
-                  ${item.estado === 'Activo' ? 'Visible' : 'Oculto'}
-                </span>
-              </td>
-              <td style="padding: 14px 16px; text-align: right;">
-                <div class="tm-user-actions-group" style="grid-template-columns: 68px 72px 75px; gap: 6px;">
-                  <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="abrirModalEditar('${item.id}')">Editar</button>
-                  <button class="tm-btn tm-btn--secondary tm-btn--sm" style="${toggleStyle}" onclick="toggleEstadoItem('${item.id}')">${toggleActionText}</button>
-                  ${accionFinalHtml}
-                </div>
-              </td>
-            </tr>
-          `;
-        }).join('');
+        return;
       }
 
-      actualizarKPIs();
+      emptyState.style.display = 'none';
+      tbody.innerHTML = filtrados.map(item => {
+        const esPendiente = item.estado === 'pendiente_revision';
+        const esActivo = item.estado === 'activo';
+        const usos = Number(item.usos_referencia || 0);
+
+        const badgeClass = esPendiente ? 'tm-badge--warning' : (esActivo ? 'tm-badge--success' : 'tm-badge--neutral');
+        const badgeTexto = esPendiente ? 'Por curar' : (esActivo ? 'Visible' : 'Oculto');
+        const origenBadge = item.origen === 'usuario'
+          ? ' <span class="tm-badge tm-badge--warning" style="font-size: 10px; padding: 2px 6px; margin-left: 4px;">Sugerido</span>'
+          : '';
+
+        let accionesHtml = '';
+        if (esPendiente) {
+          accionesHtml = `
+            <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="aprobarItem(${item.id_catalogo_item})">Aprobar</button>
+            <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="abrirModalFusionar(${item.id_catalogo_item})">Fusionar</button>
+            <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="abrirModalEditar(${item.id_catalogo_item})">Editar</button>
+          `;
+        } else {
+          const toggleText = esActivo ? 'Ocultar' : 'Mostrar';
+          const toggleStyle = esActivo ? '' : 'color: #2E7D32; border-color: #A5D6A7; background-color: #F1F8E9;';
+          const accionFinal = usos > 0
+            ? `<button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="abrirModalFusionar(${item.id_catalogo_item})">Fusionar</button>`
+            : `<button class="tm-btn tm-btn--danger tm-btn--sm" onclick="solicitarEliminar(${item.id_catalogo_item}, '${item.nombre.replace(/'/g, "\\'")}')">Eliminar</button>`;
+
+          accionesHtml = `
+            <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="abrirModalEditar(${item.id_catalogo_item})">Editar</button>
+            <button class="tm-btn tm-btn--secondary tm-btn--sm" style="${toggleStyle}" onclick="toggleEstadoItem(${item.id_catalogo_item})">${toggleText}</button>
+            ${accionFinal}
+          `;
+        }
+
+        return `
+          <tr>
+            <td style="padding: 14px 16px;">
+              <span style="font-family: monospace; font-size: 12px; font-weight: 700; background: var(--color-neutral-100); padding: 4px 8px; border-radius: 4px; color: var(--color-neutral-800);">
+                ${item.codigo}
+              </span>
+            </td>
+            <td style="padding: 14px 16px;">
+              <strong style="color: var(--color-neutral-900); font-size: 1rem;">${item.nombre}</strong>${origenBadge}
+              ${catalogoActual === 'pendientes' ? `<div style="font-size: 11px; color: var(--color-neutral-500);">Categoría: ${item.categoria}</div>` : ''}
+            </td>
+            <td style="padding: 14px 16px; color: var(--color-neutral-600); max-width: 320px; white-space: normal; font-size: 0.92rem;">
+              ${item.descripcion || '—'}
+            </td>
+            <td style="padding: 14px 16px; text-align: center;">
+              <strong style="color: ${usos > 0 ? 'var(--color-neutral-900)' : 'var(--color-neutral-400)'};">${usos}</strong>
+            </td>
+            <td style="padding: 14px 16px;">
+              <span class="tm-badge ${badgeClass}" style="font-weight: 700; font-size: 12px; padding: 4px 8px;">${badgeTexto}</span>
+            </td>
+            <td style="padding: 14px 16px; text-align: right; white-space: nowrap;">
+              <div style="display: inline-flex; gap: 6px; justify-content: flex-end; flex-wrap: nowrap;">
+                ${accionesHtml}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
-    // Actualizar números de los 3 KPIs
-    function actualizarKPIs() {
-      let total = 0;
-      let activos = 0;
-      let inactivos = 0;
-
-      Object.values(catalogosData).forEach(lista => {
-        lista.forEach(item => {
-          total++;
-          if (item.estado === 'Activo') activos++;
-          else inactivos++;
-        });
-      });
-
-      document.getElementById('kpiTotalItems').textContent = total;
-      document.getElementById('kpiActivos').textContent = activos;
-      document.getElementById('kpiInactivos').textContent = inactivos;
-    }
-
-    // Cambiar de pestaña
     function cambiarCatalogo(catalogo, tabBtn) {
       catalogoActual = catalogo;
-      
       document.querySelectorAll('.tm-cat-tab-btn').forEach(t => t.classList.remove('tm-cat-tab-btn--active'));
       if (tabBtn) tabBtn.classList.add('tm-cat-tab-btn--active');
 
@@ -611,7 +617,6 @@
 
       document.getElementById('catalogoSearchInput').value = '';
       document.getElementById('filtroEstadoSelect').value = 'todos';
-
       renderizarTabla();
     }
 
@@ -619,43 +624,52 @@
       renderizarTabla();
     }
 
-    function toggleEstadoItem(id) {
-      const items = catalogosData[catalogoActual];
-      const item = items.find(i => i.id === id);
-      if (item) {
-        item.estado = item.estado === 'Activo' ? 'Inactivo' : 'Activo';
-        const msg = item.estado === 'Activo' ? `"${item.nombre}" ahora está visible` : `"${item.nombre}" ahora está oculto`;
-        showToast(msg, 'success');
-        renderizarTabla();
+    async function aprobarItem(id) {
+      const res = await ApiClient.actualizarCatalogoItem({ id_catalogo_item: id, accion: 'aprobar' });
+      if (res && res.success) {
+        showToast('Término aprobado y habilitado en el catálogo oficial', 'success');
+        await cargarCatalogosBD();
+      } else {
+        showToast(res.message || 'No se pudo aprobar el término', 'info');
+      }
+    }
+
+    async function toggleEstadoItem(id) {
+      const res = await ApiClient.actualizarCatalogoItem({ id_catalogo_item: id, accion: 'toggle' });
+      if (res && res.success) {
+        showToast('Visibilidad actualizada en base de datos', 'success');
+        await cargarCatalogosBD();
+      } else {
+        showToast(res.message || 'Error al cambiar visibilidad', 'info');
       }
     }
 
     function abrirModalCrear() {
-      const meta = catalogoMeta[catalogoActual];
+      const cat = catalogoActual === 'pendientes' ? 'area' : catalogoActual;
+      const meta = catalogoMeta[cat];
       document.getElementById('modalCatalogoTitle').textContent = `Nueva opción en ${meta.modalTitle}`;
       document.getElementById('modalCatalogoSubtitle').textContent = `Catálogo: ${meta.titulo}`;
       document.getElementById('itemModalId').value = '';
       document.getElementById('itemCodigoInput').value = '';
       document.getElementById('itemNombreInput').value = '';
       document.getElementById('itemDetalleInput').value = '';
-      document.getElementById('itemEstadoSelect').value = 'Activo';
+      document.getElementById('itemEstadoSelect').value = 'activo';
 
       document.getElementById('modalCatalogoItem').classList.add('tm-modal--open');
     }
 
     function abrirModalEditar(id) {
-      const items = catalogosData[catalogoActual];
-      const item = items.find(i => i.id === id);
+      const item = itemsCatalogo.find(i => Number(i.id_catalogo_item) === Number(id));
       if (!item) return;
 
-      const meta = catalogoMeta[catalogoActual];
+      const meta = catalogoMeta[item.categoria] || catalogoMeta.area;
       document.getElementById('modalCatalogoTitle').textContent = `Editar ${meta.modalTitle}`;
       document.getElementById('modalCatalogoSubtitle').textContent = `Código: ${item.codigo}`;
-      document.getElementById('itemModalId').value = item.id;
+      document.getElementById('itemModalId').value = item.id_catalogo_item;
       document.getElementById('itemCodigoInput').value = item.codigo;
       document.getElementById('itemNombreInput').value = item.nombre;
-      document.getElementById('itemDetalleInput').value = item.detalle || '';
-      document.getElementById('itemEstadoSelect').value = item.estado;
+      document.getElementById('itemDetalleInput').value = item.descripcion || '';
+      document.getElementById('itemEstadoSelect').value = item.estado === 'inactivo' ? 'inactivo' : 'activo';
 
       document.getElementById('modalCatalogoItem').classList.add('tm-modal--open');
     }
@@ -664,56 +678,62 @@
       document.getElementById('modalCatalogoItem').classList.remove('tm-modal--open');
     }
 
-    function guardarItemCatalogo(e) {
+    async function guardarItemCatalogo(e) {
       e.preventDefault();
       const id = document.getElementById('itemModalId').value;
       const codigo = document.getElementById('itemCodigoInput').value.trim().toUpperCase();
       const nombre = document.getElementById('itemNombreInput').value.trim();
-      const detalle = document.getElementById('itemDetalleInput').value.trim();
+      const descripcion = document.getElementById('itemDetalleInput').value.trim();
       const estado = document.getElementById('itemEstadoSelect').value;
 
-      const items = catalogosData[catalogoActual];
-
+      let res;
       if (id) {
-        const item = items.find(i => i.id === id);
-        if (item) {
-          item.codigo = codigo;
-          item.nombre = nombre;
-          item.detalle = detalle;
-          item.estado = estado;
-          showToast(`Opción "${nombre}" actualizada`, 'success');
-        }
-      } else {
-        const nuevoId = 'ITEM-' + Date.now().toString().slice(-4);
-        items.unshift({
-          id: nuevoId,
+        res = await ApiClient.actualizarCatalogoItem({
+          id_catalogo_item: Number(id),
+          accion: 'editar',
           codigo,
           nombre,
-          detalle,
-          uso: 0,
+          descripcion,
           estado
         });
-        showToast(`Opción "${nombre}" guardada con éxito`, 'success');
+      } else {
+        const categoria = catalogoActual === 'pendientes' ? 'area' : catalogoActual;
+        res = await ApiClient.crearCatalogoItem({
+          categoria,
+          codigo,
+          nombre,
+          descripcion,
+          estado,
+          origen: 'sistema'
+        });
       }
 
-      cerrarModalCatalogo();
-      renderizarTabla();
+      if (res && res.success) {
+        showToast(res.message || 'Catálogo actualizado', 'success');
+        cerrarModalCatalogo();
+        await cargarCatalogosBD();
+      } else {
+        showToast(res.message || 'No se pudo guardar la opción', 'info');
+      }
     }
 
-    // Modal Fusionar (Merge de opciones en uso)
     function abrirModalFusionar(id) {
-      const items = catalogosData[catalogoActual];
-      itemAFusionar = items.find(i => i.id === id);
+      itemAFusionar = itemsCatalogo.find(i => Number(i.id_catalogo_item) === Number(id));
       if (!itemAFusionar) return;
 
       document.getElementById('fusionOrigenNombre').textContent = `"${itemAFusionar.nombre}"`;
-      document.getElementById('fusionOrigenUsos').textContent = itemAFusionar.uso;
+      document.getElementById('fusionOrigenUsos').textContent = itemAFusionar.usos_referencia || 0;
 
       const selectDestino = document.getElementById('selectOpcionDestino');
-      selectDestino.innerHTML = items
-        .filter(i => i.id !== id && i.estado === 'Activo')
-        .map(i => `<option value="${i.id}">${i.nombre} (${i.uso} perfiles actuales)</option>`)
-        .join('');
+      const opcionesDestino = itemsCatalogo.filter(i =>
+        Number(i.id_catalogo_item) !== Number(id) &&
+        i.categoria === itemAFusionar.categoria &&
+        i.estado === 'activo'
+      );
+
+      selectDestino.innerHTML = opcionesDestino.map(i =>
+        `<option value="${i.id_catalogo_item}">${i.nombre} (${i.usos_referencia || 0} usos)</option>`
+      ).join('');
 
       document.getElementById('modalFusionarItem').classList.add('tm-modal--open');
     }
@@ -723,26 +743,27 @@
       itemAFusionar = null;
     }
 
-    function ejecutarFusion() {
+    async function ejecutarFusion() {
       if (!itemAFusionar) return;
-
-      const destinoId = document.getElementById('selectOpcionDestino').value;
-      const items = catalogosData[catalogoActual];
-      const destinoItem = items.find(i => i.id === destinoId);
-
-      if (destinoItem) {
-        destinoItem.uso += itemAFusionar.uso;
-        const nombreOrigen = itemAFusionar.nombre;
-        
-        // El origen pasa a tener 0 usos y queda oculto
-        itemAFusionar.uso = 0;
-        itemAFusionar.estado = 'Inactivo';
-
-        showToast(`"${nombreOrigen}" fusionado con éxito en "${destinoItem.nombre}"`, 'success');
+      const idDestino = Number(document.getElementById('selectOpcionDestino').value);
+      if (!idDestino) {
+        showToast('Selecciona una opción oficial de destino', 'info');
+        return;
       }
 
-      cerrarModalFusionar();
-      renderizarTabla();
+      const res = await ApiClient.actualizarCatalogoItem({
+        accion: 'fusionar',
+        id_origen: Number(itemAFusionar.id_catalogo_item),
+        id_destino: idDestino
+      });
+
+      if (res && res.success) {
+        showToast('Fusión completada y referencias actualizadas', 'success');
+        cerrarModalFusionar();
+        await cargarCatalogosBD();
+      } else {
+        showToast(res.message || 'No se pudo ejecutar la fusión', 'info');
+      }
     }
 
     function solicitarEliminar(id, nombre) {
@@ -756,32 +777,26 @@
       itemAEliminarId = null;
     }
 
-    function ejecutarEliminacion() {
+    async function ejecutarEliminacion() {
       if (!itemAEliminarId) return;
-
-      const items = catalogosData[catalogoActual];
-      const index = items.findIndex(i => i.id === itemAEliminarId);
-      if (index !== -1) {
-        const nombreEliminado = items[index].nombre;
-        items.splice(index, 1);
-        showToast(`"${nombreEliminado}" eliminado correctamente`, 'info');
+      const res = await ApiClient.eliminarCatalogoItem(Number(itemAEliminarId));
+      if (res && res.success) {
+        showToast('Opción eliminada correctamente', 'info');
+        cerrarModalEliminar();
+        await cargarCatalogosBD();
+      } else {
+        showToast(res.message || 'No se pudo eliminar', 'info');
       }
-
-      cerrarModalEliminar();
-      renderizarTabla();
     }
 
-    // Dropdown de perfil
     const profileDropdownBtn = document.getElementById('profileDropdownBtn');
     const profileDropdownMenu = document.getElementById('profileDropdownMenu');
-
     if (profileDropdownBtn && profileDropdownMenu) {
       profileDropdownBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         profileDropdownMenu.classList.toggle('is-active');
         profileDropdownMenu.classList.toggle('tm-dropdown__menu--open');
       });
-
       document.addEventListener('click', (e) => {
         if (!profileDropdownBtn.contains(e.target)) {
           profileDropdownMenu.classList.remove('is-active');
@@ -790,10 +805,8 @@
       });
     }
 
-    // Toggle Sidebar
     const sidebarToggle = document.getElementById('sidebarToggle');
     const dashboardLayout = document.querySelector('.tm-dashboard-layout');
-
     if (sidebarToggle && dashboardLayout) {
       sidebarToggle.addEventListener('click', () => {
         dashboardLayout.classList.toggle('tm-sidebar-collapsed');
@@ -811,11 +824,9 @@
       const toastIcon = document.getElementById('toastIcon');
       if (toast && toastMsg) {
         toastMsg.textContent = message;
-        if (type === 'info') {
-          toastIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
-        } else {
-          toastIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-        }
+        toastIcon.innerHTML = type === 'info'
+          ? '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+          : '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
         toast.style.transform = 'translateY(0)';
         toast.style.opacity = '1';
         setTimeout(() => {
@@ -834,7 +845,7 @@
     });
 
     document.addEventListener('DOMContentLoaded', () => {
-      renderizarTabla();
+      cargarCatalogosBD();
     });
   </script>
 </body>
