@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gestión de Usuarios | TalentMatch AI</title>
+  <title>Empresas y Cuentas | TalentMatch AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
 <body class="tm-admin-page">
   <div class="tm-dashboard-layout">
 
-    <!-- SIDEBAR DE ADMINISTRACIÓN -->
+    <!-- sidebar de administracion -->
     <aside class="tm-sidebar" id="tmSidebar">
       <div class="tm-sidebar__header">
         <a href="dashboard.html" style="display: flex; align-items: center; text-decoration: none;">
@@ -36,7 +36,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
           </svg>
-          <span class="tm-sidebar__label">Usuarios</span>
+          <span class="tm-sidebar__label">Empresas y Cuentas</span>
         </a>
         <a href="catalogos.html" class="tm-sidebar__item">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -54,7 +54,7 @@
       </nav>
     </aside>
 
-    <!-- NAVBAR SUPERIOR -->
+    <!-- navbar superior -->
     <header class="tm-navbar">
       <div class="tm-navbar__left">
         <button class="tm-navbar__toggle" id="sidebarToggle" aria-label="Alternar barra lateral">
@@ -62,17 +62,15 @@
             <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
-        <h1 class="tm-navbar__title">Gestión de Usuarios</h1>
+        <h1 class="tm-navbar__title">Empresas y Cuentas</h1>
       </div>
 
       <div class="tm-navbar__right">
-        <!-- Indicador de Sistema Online -->
         <div class="tm-health-indicator" style="margin-right: var(--space-2); display: flex; align-items: center; gap: 6px;">
           <span class="tm-health-dot"></span>
-          <span style="font-size: var(--text-caption); font-weight: 700; color: #2E7D32;">Motor IA Operativo</span>
+          <span style="font-size: var(--text-caption); font-weight: 700; color: #2E7D32;">Sistema en línea</span>
         </div>
 
-        <!-- Dropdown Usuario Administrador -->
         <div class="tm-dropdown">
           <button class="tm-dropdown__toggle" id="profileDropdownBtn">
             <span class="tm-avatar tm-avatar--sm">AD</span>
@@ -81,12 +79,12 @@
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </button>
-          
+
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
               <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900); margin: 0 0 2px 0;">Administrador del Sistema</p>
               <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600); margin: 0 0 var(--space-2) 0;">admin@talentmatch.com</p>
-              <span class="tm-badge tm-badge--error" style="font-size: 11px; font-weight: 700;">Super Administrador</span>
+              <span class="tm-badge tm-badge--primary" style="font-size: 11px; font-weight: 700;">Administrador</span>
             </div>
             <div style="padding: var(--space-2);">
               <a href="dashboard.html" class="tm-dropdown__item">
@@ -113,80 +111,39 @@
       </div>
     </header>
 
-    <!-- CONTENIDO PRINCIPAL -->
+    <!-- contenido principal -->
     <main class="tm-main tm-page-content">
       <div class="tm-admin-dashboard" style="max-width: 1300px; margin: 0 auto;">
 
-        <!-- HERO HEADER -->
         <div class="tm-admin-hero">
           <div>
-            <h2 class="tm-admin-hero__title">Gestión Global de Usuarios</h2>
+            <h2 class="tm-admin-hero__title">Verificación de Empresas y Soporte</h2>
             <p class="tm-admin-hero__subtitle">
-              Auditoría centralizada de cuentas, control de roles (Postulante, Empresa, Reclutador, Admin) y moderación de estados.
+              Validación tributaria de empresas contratantes y búsqueda puntual de cuentas por correo o documento para soporte y control de acceso.
             </p>
           </div>
         </div>
 
-        <!-- BANNER DE MÉTRICAS RÁPIDAS (KPI STRIP) -->
+        <!-- metricas kpi -->
         <section class="tm-kpi-grid">
-          <!-- Total Cuentas -->
           <div class="tm-kpi-card">
             <div>
               <div class="tm-kpi-card__header">
                 <div class="tm-kpi-card__icon tm-kpi-card__icon--primary">
                   <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>
                   </svg>
                 </div>
-                <span class="tm-badge tm-badge--primary" style="font-weight: 700;">100% Ecosistema</span>
+                <span class="tm-badge tm-badge--primary" style="font-weight: 700;">Directorio B2B</span>
               </div>
-              <p class="tm-kpi-card__value">1,428</p>
-              <p class="tm-kpi-card__label">Total Cuentas Registradas</p>
+              <p class="tm-kpi-card__value" id="kpiTotalEmpresas">3</p>
+              <p class="tm-kpi-card__label">Empresas Registradas</p>
             </div>
             <div class="tm-kpi-card__footer">
-              <span>980 Postulantes • 320 Empresas</span>
+              <span>Organizaciones empleadoras</span>
             </div>
           </div>
 
-          <!-- Cuentas Activas -->
-          <div class="tm-kpi-card">
-            <div>
-              <div class="tm-kpi-card__header">
-                <div class="tm-kpi-card__icon tm-kpi-card__icon--success">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                </div>
-                <span class="tm-badge tm-badge--success" style="font-weight: 700;">97.1% Operativos</span>
-              </div>
-              <p class="tm-kpi-card__value">1,386</p>
-              <p class="tm-kpi-card__label">Cuentas Activas</p>
-            </div>
-            <div class="tm-kpi-card__footer">
-              <span style="color: #2E7D32;">Acceso Habilitado</span>
-            </div>
-          </div>
-
-          <!-- Cuentas Bloqueadas / Suspendidas -->
-          <div class="tm-kpi-card">
-            <div>
-              <div class="tm-kpi-card__header">
-                <div class="tm-kpi-card__icon tm-kpi-card__icon--warning" style="background: #FFEBEE; color: #C62828;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
-                  </svg>
-                </div>
-                <span class="tm-badge tm-badge--error" style="font-weight: 700;">Moderación</span>
-              </div>
-              <p class="tm-kpi-card__value" style="color: #C62828;">42</p>
-              <p class="tm-kpi-card__label">Cuentas Bloqueadas / Suspendidas</p>
-            </div>
-            <div class="tm-kpi-card__footer">
-              <span style="color: #C62828;">Acceso Restringido</span>
-            </div>
-          </div>
-
-          <!-- Pendientes de Verificación -->
           <div class="tm-kpi-card">
             <div>
               <div class="tm-kpi-card__header">
@@ -195,188 +152,142 @@
                     <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                   </svg>
                 </div>
-                <span class="tm-badge tm-badge--warning" style="font-weight: 700;">Revisión KYC</span>
+                <span class="tm-badge tm-badge--warning" style="font-weight: 700;">Revisión RUC</span>
               </div>
-              <p class="tm-kpi-card__value">6</p>
-              <p class="tm-kpi-card__label">Pendientes de Verificación RUC</p>
+              <p class="tm-kpi-card__value" id="kpiPendientesEmpresas">1</p>
+              <p class="tm-kpi-card__label">Pendientes de Verificación</p>
             </div>
             <div class="tm-kpi-card__footer">
-              <span>Empresas en Espera</span>
+              <span>Empresas en espera de validación</span>
+            </div>
+          </div>
+
+          <div class="tm-kpi-card">
+            <div>
+              <div class="tm-kpi-card__header">
+                <div class="tm-kpi-card__icon tm-kpi-card__icon--success">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </div>
+                <span class="tm-badge tm-badge--success" style="font-weight: 700;">Habilitadas</span>
+              </div>
+              <p class="tm-kpi-card__value" id="kpiVerificadasEmpresas">1</p>
+              <p class="tm-kpi-card__label">Empresas Verificadas</p>
+            </div>
+            <div class="tm-kpi-card__footer">
+              <span style="color: #2E7D32;">RUC validado y activo</span>
+            </div>
+          </div>
+
+          <div class="tm-kpi-card">
+            <div>
+              <div class="tm-kpi-card__header">
+                <div class="tm-kpi-card__icon tm-kpi-card__icon--warning" style="background: #FFEBEE; color: #C62828;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                  </svg>
+                </div>
+                <span class="tm-badge tm-badge--error" style="font-weight: 700;">Control</span>
+              </div>
+              <p class="tm-kpi-card__value" id="kpiSuspendidasEmpresas" style="color: #C62828;">1</p>
+              <p class="tm-kpi-card__label">Empresas Suspendidas</p>
+            </div>
+            <div class="tm-kpi-card__footer">
+              <span style="color: #C62828;">Acceso corporativo restringido</span>
             </div>
           </div>
         </section>
 
-        <!-- SECCIÓN DE TABLA DE USUARIOS Y BUSCADOR SIMPLE -->
+        <!-- contenedor de empresas y soporte puntual -->
         <section class="tm-feed-card">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
-            <div>
-              <h3 class="tm-chart-card__title">Directorio General de Usuarios</h3>
-              <p class="tm-chart-card__subtitle">Listado de cuentas registradas en la plataforma</p>
+          <div class="tm-tabs" style="margin-bottom: var(--space-6);">
+            <button type="button" class="tm-tabs__tab tm-tabs__tab--active" id="tabBtnEmpresas" onclick="cambiarTab('empresas')">
+              Empresas y Verificación RUC
+            </button>
+            <button type="button" class="tm-tabs__tab" id="tabBtnSoporte" onclick="cambiarTab('soporte')">
+              Soporte de Cuentas
+            </button>
+          </div>
+
+          <!-- empresas -->
+          <div id="panelEmpresas" class="tm-admin-tab">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
+              <div>
+                <h3 class="tm-chart-card__title">Empresas Contratantes</h3>
+                <p class="tm-chart-card__subtitle">Revisa el RUC, valida cuentas corporativas nuevas o suspende organizaciones infractoras</p>
+              </div>
+              <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center;">
+                <select id="filtroEstadoEmpresa" class="tm-form__input" style="width: 190px;" onchange="cargarEmpresas()">
+                  <option value="">Todos los estados</option>
+                  <option value="pendiente">Pendientes de RUC</option>
+                  <option value="verificada">Verificadas</option>
+                  <option value="suspendida">Suspendidas</option>
+                </select>
+                <input type="search" id="empresaSearchInput" class="tm-form__input" style="width: 280px;" placeholder="Buscar por razón social, RUC o correo..." oninput="filtrarEmpresasLocal()">
+              </div>
             </div>
-            <!-- BUSCADOR SIMPLE POR TEXTO EN TIEMPO REAL -->
-            <div style="width: 100%; max-width: 380px; position: relative;">
-              <input type="search" id="userSearchInput" class="tm-form__input" placeholder="Buscar por nombre, correo o entidad..." oninput="filtrarUsuariosTexto(this.value)">
+
+            <div style="overflow-x: auto;">
+              <table class="tm-table">
+                <thead>
+                  <tr>
+                    <th>Empresa / RUC</th>
+                    <th>Correo Corporativo</th>
+                    <th>Sector y Sede</th>
+                    <th>Actividad</th>
+                    <th>Verificación</th>
+                    <th style="text-align: right;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="empresasTableBody">
+                  <tr>
+                    <td colspan="6" style="text-align: center; padding: 28px; color: var(--color-neutral-500);">Cargando empresas desde MySQL...</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
-          <div style="overflow-x: auto;">
-            <table class="tm-table" id="usersTable">
-              <thead>
-                <tr>
-                  <th>Usuario / Entidad</th>
-                  <th>Correo Electrónico</th>
-                  <th>Rol Asignado</th>
-                  <th>Fecha Registro</th>
-                  <th>Estado</th>
-                  <th style="text-align: right;">Acciones de Control</th>
-                </tr>
-              </thead>
-              <tbody id="usersTableBody">
-                <!-- Fila 1: Postulante -->
-                <tr data-search="carlos eduardo lopez carlos.lopez@example.com postulante">
-                  <td>
-                    <div class="tm-feed-event-cell">
-                      <div class="tm-feed-avatar" style="background: linear-gradient(135deg, #1A1A2E, #2D2D44);">CL</div>
-                      <div>
-                        <strong style="color: var(--color-neutral-900);">Carlos Eduardo López</strong>
-                        <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">ID: USR-1042 • Full Stack Dev</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>carlos.lopez@example.com</td>
-                  <td><span class="tm-badge tm-badge--info" style="font-weight: 700;">Postulante</span></td>
-                  <td>12/08/2026</td>
-                  <td><span class="tm-badge tm-badge--success" style="font-weight: 700;">Activo</span></td>
-                  <td style="text-align: right;">
-                    <div class="tm-user-actions-group">
-                      <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="abrirModalEditarRol('USR-1042', 'Carlos Eduardo López', 'Postulante')">Editar Rol</button>
-                      <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="toggleEstadoUsuario(this, 'Carlos Eduardo López')">Bloquear</button>
-                      <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalInspeccionar('USR-1042', 'Carlos Eduardo López', 'carlos.lopez@example.com', 'Postulante', 'Activo', '12/08/2026', '192.168.1.45', 'Verificado (DNI/CV Verificado)')">Inspeccionar</button>
-                    </div>
-                  </td>
-                </tr>
+          <!-- soporte puntual de cuentas -->
+          <div id="panelSoporte" class="tm-admin-tab" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
+              <div>
+                <h3 class="tm-chart-card__title">Búsqueda Puntual de Cuentas</h3>
+                <p class="tm-chart-card__subtitle">
+                  Busca una cuenta específica por correo electrónico o número de documento para atender tickets de soporte o revisar cuentas suspendidas.
+                </p>
+              </div>
+              <button type="button" class="tm-btn tm-btn--secondary tm-btn--sm" onclick="verCuentasSuspendidas()">
+                Ver solo suspendidas
+              </button>
+            </div>
 
-                <!-- Fila 2: Empresa Verificada -->
-                <tr data-search="techcorp internacional s.a. contacto@techcorp.com empresa">
-                  <td>
-                    <div class="tm-feed-event-cell">
-                      <div class="tm-feed-avatar" style="background: linear-gradient(135deg, #0D47A1, #1976D2);">TC</div>
-                      <div>
-                        <strong style="color: var(--color-neutral-900);">TechCorp Internacional S.A.</strong>
-                        <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">ID: EMP-204 • RUC: 20601234567</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>contacto@techcorp.com</td>
-                  <td><span class="tm-badge tm-badge--primary" style="font-weight: 700;">Empresa</span></td>
-                  <td>03/05/2026</td>
-                  <td><span class="tm-badge tm-badge--success" style="font-weight: 700;">Activo</span></td>
-                  <td style="text-align: right;">
-                    <div class="tm-user-actions-group">
-                      <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="abrirModalEditarRol('EMP-204', 'TechCorp Internacional S.A.', 'Empresa')">Editar Rol</button>
-                      <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="toggleEstadoUsuario(this, 'TechCorp Internacional S.A.')">Bloquear</button>
-                      <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalInspeccionar('EMP-204', 'TechCorp Internacional S.A.', 'contacto@techcorp.com', 'Empresa', 'Activo', '03/05/2026', '186.28.110.12', 'RUC Verificado • Plan Enterprise')">Inspeccionar</button>
-                    </div>
-                  </td>
-                </tr>
+            <form onsubmit="buscarCuentaSoporte(event)" style="display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-6);">
+              <input type="search" id="soporteSearchInput" class="tm-form__input" style="flex: 1; min-width: 260px;" placeholder="Ingresa correo electrónico, DNI o RUC (ej. postulante@talentmatch.com o 45678912)...">
+              <button type="submit" class="tm-btn tm-btn--primary">Buscar cuenta</button>
+            </form>
 
-                <!-- Fila 3: Reclutador -->
-                <tr data-search="ana patricia martinez ana.martinez@talentmatch.com reclutador">
-                  <td>
-                    <div class="tm-feed-event-cell">
-                      <div class="tm-feed-avatar" style="background: linear-gradient(135deg, #F57F17, #FFA000);">AM</div>
-                      <div>
-                        <strong style="color: var(--color-neutral-900);">Ana Patricia Martínez</strong>
-                        <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">ID: REC-082 • Reclutador TechCorp</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>ana.martinez@talentmatch.com</td>
-                  <td><span class="tm-badge tm-badge--warning" style="font-weight: 700;">Reclutador</span></td>
-                  <td>21/03/2026</td>
-                  <td><span class="tm-badge tm-badge--success" style="font-weight: 700;">Activo</span></td>
-                  <td style="text-align: right;">
-                    <div class="tm-user-actions-group">
-                      <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="abrirModalEditarRol('REC-082', 'Ana Patricia Martínez', 'Reclutador')">Editar Rol</button>
-                      <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="toggleEstadoUsuario(this, 'Ana Patricia Martínez')">Bloquear</button>
-                      <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalInspeccionar('REC-082', 'Ana Patricia Martínez', 'ana.martinez@talentmatch.com', 'Reclutador', 'Activo', '21/03/2026', '201.240.89.54', 'Vinculada a TechCorp S.A.')">Inspeccionar</button>
-                    </div>
-                  </td>
-                </tr>
+            <div id="soporteEmptyState" style="text-align: center; padding: var(--space-8); background: var(--color-neutral-50); border: 1px dashed var(--color-neutral-300); border-radius: var(--radius-lg); color: var(--color-neutral-600);">
+              <p style="margin: 0; font-weight: 700; color: var(--color-neutral-800);">Búsqueda bajo demanda</p>
+              <p style="margin: 6px 0 0; font-size: var(--text-body-sm);">Escribe un correo o documento arriba para consultar la cuenta, o haz clic en "Ver solo suspendidas".</p>
+            </div>
 
-                <!-- Fila 4: Postulante Bloqueado -->
-                <tr data-search="maria fernanda garcia maria.garcia@mail.com postulante">
-                  <td>
-                    <div class="tm-feed-event-cell">
-                      <div class="tm-feed-avatar" style="background: #C62828;">MG</div>
-                      <div>
-                        <strong style="color: var(--color-neutral-900);">María Fernanda García</strong>
-                        <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">ID: USR-1089 • Frontend Dev</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>maria.garcia@mail.com</td>
-                  <td><span class="tm-badge tm-badge--info" style="font-weight: 700;">Postulante</span></td>
-                  <td>30/07/2026</td>
-                  <td><span class="tm-badge tm-badge--error" style="font-weight: 700;">Bloqueado</span></td>
-                  <td style="text-align: right;">
-                    <div class="tm-user-actions-group">
-                      <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="abrirModalEditarRol('USR-1089', 'María Fernanda García', 'Postulante')">Editar Rol</button>
-                      <button class="tm-btn tm-btn--secondary tm-btn--sm" style="color: #2E7D32; border-color: #A5D6A7; background-color: #F1F8E9;" onclick="toggleEstadoUsuario(this, 'María Fernanda García')">Desbloquear</button>
-                      <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalInspeccionar('USR-1089', 'María Fernanda García', 'maria.garcia@mail.com', 'Postulante', 'Bloqueado', '30/07/2026', '190.113.88.2', 'Suspendido por inactividad prolongada')">Inspeccionar</button>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Fila 5: Empresa Pendiente RUC -->
-                <tr data-search="pixelcraft studios s.a.c. rrhh@pixelcraft.com empresa">
-                  <td>
-                    <div class="tm-feed-event-cell">
-                      <div class="tm-feed-avatar" style="background: linear-gradient(135deg, #4A148C, #7B1FA2);">PC</div>
-                      <div>
-                        <strong style="color: var(--color-neutral-900);">PixelCraft Studios S.A.C.</strong>
-                        <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">ID: EMP-205 • Pendiente Validación</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>rrhh@pixelcraft.com</td>
-                  <td><span class="tm-badge tm-badge--primary" style="font-weight: 700;">Empresa</span></td>
-                  <td>01/10/2026</td>
-                  <td><span class="tm-badge tm-badge--warning" style="font-weight: 700;">Pendiente</span></td>
-                  <td style="text-align: right;">
-                    <div class="tm-user-actions-group">
-                      <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="abrirModalEditarRol('EMP-205', 'PixelCraft Studios S.A.C.', 'Empresa')">Editar Rol</button>
-                      <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="toggleEstadoUsuario(this, 'PixelCraft Studios S.A.C.')">Bloquear</button>
-                      <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalInspeccionar('EMP-205', 'PixelCraft Studios S.A.C.', 'rrhh@pixelcraft.com', 'Empresa', 'Pendiente', '01/10/2026', '201.240.89.54', 'RUC en revisión por el área legal')">Inspeccionar</button>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Fila 6: Super Administrador -->
-                <tr data-search="administrador del sistema admin@talentmatch.com admin">
-                  <td>
-                    <div class="tm-feed-event-cell">
-                      <div class="tm-feed-avatar" style="background: linear-gradient(135deg, #1A1A2E, #B71C1C);">AD</div>
-                      <div>
-                        <strong style="color: var(--color-neutral-900);">Administrador del Sistema</strong>
-                        <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">ID: ADM-001 • Root System</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>admin@talentmatch.com</td>
-                  <td><span class="tm-badge tm-badge--error" style="font-weight: 700;">Admin</span></td>
-                  <td>01/01/2026</td>
-                  <td><span class="tm-badge tm-badge--success" style="font-weight: 700;">Activo</span></td>
-                  <td style="text-align: right;">
-                    <div class="tm-user-actions-group">
-                      <button class="tm-btn tm-btn--secondary tm-btn--sm" disabled style="opacity: 0.5; cursor: not-allowed;" title="No se puede modificar el super admin">Editar Rol</button>
-                      <button class="tm-btn tm-btn--secondary tm-btn--sm" disabled style="opacity: 0.4; cursor: not-allowed;" title="Protegido por el sistema">Protegido</button>
-                      <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalInspeccionar('ADM-001', 'Administrador del Sistema', 'admin@talentmatch.com', 'Admin', 'Activo', '01/01/2026', '127.0.0.1', 'Super Administrador Principal (Root)')">Inspeccionar</button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+            <div id="soporteTableWrapper" style="overflow-x: auto; display: none;">
+              <table class="tm-table">
+                <thead>
+                  <tr>
+                    <th>Cuenta</th>
+                    <th>Correo Electrónico</th>
+                    <th>Perfil</th>
+                    <th>Documento</th>
+                    <th>Estado</th>
+                    <th style="text-align: right;">Acciones de Soporte</th>
+                  </tr>
+                </thead>
+                <tbody id="soporteTableBody"></tbody>
+              </table>
+            </div>
           </div>
         </section>
 
@@ -385,85 +296,45 @@
 
   </div>
 
-  <!-- MODAL: EDITAR ROL DE USUARIO -->
-  <div class="tm-modal" id="modalEditarRol" role="dialog" aria-modal="true">
-    <div class="tm-modal__overlay" onclick="cerrarModalEditarRol()"></div>
-    <div class="tm-modal__dialog" style="max-width: 480px;">
-      <div class="tm-modal__header">
-        <div>
-          <h3 class="tm-modal__title">Modificar Rol de Usuario</h3>
-          <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 2px 0 0;" id="modalEditRolUserName">Carlos Eduardo López</p>
-        </div>
-        <button class="tm-modal__close" onclick="cerrarModalEditarRol()" aria-label="Cerrar modal">&times;</button>
-      </div>
-
-      <div class="tm-modal__body">
-        <form id="formEditarRol" onsubmit="guardarRolUsuario(event)">
-          <input type="hidden" id="modalEditRolUserId">
-          <div class="tm-form-group">
-            <label class="tm-form__label" for="selectNuevoRol">Rol Asignado en el Ecosistema</label>
-            <select id="selectNuevoRol" class="tm-form__input">
-              <option value="Postulante">Postulante Profesionales</option>
-              <option value="Empresa">Empresa Contratante</option>
-              <option value="Reclutador">Reclutador / Headhunter</option>
-              <option value="Admin">Administrador del Sistema</option>
-            </select>
-          </div>
-
-          <div style="margin-top: var(--space-4); background: var(--color-neutral-50); border: 1px solid var(--color-neutral-200); padding: var(--space-3); border-radius: var(--radius-md);">
-            <p style="font-size: var(--text-caption); color: var(--color-neutral-600); margin: 0;">
-              <strong>Nota:</strong> Cambiar el rol alterará de inmediato los permisos de acceso y el panel de control correspondiente al usuario.
-            </p>
-          </div>
-
-          <div class="tm-modal__footer" style="padding-left:0; padding-right:0; padding-bottom:0; margin-top: var(--space-5);">
-            <button type="button" class="tm-btn tm-btn--secondary" onclick="cerrarModalEditarRol()">Cancelar</button>
-            <button type="submit" class="tm-btn tm-btn--primary">Guardar Cambios</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: INSPECCIONAR DETALLE DE USUARIO -->
-  <div class="tm-modal" id="modalInspeccionarUsuario" role="dialog" aria-modal="true">
+  <!-- modal: inspeccionar detalle -->
+  <div class="tm-modal" id="modalInspeccionar" role="dialog" aria-modal="true">
     <div class="tm-modal__overlay" onclick="cerrarModalInspeccionar()"></div>
-    <div class="tm-modal__dialog" style="max-width: 540px;">
+    <div class="tm-modal__dialog" style="max-width: 560px;">
       <div class="tm-modal__header">
         <div>
-          <h3 class="tm-modal__title">Ficha Técnica de Usuario</h3>
-          <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 2px 0 0;" id="inspUserId">ID: USR-1042</p>
+          <h3 class="tm-modal__title" id="inspModalTitle">Ficha Técnica</h3>
+          <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 2px 0 0;" id="inspSubId">ID</p>
         </div>
         <button class="tm-modal__close" onclick="cerrarModalInspeccionar()" aria-label="Cerrar modal">&times;</button>
       </div>
 
       <div class="tm-modal__body">
         <div style="display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-5); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
-          <div class="tm-avatar tm-avatar--lg" id="inspAvatar" style="background: var(--color-primary-700); font-weight: 700;">CL</div>
+          <div class="tm-avatar tm-avatar--lg" id="inspAvatar" style="background: var(--color-primary-700); font-weight: 700;">TM</div>
           <div>
-            <h4 style="margin: 0 0 2px 0; font-size: 1.15rem; color: var(--color-neutral-900);" id="inspUserName">Carlos Eduardo López</h4>
-            <p style="margin: 0 0 4px 0; font-size: var(--text-body-sm); color: var(--color-neutral-600);" id="inspUserEmail">carlos.lopez@example.com</p>
+            <h4 style="margin: 0 0 2px 0; font-size: 1.15rem; color: var(--color-neutral-900);" id="inspName">-</h4>
+            <p style="margin: 0 0 6px 0; font-size: var(--text-body-sm); color: var(--color-neutral-600);" id="inspEmail">-</p>
             <div style="display: flex; gap: 6px;">
-              <span class="tm-badge tm-badge--info" id="inspUserRol">Postulante</span>
-              <span class="tm-badge tm-badge--success" id="inspUserEstado">Activo</span>
+              <span class="tm-badge tm-badge--primary" id="inspBadgeTipo">-</span>
+              <span class="tm-badge tm-badge--success" id="inspBadgeEstado">-</span>
             </div>
           </div>
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-4);">
           <div style="background: var(--color-neutral-50); padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--color-neutral-200);">
-            <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 0 0 2px 0; font-weight: 700;">Fecha de Alta</p>
-            <p style="font-size: var(--text-body-sm); color: var(--color-neutral-900); margin: 0; font-weight: 600;" id="inspUserFecha">12/08/2026</p>
+            <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 0 0 2px 0; font-weight: 700;" id="inspField1Label">Documento / RUC</p>
+            <p style="font-size: var(--text-body-sm); color: var(--color-neutral-900); margin: 0; font-weight: 600;" id="inspField1Val">-</p>
           </div>
           <div style="background: var(--color-neutral-50); padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--color-neutral-200);">
-            <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 0 0 2px 0; font-weight: 700;">IP de Registro</p>
-            <p style="font-size: var(--text-body-sm); color: var(--color-neutral-900); margin: 0; font-weight: 600;" id="inspUserIp">192.168.1.45</p>
+            <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 0 0 2px 0; font-weight: 700;" id="inspField2Label">Fecha de Alta</p>
+            <p style="font-size: var(--text-body-sm); color: var(--color-neutral-900); margin: 0; font-weight: 600;" id="inspField2Val">-</p>
           </div>
         </div>
 
-        <div style="background: var(--color-neutral-50); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-neutral-200);">
-          <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 0 0 4px 0; font-weight: 700;">Estado de Validación & Verificación</p>
-          <p style="font-size: var(--text-body-sm); color: var(--color-neutral-800); margin: 0;" id="inspUserNote">Verificado (DNI/CV Verificado)</p>
+        <div style="background: var(--color-neutral-50); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-neutral-200);" id="inspDetalleBloque">
+          <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 0 0 4px 0; font-weight: 700;" id="inspExtraLabel">Información Adicional</p>
+          <div style="font-size: var(--text-body-sm); color: var(--color-neutral-800); margin: 0;" id="inspExtraVal">-</div>
         </div>
       </div>
 
@@ -473,26 +344,23 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFICACIONES -->
+  <!-- toast notificaciones -->
   <div id="tmToast" style="position: fixed; bottom: 24px; right: 24px; background: var(--color-neutral-900); color: var(--color-white); padding: 12px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); font-size: var(--text-body-sm); display: flex; align-items: center; gap: 10px; z-index: 1000; transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
-    <span id="toastIcon">
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-    </span>
+    <span id="toastIcon"></span>
     <span id="toastMessage">Acción completada</span>
   </div>
 
-  <!-- SCRIPT DE INTERACCIÓN -->
+  <script src="../js/services/api-client.js"></script>
+  <script src="../js/auth.js"></script>
   <script>
-    // Toggle de Sidebar
     const sidebarToggle = document.getElementById('sidebarToggle');
-    const sidebar = document.getElementById('tmSidebar');
-    if (sidebarToggle && sidebar) {
+    const dashboardLayout = document.querySelector('.tm-dashboard-layout');
+    if (sidebarToggle && dashboardLayout) {
       sidebarToggle.addEventListener('click', () => {
-        document.body.classList.toggle('tm-sidebar-collapsed');
+        dashboardLayout.classList.toggle('tm-sidebar-collapsed');
       });
     }
 
-    // Dropdown de Perfil
     const profileDropdownBtn = document.getElementById('profileDropdownBtn');
     const profileDropdownMenu = document.getElementById('profileDropdownMenu');
     if (profileDropdownBtn && profileDropdownMenu) {
@@ -501,7 +369,6 @@
         profileDropdownMenu.classList.toggle('is-active');
         profileDropdownMenu.classList.toggle('tm-dropdown__menu--open');
       });
-
       document.addEventListener('click', (e) => {
         if (!profileDropdownBtn.contains(e.target)) {
           profileDropdownMenu.classList.remove('is-active');
@@ -510,24 +377,20 @@
       });
     }
 
-    // Logout
     function logout() {
       sessionStorage.removeItem('tm_session');
       window.location.href = '../auth/login.html';
     }
 
-    // Toast Notificaciones
     function showToast(message, type = 'success') {
       const toast = document.getElementById('tmToast');
       const toastMsg = document.getElementById('toastMessage');
       const toastIcon = document.getElementById('toastIcon');
       if (toast && toastMsg) {
         toastMsg.textContent = message;
-        if (type === 'info') {
-          toastIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
-        } else {
-          toastIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-        }
+        toastIcon.innerHTML = type === 'info'
+          ? '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+          : '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
         toast.style.transform = 'translateY(0)';
         toast.style.opacity = '1';
         setTimeout(() => {
@@ -537,90 +400,303 @@
       }
     }
 
-    // Buscador Simple por Texto en Tiempo Real
-    function filtrarUsuariosTexto(query) {
-      const q = query.toLowerCase().trim();
-      const rows = document.querySelectorAll('#usersTableBody tr');
-      rows.forEach(row => {
-        const searchText = row.dataset.search ? row.dataset.search.toLowerCase() : row.textContent.toLowerCase();
-        if (!q || searchText.includes(q)) {
-          row.style.display = '';
+    let empresasCache = [];
+    let cuentasCache = [];
+
+    function cambiarTab(tab) {
+      const esEmpresas = tab === 'empresas';
+      document.getElementById('tabBtnEmpresas').classList.toggle('tm-tabs__tab--active', esEmpresas);
+      document.getElementById('tabBtnSoporte').classList.toggle('tm-tabs__tab--active', !esEmpresas);
+      document.getElementById('panelEmpresas').style.display = esEmpresas ? 'block' : 'none';
+      document.getElementById('panelSoporte').style.display = esEmpresas ? 'none' : 'block';
+    }
+
+    function badgeEstadoEmpresa(estado) {
+      if (estado === 'verificada') return '<span class="tm-badge tm-badge--success" style="font-weight: 700;">Verificada</span>';
+      if (estado === 'suspendida') return '<span class="tm-badge tm-badge--error" style="font-weight: 700;">Suspendida</span>';
+      return '<span class="tm-badge tm-badge--warning" style="font-weight: 700;">Pendiente RUC</span>';
+    }
+
+    function actualizarKpisEmpresas(lista) {
+      document.getElementById('kpiTotalEmpresas').textContent = lista.length;
+      document.getElementById('kpiPendientesEmpresas').textContent = lista.filter(e => e.estado_verificacion === 'pendiente').length;
+      document.getElementById('kpiVerificadasEmpresas').textContent = lista.filter(e => e.estado_verificacion === 'verificada').length;
+      document.getElementById('kpiSuspendidasEmpresas').textContent = lista.filter(e => e.estado_verificacion === 'suspendida').length;
+    }
+
+    function renderEmpresas(lista) {
+      const tbody = document.getElementById('empresasTableBody');
+      if (!tbody) return;
+
+      if (!lista || lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 28px; color: var(--color-neutral-500);">No se encontraron empresas con ese filtro.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = lista.map((emp) => {
+        const iniciales = (emp.razon_social || 'EM').split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
+        const bg = emp.estado_verificacion === 'suspendida'
+          ? '#C62828'
+          : (emp.estado_verificacion === 'pendiente' ? 'linear-gradient(135deg, #4A148C, #7B1FA2)' : 'linear-gradient(135deg, #0D47A1, #1976D2)');
+
+        let botonesEstado = '';
+        if (emp.estado_verificacion === 'pendiente') {
+          botonesEstado = `
+            <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="cambiarEstadoEmpresa(${emp.id_empresa}, 'verificada')">Verificar RUC</button>
+            <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="cambiarEstadoEmpresa(${emp.id_empresa}, 'suspendida')">Suspender</button>
+          `;
+        } else if (emp.estado_verificacion === 'verificada') {
+          botonesEstado = `
+            <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="cambiarEstadoEmpresa(${emp.id_empresa}, 'suspendida')">Suspender</button>
+          `;
         } else {
-          row.style.display = 'none';
+          botonesEstado = `
+            <button class="tm-btn tm-btn--secondary tm-btn--sm" style="color: #2E7D32; border-color: #A5D6A7; background-color: #F1F8E9;" onclick="cambiarEstadoEmpresa(${emp.id_empresa}, 'verificada')">Reactivar</button>
+          `;
         }
+
+        return `
+          <tr>
+            <td>
+              <div class="tm-feed-event-cell">
+                <div class="tm-feed-avatar" style="background: ${bg};">${iniciales}</div>
+                <div>
+                  <strong style="color: var(--color-neutral-900);">${emp.razon_social}</strong>
+                  <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">RUC: ${emp.ruc}</p>
+                </div>
+              </div>
+            </td>
+            <td>${emp.email}</td>
+            <td>
+              <div style="font-size: 0.9rem; color: var(--color-neutral-800);">${emp.sector_industrial || 'General'}</div>
+              <div style="font-size: 11px; color: var(--color-neutral-500);">${emp.ubicacion_sede || '-'}</div>
+            </td>
+            <td style="font-size: 0.88rem; color: var(--color-neutral-700);">
+              ${emp.total_reclutadores || 0} recl. • ${emp.total_ofertas || 0} ofertas
+            </td>
+            <td>${badgeEstadoEmpresa(emp.estado_verificacion)}</td>
+            <td style="text-align: right; white-space: nowrap;">
+              <div style="display: inline-flex; gap: 6px; justify-content: flex-end; flex-wrap: nowrap;">
+                ${botonesEstado}
+                <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="inspeccionarEmpresa(${emp.id_empresa})">Inspeccionar</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function cargarEmpresas() {
+      const estadoFiltro = document.getElementById('filtroEstadoEmpresa').value;
+      try {
+        const resTodas = await ApiClient.getAdminEmpresas('', '');
+        if (resTodas && resTodas.success && Array.isArray(resTodas.data)) {
+          empresasCache = resTodas.data;
+          actualizarKpisEmpresas(empresasCache);
+          const filtradas = estadoFiltro
+            ? empresasCache.filter(e => e.estado_verificacion === estadoFiltro)
+            : empresasCache;
+          renderEmpresas(filtradas);
+          return;
+        }
+      } catch (err) {
+        console.warn('backend offline en empresas:', err);
+      }
+      renderEmpresas([]);
+    }
+
+    function filtrarEmpresasLocal() {
+      const q = (document.getElementById('empresaSearchInput').value || '').toLowerCase().trim();
+      const estadoFiltro = document.getElementById('filtroEstadoEmpresa').value;
+      const filtradas = empresasCache.filter(e => {
+        const matchEstado = !estadoFiltro || e.estado_verificacion === estadoFiltro;
+        const txt = `${e.razon_social} ${e.ruc} ${e.email}`.toLowerCase();
+        return matchEstado && (!q || txt.includes(q));
       });
+      renderEmpresas(filtradas);
     }
 
-    // Modal Editar Rol
-    const modalEditarRol = document.getElementById('modalEditarRol');
-    let currentRowEditingRol = null;
-
-    function abrirModalEditarRol(userId, userName, currentRole) {
-      document.getElementById('modalEditRolUserId').value = userId;
-      document.getElementById('modalEditRolUserName').textContent = userName + ' (' + userId + ')';
-      document.getElementById('selectNuevoRol').value = currentRole;
-      modalEditarRol.classList.add('tm-modal--open');
-    }
-
-    function cerrarModalEditarRol() {
-      modalEditarRol.classList.remove('tm-modal--open');
-    }
-
-    function guardarRolUsuario(e) {
-      e.preventDefault();
-      const userId = document.getElementById('modalEditRolUserId').value;
-      const nuevoRol = document.getElementById('selectNuevoRol').value;
-      
-      showToast(`Rol de usuario ${userId} actualizado a ${nuevoRol}`, 'success');
-      cerrarModalEditarRol();
-    }
-
-    // Toggle de Estado (Activar / Bloquear)
-    function toggleEstadoUsuario(btn, userName) {
-      const isBloqueado = btn.textContent.trim() === 'Desbloquear';
-      if (isBloqueado) {
-        btn.textContent = 'Bloquear';
-        btn.style.color = '';
-        btn.style.borderColor = '';
-        btn.style.backgroundColor = '';
-        showToast(`Cuenta de "${userName}" reactivada con éxito`, 'success');
-      } else {
-        btn.textContent = 'Desbloquear';
-        btn.style.color = '#2E7D32';
-        btn.style.borderColor = '#A5D6A7';
-        btn.style.backgroundColor = '#F1F8E9';
-        showToast(`Cuenta de "${userName}" suspendida preventivamente`, 'info');
+    async function cambiarEstadoEmpresa(idEmpresa, nuevoEstado) {
+      try {
+        const res = await ApiClient.updateEstadoEmpresa(idEmpresa, nuevoEstado);
+        if (res && res.success) {
+          const msg = nuevoEstado === 'verificada'
+            ? 'Empresa verificada y habilitada correctamente'
+            : 'Empresa suspendida y registrada en auditoría';
+          showToast(msg, 'success');
+          await cargarEmpresas();
+        } else {
+          showToast(res.message || 'No se pudo actualizar la empresa', 'info');
+        }
+      } catch (err) {
+        showToast('Error al conectar con el servidor', 'info');
       }
     }
 
-    // Modal Inspeccionar Usuario
-    const modalInspeccionarUsuario = document.getElementById('modalInspeccionarUsuario');
+    function inspeccionarEmpresa(idEmpresa) {
+      const emp = empresasCache.find(e => Number(e.id_empresa) === Number(idEmpresa));
+      if (!emp) return;
 
-    function abrirModalInspeccionar(id, name, email, role, status, date, ip, note) {
-      document.getElementById('inspUserId').textContent = 'ID: ' + id;
-      document.getElementById('inspUserName').textContent = name;
-      document.getElementById('inspUserEmail').textContent = email;
-      document.getElementById('inspUserRol').textContent = role;
-      document.getElementById('inspUserEstado').textContent = status;
-      document.getElementById('inspUserFecha').textContent = date;
-      document.getElementById('inspUserIp').textContent = ip;
-      document.getElementById('inspUserNote').textContent = note;
+      const iniciales = (emp.razon_social || 'EM').split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
+      document.getElementById('inspModalTitle').textContent = 'Ficha de Empresa';
+      document.getElementById('inspSubId').textContent = `EMP-${emp.id_empresa} • RUC ${emp.ruc}`;
+      document.getElementById('inspAvatar').textContent = iniciales;
+      document.getElementById('inspName').textContent = emp.razon_social;
+      document.getElementById('inspEmail').textContent = emp.email;
+      document.getElementById('inspBadgeTipo').textContent = 'Empresa';
+      document.getElementById('inspBadgeEstado').textContent = emp.estado_verificacion;
+      document.getElementById('inspField1Label').textContent = 'RUC / Sector';
+      document.getElementById('inspField1Val').textContent = `${emp.ruc} • ${emp.sector_industrial || 'General'}`;
+      document.getElementById('inspField2Label').textContent = 'Ubicación / Registro';
+      document.getElementById('inspField2Val').textContent = `${emp.ubicacion_sede || '-'} (${emp.created_at || '-'})`;
 
-      const initials = name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
-      document.getElementById('inspAvatar').textContent = initials;
+      document.getElementById('inspExtraLabel').textContent = `Reclutadores Asociados (${(emp.reclutadores || []).length})`;
+      if (emp.reclutadores && emp.reclutadores.length > 0) {
+        document.getElementById('inspExtraVal').innerHTML = emp.reclutadores.map(r =>
+          `<div style="padding: 4px 0; border-bottom: 1px solid var(--color-neutral-200);"><strong>${r.nombre_completo}</strong> (${r.cargo_empresa}) — ${r.email} [${r.estado}]</div>`
+        ).join('');
+      } else {
+        document.getElementById('inspExtraVal').textContent = 'Esta empresa aún no tiene reclutadores vinculados.';
+      }
 
-      modalInspeccionarUsuario.classList.add('tm-modal--open');
+      document.getElementById('modalInspeccionar').classList.add('tm-modal--open');
+    }
+
+    // soporte puntual de cuentas
+    async function buscarCuentaSoporte(e) {
+      if (e) e.preventDefault();
+      const q = (document.getElementById('soporteSearchInput').value || '').trim();
+      if (!q) {
+        showToast('Ingresa un correo electrónico o documento para buscar', 'info');
+        return;
+      }
+      await ejecutarBusquedaCuentas(q, false);
+    }
+
+    async function verCuentasSuspendidas() {
+      document.getElementById('soporteSearchInput').value = '';
+      await ejecutarBusquedaCuentas('', true);
+    }
+
+    async function ejecutarBusquedaCuentas(q, soloSuspendidas) {
+      try {
+        const res = await ApiClient.buscarCuentasAdmin(q, soloSuspendidas);
+        if (res && res.success && Array.isArray(res.data)) {
+          cuentasCache = res.data;
+          renderCuentasSoporte(cuentasCache);
+          return;
+        }
+      } catch (err) {
+        showToast('Error al consultar cuentas en el servidor', 'info');
+      }
+    }
+
+    function renderCuentasSoporte(lista) {
+      const empty = document.getElementById('soporteEmptyState');
+      const wrap = document.getElementById('soporteTableWrapper');
+      const tbody = document.getElementById('soporteTableBody');
+
+      if (!lista || lista.length === 0) {
+        empty.style.display = 'block';
+        empty.innerHTML = '<p style="margin: 0; font-weight: 700; color: var(--color-neutral-800);">Sin coincidencias</p><p style="margin: 6px 0 0; font-size: var(--text-body-sm);">No se encontró ninguna cuenta con ese criterio de búsqueda.</p>';
+        wrap.style.display = 'none';
+        return;
+      }
+
+      empty.style.display = 'none';
+      wrap.style.display = 'block';
+
+      tbody.innerHTML = lista.map((u) => {
+        const iniciales = (u.nombre_completo || u.email || 'US').split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
+        const esInactivo = u.estado === 'inactivo';
+        const estadoBadge = esInactivo
+          ? '<span class="tm-badge tm-badge--error" style="font-weight: 700;">Suspendida</span>'
+          : (u.estado === 'pendiente'
+              ? '<span class="tm-badge tm-badge--warning" style="font-weight: 700;">Pendiente</span>'
+              : '<span class="tm-badge tm-badge--success" style="font-weight: 700;">Activa</span>');
+
+        const btnAccion = esInactivo
+          ? `<button class="tm-btn tm-btn--secondary tm-btn--sm" style="color: #2E7D32; border-color: #A5D6A7; background-color: #F1F8E9;" onclick="cambiarEstadoCuenta(${u.id_usuario}, 'activo')">Reactivar</button>`
+          : `<button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="cambiarEstadoCuenta(${u.id_usuario}, 'inactivo')">Suspender</button>`;
+
+        return `
+          <tr>
+            <td>
+              <div class="tm-feed-event-cell">
+                <div class="tm-feed-avatar" style="background: ${esInactivo ? '#C62828' : 'linear-gradient(135deg, #1A1A2E, #2D2D44)'};">${iniciales}</div>
+                <div>
+                  <strong style="color: var(--color-neutral-900);">${u.nombre_completo || 'Sin nombre'}</strong>
+                  <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">${u.detalle_perfil || 'Cuenta registrada'}</p>
+                </div>
+              </div>
+            </td>
+            <td>${u.email}</td>
+            <td><span class="tm-badge tm-badge--info" style="font-weight: 700;">${u.rol_nombre}</span></td>
+            <td>${u.documento || '—'}</td>
+            <td>${estadoBadge}</td>
+            <td style="text-align: right;">
+              <div style="display: inline-flex; gap: 6px;">
+                ${btnAccion}
+                <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="inspeccionarCuenta(${u.id_usuario})">Inspeccionar</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function cambiarEstadoCuenta(idUsuario, nuevoEstado) {
+      try {
+        const res = await ApiClient.toggleEstadoCuentaAdmin(idUsuario, nuevoEstado);
+        if (res && res.success) {
+          showToast(nuevoEstado === 'inactivo' ? 'Cuenta suspendida correctamente' : 'Cuenta reactivada correctamente', 'success');
+          const q = (document.getElementById('soporteSearchInput').value || '').trim();
+          await ejecutarBusquedaCuentas(q, q === '');
+          await cargarEmpresas();
+        } else {
+          showToast(res.message || 'No se pudo actualizar la cuenta', 'info');
+        }
+      } catch (err) {
+        showToast('Error al actualizar estado de cuenta', 'info');
+      }
+    }
+
+    function inspeccionarCuenta(idUsuario) {
+      const u = cuentasCache.find(item => Number(item.id_usuario) === Number(idUsuario));
+      if (!u) return;
+
+      const iniciales = (u.nombre_completo || u.email || 'US').split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
+      document.getElementById('inspModalTitle').textContent = 'Ficha de Cuenta';
+      document.getElementById('inspSubId').textContent = `USR-${u.id_usuario}`;
+      document.getElementById('inspAvatar').textContent = iniciales;
+      document.getElementById('inspName').textContent = u.nombre_completo || 'Sin nombre';
+      document.getElementById('inspEmail').textContent = u.email;
+      document.getElementById('inspBadgeTipo').textContent = u.rol_nombre;
+      document.getElementById('inspBadgeEstado').textContent = u.estado;
+      document.getElementById('inspField1Label').textContent = 'Documento / Teléfono';
+      document.getElementById('inspField1Val').textContent = `${u.documento || 'No registrado'} • ${u.telefono || 'Sin teléfono'}`;
+      document.getElementById('inspField2Label').textContent = 'Fecha de Alta';
+      document.getElementById('inspField2Val').textContent = u.created_at || '-';
+      document.getElementById('inspExtraLabel').textContent = 'Perfil Asociado';
+      document.getElementById('inspExtraVal').textContent = u.detalle_perfil || 'Sin detalle adicional';
+
+      document.getElementById('modalInspeccionar').classList.add('tm-modal--open');
     }
 
     function cerrarModalInspeccionar() {
-      modalInspeccionarUsuario.classList.remove('tm-modal--open');
+      document.getElementById('modalInspeccionar').classList.remove('tm-modal--open');
     }
 
-    // Cerrar modales con Escape
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        cerrarModalEditarRol();
         cerrarModalInspeccionar();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      cargarEmpresas();
+      if (window.location.hash === '#soporte') {
+        cambiarTab('soporte');
       }
     });
   </script>

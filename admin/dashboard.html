@@ -36,7 +36,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
           </svg>
-          <span class="tm-sidebar__label">Usuarios</span>
+          <span class="tm-sidebar__label">Empresas y Cuentas</span>
         </a>
         <a href="catalogos.html" class="tm-sidebar__item">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -66,10 +66,10 @@
       </div>
 
       <div class="tm-navbar__right">
-        <!-- Indicador de Sistema Online -->
+        <!-- indicador de estado -->
         <div class="tm-health-indicator" style="margin-right: var(--space-2); display: flex; align-items: center; gap: 6px;">
           <span class="tm-health-dot"></span>
-          <span style="font-size: var(--text-caption); font-weight: 700; color: #2E7D32;">Motor IA Operativo</span>
+          <span style="font-size: var(--text-caption); font-weight: 700; color: #2E7D32;">Sistema en línea</span>
         </div>
 
         <!-- Dropdown Usuario Administrador -->
@@ -86,12 +86,12 @@
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
               <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900); margin: 0 0 2px 0;">Administrador del Sistema</p>
               <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600); margin: 0 0 var(--space-2) 0;">admin@talentmatch.com</p>
-              <span class="tm-badge tm-badge--error" style="font-size: 11px; font-weight: 700;">Super Administrador</span>
+              <span class="tm-badge tm-badge--primary" style="font-size: 11px; font-weight: 700;">Administrador</span>
             </div>
             <div style="padding: var(--space-2);">
               <a href="usuarios.html" class="tm-dropdown__item">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                Gestión de Usuarios
+                Empresas y Cuentas
               </a>
               <a href="catalogos.html" class="tm-dropdown__item">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -122,19 +122,12 @@
           <div>
             <h2 class="tm-admin-hero__title">Panel de Control Global</h2>
             <p class="tm-admin-hero__subtitle">
-              Supervisión en tiempo real de usuarios, ofertas activas, salud del motor de matching IA y eventos críticos del sistema.
+              Supervisión de verificación de empresas, salud de cuentas, curación de catálogos y auditoría de seguridad en tiempo real.
             </p>
           </div>
 
           <div style="display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap;">
-            <div class="tm-period-selector" id="periodSelector">
-              <button type="button" class="tm-period-btn" onclick="setPeriod(this, '24h')">24h</button>
-              <button type="button" class="tm-period-btn" onclick="setPeriod(this, '7d')">7 Días</button>
-              <button type="button" class="tm-period-btn tm-period-btn--active" onclick="setPeriod(this, '30d')">30 Días</button>
-              <button type="button" class="tm-period-btn" onclick="setPeriod(this, 'year')">Año 2026</button>
-            </div>
-
-            <button type="button" class="tm-btn tm-btn--secondary tm-btn--sm" onclick="recargarDashboard()" title="Actualizar métricas">
+            <button type="button" class="tm-btn tm-btn--secondary tm-btn--sm" onclick="recargarDashboard(this)" title="Actualizar métricas">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
               </svg>
@@ -145,30 +138,25 @@
 
         <!-- KPI CARDS: MÉTRICAS GLOBALES -->
         <section class="tm-kpi-grid">
-          <!-- KPI 1: Usuarios Registrados -->
           <div class="tm-kpi-card">
             <div>
               <div class="tm-kpi-card__header">
                 <div class="tm-kpi-card__icon tm-kpi-card__icon--primary">
                   <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>
                   </svg>
                 </div>
-                <span class="tm-kpi-card__trend tm-kpi-card__trend--up" id="kpiTrendUsuarios">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-                  +12.4%
-                </span>
+                <span class="tm-badge tm-badge--warning" id="kpiBadgeEmpresas" style="font-size: 11px; font-weight: 700;">1 pendiente RUC</span>
               </div>
-              <p class="tm-kpi-card__value" id="kpiValUsuarios">1,428</p>
-              <p class="tm-kpi-card__label">Total Usuarios Registrados</p>
+              <p class="tm-kpi-card__value" id="kpiValEmpresas">3</p>
+              <p class="tm-kpi-card__label">Empresas Registradas</p>
             </div>
             <div class="tm-kpi-card__footer">
-              <span>980 Post. • 320 Emp. • 128 Recl.</span>
-              <a href="usuarios.html" style="color: var(--color-primary-700); font-weight: 700; text-decoration: none;">Ver todos</a>
+              <span id="kpiSubEmpresas">1 verificada • 1 suspendida</span>
+              <a href="usuarios.html" style="color: var(--color-primary-700); font-weight: 700; text-decoration: none;">Revisar</a>
             </div>
           </div>
 
-          <!-- KPI 2: Usuarios Activos & Salud de Cuentas -->
           <div class="tm-kpi-card">
             <div>
               <div class="tm-kpi-card__header">
@@ -177,21 +165,17 @@
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
                   </svg>
                 </div>
-                <span class="tm-kpi-card__trend tm-kpi-card__trend--up" id="kpiTrendActivos">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-                  97.1% Actividad
-                </span>
+                <span class="tm-badge tm-badge--success" id="kpiBadgeActivos" style="font-size: 11px; font-weight: 700;">Operativas</span>
               </div>
-              <p class="tm-kpi-card__value" id="kpiValActivos">1,386</p>
-              <p class="tm-kpi-card__label">Usuarios Activos en Plataforma</p>
+              <p class="tm-kpi-card__value" id="kpiValActivos">4</p>
+              <p class="tm-kpi-card__label">Cuentas Activas en Plataforma</p>
             </div>
             <div class="tm-kpi-card__footer">
-              <span style="color: var(--color-neutral-600);">42 bloqueados / en revisión</span>
-              <span class="tm-badge tm-badge--success" style="font-size: 10px; padding: 2px 6px;">Saludable</span>
+              <span id="kpiSubActivos" style="color: var(--color-neutral-600);">2 suspendidas • 7 totales</span>
+              <a href="usuarios.html#soporte" style="color: var(--color-primary-700); font-weight: 700; text-decoration: none;">Soporte</a>
             </div>
           </div>
 
-          <!-- KPI 3: Ofertas Publicadas -->
           <div class="tm-kpi-card">
             <div>
               <div class="tm-kpi-card__header">
@@ -200,174 +184,105 @@
                     <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
                   </svg>
                 </div>
-                <span class="tm-kpi-card__trend tm-kpi-card__trend--up" id="kpiTrendOfertas">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-                  +18 esta semana
-                </span>
+                <span class="tm-badge tm-badge--info" id="kpiBadgeOfertas" style="font-size: 11px; font-weight: 700;">En curso</span>
               </div>
-              <p class="tm-kpi-card__value" id="kpiValOfertas">284</p>
-              <p class="tm-kpi-card__label">Ofertas Laborales Publicadas</p>
+              <p class="tm-kpi-card__value" id="kpiValOfertas">1</p>
+              <p class="tm-kpi-card__label">Ofertas Laborales Activas</p>
             </div>
             <div class="tm-kpi-card__footer">
-              <span>215 activas • 69 cubiertas</span>
-              <span style="color: var(--color-primary-700); font-weight: 600;">76% vigentes</span>
+              <span id="kpiSubOfertas">1 publicada • 0 cerradas</span>
+              <span id="kpiPostCount" style="color: var(--color-primary-700); font-weight: 600;">1 postulación</span>
             </div>
           </div>
 
-          <!-- KPI 4: Postulaciones y Match IA -->
           <div class="tm-kpi-card">
             <div>
               <div class="tm-kpi-card__header">
                 <div class="tm-kpi-card__icon tm-kpi-card__icon--warning">
                   <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
                   </svg>
                 </div>
-                <span class="tm-kpi-card__trend tm-kpi-card__trend--up" id="kpiTrendMatch">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-                  94.2% Éxito IA
-                </span>
+                <span class="tm-badge tm-badge--warning" id="kpiBadgeCatalogos" style="font-size: 11px; font-weight: 700;">Por curar</span>
               </div>
-              <p class="tm-kpi-card__value" id="kpiValPostulaciones">3,892</p>
-              <p class="tm-kpi-card__label">Postulaciones Procesadas</p>
+              <p class="tm-kpi-card__value" id="kpiValCatalogos">2</p>
+              <p class="tm-kpi-card__label">Términos de Catálogo Pendientes</p>
             </div>
             <div class="tm-kpi-card__footer">
-              <span>Match promedio: 87.6%</span>
-              <span class="tm-badge tm-badge--warning" style="font-size: 10px; padding: 2px 6px;">IA Activa</span>
+              <span id="kpiSubSeguridad">1 acceso fallido registrado</span>
+              <a href="catalogos.html" style="color: var(--color-primary-700); font-weight: 700; text-decoration: none;">Curar</a>
             </div>
           </div>
         </section>
 
-        <!-- SECCIÓN ANALÍTICA: GRÁFICO CSS PURO + DISTRIBUCIÓN DEL ECOSISTEMA -->
+        <!-- estado operativo y distribucion -->
         <section class="tm-admin-grid-2col">
-          <!-- Gráfico Simulado en CSS Puro -->
-          <div class="tm-chart-card">
-            <div class="tm-chart-card__header">
+          <!-- resumen operativo desde mysql -->
+          <div class="tm-chart-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5);">
+            <div>
+              <h3 class="tm-chart-card__title">Estado Operativo de Módulos</h3>
+              <p class="tm-chart-card__subtitle">Indicadores calculados directamente con los registros actuales en base de datos</p>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-5);">
               <div>
-                <h3 class="tm-chart-card__title">Evolución de Postulaciones y Nuevos Registros</h3>
-                <p class="tm-chart-card__subtitle">Histórico comparativo semestral de actividad en la plataforma</p>
-              </div>
-              <div class="tm-chart-legend">
-                <div class="tm-chart-legend__item">
-                  <span class="tm-chart-legend__dot" style="background: var(--color-primary-700);"></span>
-                  Postulaciones
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+                  <span style="font-size: var(--text-body-sm); font-weight: 700; color: var(--color-neutral-800);">Verificación de Empresas (RUC)</span>
+                  <span id="opEmpResumen" style="font-size: var(--text-caption); font-weight: 700; color: var(--color-neutral-600);">0 de 0 verificadas</span>
                 </div>
-                <div class="tm-chart-legend__item">
-                  <span class="tm-chart-legend__dot" style="background: #2196F3;"></span>
-                  Nuevos Registros
+                <div style="height: 10px; background: var(--color-neutral-200); border-radius: var(--radius-full); overflow: hidden;">
+                  <div id="opEmpBar" style="height: 100%; width: 0%; background: #2E7D32; transition: width 0.3s ease;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+                  <span style="font-size: var(--text-body-sm); font-weight: 700; color: var(--color-neutral-800);">Salud de Cuentas Activas</span>
+                  <span id="opUsrResumen" style="font-size: var(--text-caption); font-weight: 700; color: var(--color-neutral-600);">0 de 0 activas</span>
+                </div>
+                <div style="height: 10px; background: var(--color-neutral-200); border-radius: var(--radius-full); overflow: hidden;">
+                  <div id="opUsrBar" style="height: 100%; width: 0%; background: var(--color-primary-700); transition: width 0.3s ease;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+                  <span style="font-size: var(--text-body-sm); font-weight: 700; color: var(--color-neutral-800);">Ofertas Vigentes</span>
+                  <span id="opOfResumen" style="font-size: var(--text-caption); font-weight: 700; color: var(--color-neutral-600);">0 activas de 0 publicadas</span>
+                </div>
+                <div style="height: 10px; background: var(--color-neutral-200); border-radius: var(--radius-full); overflow: hidden;">
+                  <div id="opOfBar" style="height: 100%; width: 0%; background: #1976D2; transition: width 0.3s ease;"></div>
                 </div>
               </div>
             </div>
 
-            <!-- Gráfico de Barras CSS -->
-            <div class="tm-css-barchart" id="barChartContainer">
-              <!-- Mes 1: Mayo -->
-              <div class="tm-chart-col">
-                <div class="tm-chart-bars">
-                  <div class="tm-bar tm-bar--primary" style="height: 38%;">
-                    <div class="tm-bar__tooltip">Postulaciones: 340</div>
-                  </div>
-                  <div class="tm-bar tm-bar--secondary" style="height: 22%;">
-                    <div class="tm-bar__tooltip">Registros: 120</div>
-                  </div>
-                </div>
-                <span class="tm-chart-col__label">May</span>
-              </div>
-
-              <!-- Mes 2: Junio -->
-              <div class="tm-chart-col">
-                <div class="tm-chart-bars">
-                  <div class="tm-bar tm-bar--primary" style="height: 52%;">
-                    <div class="tm-bar__tooltip">Postulaciones: 480</div>
-                  </div>
-                  <div class="tm-bar tm-bar--secondary" style="height: 28%;">
-                    <div class="tm-bar__tooltip">Registros: 160</div>
-                  </div>
-                </div>
-                <span class="tm-chart-col__label">Jun</span>
-              </div>
-
-              <!-- Mes 3: Julio -->
-              <div class="tm-chart-col">
-                <div class="tm-chart-bars">
-                  <div class="tm-bar tm-bar--primary" style="height: 64%;">
-                    <div class="tm-bar__tooltip">Postulaciones: 590</div>
-                  </div>
-                  <div class="tm-bar tm-bar--secondary" style="height: 36%;">
-                    <div class="tm-bar__tooltip">Registros: 210</div>
-                  </div>
-                </div>
-                <span class="tm-chart-col__label">Jul</span>
-              </div>
-
-              <!-- Mes 4: Agosto -->
-              <div class="tm-chart-col">
-                <div class="tm-chart-bars">
-                  <div class="tm-bar tm-bar--primary" style="height: 75%;">
-                    <div class="tm-bar__tooltip">Postulaciones: 710</div>
-                  </div>
-                  <div class="tm-bar tm-bar--secondary" style="height: 48%;">
-                    <div class="tm-bar__tooltip">Registros: 275</div>
-                  </div>
-                </div>
-                <span class="tm-chart-col__label">Ago</span>
-              </div>
-
-              <!-- Mes 5: Septiembre -->
-              <div class="tm-chart-col">
-                <div class="tm-chart-bars">
-                  <div class="tm-bar tm-bar--primary" style="height: 86%;">
-                    <div class="tm-bar__tooltip">Postulaciones: 840</div>
-                  </div>
-                  <div class="tm-bar tm-bar--secondary" style="height: 60%;">
-                    <div class="tm-bar__tooltip">Registros: 340</div>
-                  </div>
-                </div>
-                <span class="tm-chart-col__label">Sep</span>
-              </div>
-
-              <!-- Mes 6: Octubre (Actual) -->
-              <div class="tm-chart-col">
-                <div class="tm-chart-bars">
-                  <div class="tm-bar tm-bar--primary" style="height: 96%;">
-                    <div class="tm-bar__tooltip">Postulaciones: 932</div>
-                  </div>
-                  <div class="tm-bar tm-bar--secondary" style="height: 74%;">
-                    <div class="tm-bar__tooltip">Registros: 433</div>
-                  </div>
-                </div>
-                <span class="tm-chart-col__label" style="color: var(--color-primary-700); font-weight: 700;">Oct (Hoy)</span>
-              </div>
-            </div>
-
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-4); font-size: var(--text-caption); color: var(--color-neutral-500);">
-              <span>* Valores calculados en base a transacciones registradas</span>
-              <span>Tiempo promedio de procesamiento IA: <strong>1.2 seg</strong></span>
+            <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; padding-top: var(--space-4); border-top: 1px solid var(--color-neutral-200);">
+              <a href="usuarios.html" class="tm-btn tm-btn--secondary tm-btn--sm">Verificar empresas</a>
+              <a href="catalogos.html" class="tm-btn tm-btn--secondary tm-btn--sm">Curar catálogos</a>
+              <a href="parametros.html" class="tm-btn tm-btn--secondary tm-btn--sm">Ajustar parámetros</a>
             </div>
           </div>
 
           <!-- Distribución del Ecosistema & Monitor de Salud -->
           <div class="tm-chart-card">
             <h3 class="tm-chart-card__title">Distribución del Ecosistema</h3>
-            <p class="tm-chart-card__subtitle">Desglose de los 1,428 usuarios activos por tipo de rol</p>
+            <p class="tm-chart-card__subtitle" id="ecoSubtitle">Desglose de cuentas registradas por tipo de perfil</p>
 
-            <!-- Barra Segmentada Visual -->
             <div class="tm-segment-bar">
-              <div class="tm-segment-bar__slice" style="width: 68.6%; background: var(--color-primary-700);" title="Postulantes: 68.6%"></div>
-              <div class="tm-segment-bar__slice" style="width: 22.4%; background: #2196F3;" title="Empresas: 22.4%"></div>
-              <div class="tm-segment-bar__slice" style="width: 9.0%; background: #F57F17;" title="Reclutadores: 9.0%"></div>
+              <div class="tm-segment-bar__slice" id="barPostulantes" style="width: 34%; background: var(--color-primary-700);" title="Postulantes"></div>
+              <div class="tm-segment-bar__slice" id="barEmpresas" style="width: 33%; background: #2196F3;" title="Empresas"></div>
+              <div class="tm-segment-bar__slice" id="barReclutadores" style="width: 33%; background: #F57F17;" title="Reclutadores"></div>
             </div>
 
-            <!-- Lista de Desglose -->
             <div class="tm-ecosystem-list">
               <div class="tm-ecosystem-item">
                 <div class="tm-ecosystem-item__info">
                   <span class="tm-ecosystem-item__dot" style="background: var(--color-primary-700);"></span>
-                  <p class="tm-ecosystem-item__name">Postulantes Profesionales</p>
+                  <p class="tm-ecosystem-item__name">Postulantes</p>
                 </div>
                 <div class="tm-ecosystem-item__values">
-                  <span class="tm-ecosystem-item__count">980</span>
-                  <span class="tm-ecosystem-item__percent">(68.6%)</span>
+                  <span class="tm-ecosystem-item__count" id="ecoCountPost">2</span>
+                  <span class="tm-ecosystem-item__percent" id="ecoPctPost">(28.6%)</span>
                 </div>
               </div>
 
@@ -377,57 +292,57 @@
                   <p class="tm-ecosystem-item__name">Empresas Contratantes</p>
                 </div>
                 <div class="tm-ecosystem-item__values">
-                  <span class="tm-ecosystem-item__count">320</span>
-                  <span class="tm-ecosystem-item__percent">(22.4%)</span>
+                  <span class="tm-ecosystem-item__count" id="ecoCountEmp">3</span>
+                  <span class="tm-ecosystem-item__percent" id="ecoPctEmp">(42.8%)</span>
                 </div>
               </div>
 
               <div class="tm-ecosystem-item">
                 <div class="tm-ecosystem-item__info">
                   <span class="tm-ecosystem-item__dot" style="background: #F57F17;"></span>
-                  <p class="tm-ecosystem-item__name">Reclutadores & Headhunters</p>
+                  <p class="tm-ecosystem-item__name">Reclutadores</p>
                 </div>
                 <div class="tm-ecosystem-item__values">
-                  <span class="tm-ecosystem-item__count">128</span>
-                  <span class="tm-ecosystem-item__percent">(9.0%)</span>
+                  <span class="tm-ecosystem-item__count" id="ecoCountRec">2</span>
+                  <span class="tm-ecosystem-item__percent" id="ecoPctRec">(28.6%)</span>
                 </div>
               </div>
             </div>
 
-            <!-- Health Status Monitor -->
             <div class="tm-health-card">
               <div class="tm-health-row">
-                <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Motor Semántico IA</span>
-                <span class="tm-health-indicator">
+                <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Base de Datos MySQL</span>
+                <span class="tm-health-indicator" id="healthDbLabel">
                   <span class="tm-health-dot"></span>
-                  99.98% Uptime
+                  Conectado PDO
                 </span>
               </div>
               <div class="tm-health-row">
-                <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Latencia Media API</span>
-                <span style="font-size: var(--text-caption); font-weight: 700; color: var(--color-neutral-800);">142 ms (Excelente)</span>
+                <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Match Promedio IA</span>
+                <span id="healthMatchAvg" style="font-size: var(--text-caption); font-weight: 700; color: var(--color-neutral-800);">95.0%</span>
               </div>
               <div class="tm-health-row">
-                <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Conexiones Base de Datos</span>
-                <span style="font-size: var(--text-caption); font-weight: 700; color: #2E7D32;">28 / 100 Pool OK</span>
+                <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Auditoría de Accesos</span>
+                <span id="healthAuditStatus" style="font-size: var(--text-caption); font-weight: 700; color: #2E7D32;">Activa</span>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- SECCIÓN: ACTIVIDAD RECIENTE DEL SISTEMA (AUDIT FEED) -->
+        <!-- actividad y auditoria del sistema -->
         <section class="tm-feed-card">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4);">
             <div>
-              <h3 class="tm-chart-card__title">Actividad Reciente del Sistema</h3>
-              <p class="tm-chart-card__subtitle">Registro de auditoría administrativa: altas y bajas de empresas, asignación de reclutadores, seguridad y motor IA</p>
+              <h3 class="tm-chart-card__title">Actividad y Auditoría del Sistema</h3>
+              <p class="tm-chart-card__subtitle">Registro de verificación de empresas, soporte de cuentas, curación de catálogos, parámetros e inicios de sesión</p>
             </div>
             <div class="tm-feed-filters" id="feedFilterBar">
-              <button type="button" class="tm-feed-filter-btn tm-feed-filter-btn--active" onclick="filterFeed(this, 'all')">Todos los eventos</button>
+              <button type="button" class="tm-feed-filter-btn tm-feed-filter-btn--active" onclick="filterFeed(this, 'all')">Todos</button>
               <button type="button" class="tm-feed-filter-btn" onclick="filterFeed(this, 'empresa')">Empresas</button>
-              <button type="button" class="tm-feed-filter-btn" onclick="filterFeed(this, 'reclutador')">Reclutadores</button>
+              <button type="button" class="tm-feed-filter-btn" onclick="filterFeed(this, 'cuenta')">Cuentas</button>
+              <button type="button" class="tm-feed-filter-btn" onclick="filterFeed(this, 'catalogo')">Catálogos</button>
+              <button type="button" class="tm-feed-filter-btn" onclick="filterFeed(this, 'parametro')">Parámetros</button>
               <button type="button" class="tm-feed-filter-btn" onclick="filterFeed(this, 'seguridad')">Seguridad</button>
-              <button type="button" class="tm-feed-filter-btn" onclick="filterFeed(this, 'sistema')">Configuración</button>
             </div>
           </div>
 
@@ -443,179 +358,8 @@
                 </tr>
               </thead>
               <tbody id="feedTableBody">
-                <!-- Evento 1: Alta Empresa Verificada -->
-                <tr data-category="empresa">
-                  <td>
-                    <span class="tm-badge tm-badge--success" style="font-weight: 700; font-size: 11px;">Alta Empresa</span>
-                  </td>
-                  <td>
-                    <div class="tm-feed-event-cell">
-                      <div class="tm-feed-avatar" style="background: linear-gradient(135deg, #1A1A2E, #2D2D44);">TC</div>
-                      <div>
-                        <strong style="color: var(--color-neutral-900);">TechCorp Internacional S.A.</strong>
-                        <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">Empresa #EMP-204</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    Completó validación tributaria (RUC verificado) y activó su membresía corporativa de publicación de ofertas.
-                  </td>
-                  <td style="color: var(--color-neutral-500); white-space: nowrap;">Hace 15 min</td>
-                  <td style="text-align: right;">
-                    <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="inspeccionarEvento('EVT-9101', 'Alta Corporativa', 'TechCorp Internacional S.A.', 'Validación tributaria y membresía Enterprise activada', '186.28.110.12', 'POST /api/v1/admin/companies/verify', '200 OK')">
-                      Inspeccionar
-                    </button>
-                  </td>
-                </tr>
-
-                <!-- Evento 2: Empresa Suspendida / Baja -->
-                <tr data-category="empresa">
-                  <td>
-                    <span class="tm-badge tm-badge--error" style="font-weight: 700; font-size: 11px;">Baja / Suspensión</span>
-                  </td>
-                  <td>
-                    <div class="tm-feed-event-cell">
-                      <div class="tm-feed-avatar" style="background: #C62828;">NX</div>
-                      <div>
-                        <strong style="color: var(--color-neutral-900);">Consultora Nexo SRL</strong>
-                        <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">Empresa #EMP-189</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    Cuenta suspendida preventivamente por detección de ofertas con información irregular y reportes de postulantes.
-                  </td>
-                  <td style="color: var(--color-neutral-500); white-space: nowrap;">Hace 45 min</td>
-                  <td style="text-align: right;">
-                    <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="inspeccionarEvento('EVT-9100', 'Suspensión Preventiva', 'Consultora Nexo SRL', 'Bloqueo administrativo por incumplimiento de términos y ofertas irregulares', '190.237.45.88', 'PUT /api/v1/admin/companies/suspend', '200 OK')">
-                      Inspeccionar
-                    </button>
-                  </td>
-                </tr>
-
-                <!-- Evento 3: Asignación de Reclutador -->
-                <tr data-category="reclutador">
-                  <td>
-                    <span class="tm-badge tm-badge--warning" style="font-weight: 700; font-size: 11px;">Acreditación</span>
-                  </td>
-                  <td>
-                    <div class="tm-feed-event-cell">
-                      <div class="tm-feed-avatar" style="background: linear-gradient(135deg, #F57F17, #FFA000);">AM</div>
-                      <div>
-                        <strong style="color: var(--color-neutral-900);">Ana Patricia Martínez</strong>
-                        <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">Reclutador #REC-082</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    Acreditación completada y vinculada a TechCorp Internacional con permisos de gestión de pipeline y entrevistas.
-                  </td>
-                  <td style="color: var(--color-neutral-500); white-space: nowrap;">Hace 2 horas</td>
-                  <td style="text-align: right;">
-                    <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="inspeccionarEvento('EVT-9099', 'Asignación Reclutador', 'Ana Patricia Martínez', 'Vinculación a empresa TechCorp con permisos de publicación y evaluación', '201.240.89.54', 'POST /api/v1/admin/recruiters/assign', '200 OK')">
-                      Inspeccionar
-                    </button>
-                  </td>
-                </tr>
-
-                <!-- Evento 4: Nuevo Registro de Empresa -->
-                <tr data-category="empresa">
-                  <td>
-                    <span class="tm-badge tm-badge--info" style="font-weight: 700; font-size: 11px;">Nuevo Registro</span>
-                  </td>
-                  <td>
-                    <div class="tm-feed-event-cell">
-                      <div class="tm-feed-avatar" style="background: linear-gradient(135deg, #4A148C, #7B1FA2);">PC</div>
-                      <div>
-                        <strong style="color: var(--color-neutral-900);">PixelCraft Studios S.A.C.</strong>
-                        <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">Empresa #EMP-205</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    Solicitud de registro corporativo recibida. Documentos de constitución y RUC ingresados a la bandeja de revisión.
-                  </td>
-                  <td style="color: var(--color-neutral-500); white-space: nowrap;">Hace 3 horas</td>
-                  <td style="text-align: right;">
-                    <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="inspeccionarEvento('EVT-9098', 'Solicitud Registro', 'PixelCraft Studios S.A.C.', 'Carga de documentación para validación de personería jurídica', '190.113.88.2', 'POST /api/v1/auth/register-company', '201 Created')">
-                      Inspeccionar
-                    </button>
-                  </td>
-                </tr>
-
-                <!-- Evento 5: Alerta de Seguridad Firewall WAF -->
-                <tr data-category="seguridad">
-                  <td>
-                    <span class="tm-badge tm-badge--error" style="font-weight: 700; font-size: 11px;">Bloqueo WAF</span>
-                  </td>
-                  <td>
-                    <div class="tm-feed-event-cell">
-                      <div class="tm-feed-avatar" style="background: #C62828;">SEC</div>
-                      <div>
-                        <strong style="color: var(--color-neutral-900);">Firewall / Guard WAF</strong>
-                        <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">Seguridad Perimetral</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    Bloqueo temporal de IP <code>190.237.45.12</code> tras 5 intentos fallidos consecutivos de autenticación en /auth/login.
-                  </td>
-                  <td style="color: var(--color-neutral-500); white-space: nowrap;">Hace 4 horas</td>
-                  <td style="text-align: right;">
-                    <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="inspeccionarEvento('EVT-9097', 'Mitigación de Ataque', 'Firewall WAF', 'Rate-limiting excedido: 5 intentos fallidos en 60s en /auth/login - IP en lista negra 24h', '190.237.45.12', 'POST /api/v1/auth/login', '429 Too Many Requests')">
-                      Inspeccionar
-                    </button>
-                  </td>
-                </tr>
-
-                <!-- Evento 6: Modificación de Parámetros Globales -->
-                <tr data-category="sistema">
-                  <td>
-                    <span class="tm-badge tm-badge--primary" style="font-weight: 700; font-size: 11px;">Configuración</span>
-                  </td>
-                  <td>
-                    <div class="tm-feed-event-cell">
-                      <div class="tm-feed-avatar" style="background: linear-gradient(135deg, #0D47A1, #1976D2);">CFG</div>
-                      <div>
-                        <strong style="color: var(--color-neutral-900);">Motor Semántico IA</strong>
-                        <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">Configuración Global</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    Umbral mínimo de afinidad para sugerencia de candidatos actualizado de 60% a 65% en toda la plataforma.
-                  </td>
-                  <td style="color: var(--color-neutral-500); white-space: nowrap;">Hace 6 horas</td>
-                  <td style="text-align: right;">
-                    <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="inspeccionarEvento('EVT-9096', 'Cambio Parámetro', 'Administrador del Sistema', 'Parámetro threshold_matching_min actualizado a 65%', '127.0.0.1', 'PUT /api/v1/admin/parameters/update', '200 OK')">
-                      Inspeccionar
-                    </button>
-                  </td>
-                </tr>
-
-                <!-- Evento 7: Respaldo Automático de Base de Datos -->
-                <tr data-category="sistema">
-                  <td>
-                    <span class="tm-badge tm-badge--success" style="font-weight: 700; font-size: 11px;">Respaldo DB</span>
-                  </td>
-                  <td>
-                    <div class="tm-feed-event-cell">
-                      <div class="tm-feed-avatar" style="background: linear-gradient(135deg, #2E7D32, #43A047);">SYS</div>
-                      <div>
-                        <strong style="color: var(--color-neutral-900);">Backup Automático</strong>
-                        <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">Servicio de Base de Datos</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    Snapshot integral de base de datos MySQL y caché Redis completado con éxito (4.2 GB cifrado AES-256).
-                  </td>
-                  <td style="color: var(--color-neutral-500); white-space: nowrap;">Hace 8 horas</td>
-                  <td style="text-align: right;">
-                    <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="inspeccionarEvento('EVT-9095', 'Copia de Seguridad', 'Backup Automático', 'Snapshot DB completado con éxito y transferido a S3 con cifrado AES-256', '10.0.0.1', 'SYSTEM cron:backup:database', '0 Exit Code')">
-                      Inspeccionar
-                    </button>
-                  </td>
+                <tr>
+                  <td colspan="5" style="text-align: center; padding: 28px; color: var(--color-neutral-500);">Cargando registros de auditoría desde MySQL...</td>
                 </tr>
               </tbody>
             </table>
@@ -627,47 +371,50 @@
 
   </div>
 
-  <!-- MODAL DE INSPECCIÓN TÉCNICA DE EVENTO -->
+  <!-- modal de inspeccion de evento -->
   <div class="tm-modal" id="modalInspeccion" role="dialog" aria-modal="true">
     <div class="tm-modal__overlay" onclick="cerrarModalInspeccion()"></div>
-    <div class="tm-modal__dialog">
+    <div class="tm-modal__dialog" style="max-width: 540px;">
       <div class="tm-modal__header">
         <div>
-          <h3 class="tm-modal__title" id="modalInspTitle">Detalle de Auditoría</h3>
-          <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 2px 0 0;" id="modalInspId">EVT-9041</p>
+          <h3 class="tm-modal__title" id="modalInspTitle">Detalle del Evento</h3>
+          <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 2px 0 0;" id="modalInspId">EVT-0</p>
         </div>
         <button class="tm-modal__close" onclick="cerrarModalInspeccion()" aria-label="Cerrar modal">&times;</button>
       </div>
 
       <div class="tm-modal__body">
-        <div style="background: var(--color-neutral-900); color: #81C784; padding: var(--space-4); border-radius: var(--radius-md); font-family: monospace; font-size: 12px; line-height: 1.6; margin-bottom: var(--space-4); overflow-x: auto;">
-          <p style="margin: 0; color: #90CAF9;">// TalentMatch AI - Audit Log Payload</p>
-          <p style="margin: 0;">{</p>
-          <p style="margin: 0; padding-left: 16px;">"event_id": "<span id="inspJsonId">EVT-9041</span>",</p>
-          <p style="margin: 0; padding-left: 16px;">"category": "<span id="inspJsonCat">Postulación</span>",</p>
-          <p style="margin: 0; padding-left: 16px;">"actor": "<span id="inspJsonActor">Carlos Eduardo López</span>",</p>
-          <p style="margin: 0; padding-left: 16px;">"detail": "<span id="inspJsonDetail">Desarrollador Full Stack Senior</span>",</p>
-          <p style="margin: 0; padding-left: 16px;">"client_ip": "<span id="inspJsonIp">192.168.1.45</span>",</p>
-          <p style="margin: 0; padding-left: 16px;">"endpoint": "<span id="inspJsonEndpoint">POST /api/v1/applications/apply</span>",</p>
-          <p style="margin: 0; padding-left: 16px;">"http_status": "<span id="inspJsonStatus">200 OK</span>",</p>
-          <p style="margin: 0; padding-left: 16px;">"signature_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"</p>
-          <p style="margin: 0;">}</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-4);">
+          <div style="background: var(--color-neutral-50); padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--color-neutral-200);">
+            <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 0 0 2px 0; font-weight: 700;">Acción</p>
+            <p style="font-size: var(--text-body-sm); color: var(--color-neutral-900); margin: 0; font-weight: 600;" id="inspJsonCat">-</p>
+          </div>
+          <div style="background: var(--color-neutral-50); padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--color-neutral-200);">
+            <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 0 0 2px 0; font-weight: 700;">Resultado</p>
+            <p style="font-size: var(--text-body-sm); color: var(--color-neutral-900); margin: 0; font-weight: 600;" id="inspJsonStatus">-</p>
+          </div>
+          <div style="background: var(--color-neutral-50); padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--color-neutral-200);">
+            <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 0 0 2px 0; font-weight: 700;">Actor</p>
+            <p style="font-size: var(--text-body-sm); color: var(--color-neutral-900); margin: 0; font-weight: 600;" id="inspJsonActor">-</p>
+          </div>
+          <div style="background: var(--color-neutral-50); padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--color-neutral-200);">
+            <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 0 0 2px 0; font-weight: 700;">IP de Origen</p>
+            <p style="font-size: var(--text-body-sm); color: var(--color-neutral-900); margin: 0; font-weight: 600;" id="inspJsonIp">-</p>
+          </div>
         </div>
 
-        <div style="border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: var(--space-4); background: var(--color-neutral-50);">
-          <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
-            <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-600);">Certificación de Integridad:</span>
-            <span class="tm-badge tm-badge--success" style="font-size: 10px; font-weight: 700;">Verificado SHA-256</span>
-          </div>
-          <p style="font-size: var(--text-body-sm); color: var(--color-neutral-700); margin: 0;">
-            El registro se encuentra almacenado de forma inmutable en el log distribuido de eventos del sistema central.
-          </p>
+        <div style="background: var(--color-neutral-50); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-neutral-200); margin-bottom: var(--space-3);">
+          <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 0 0 4px 0; font-weight: 700;">Entidad / Destino</p>
+          <p style="font-size: var(--text-body-sm); color: var(--color-neutral-900); margin: 0 0 10px 0; font-weight: 600;" id="inspJsonEndpoint">-</p>
+          <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 0 0 4px 0; font-weight: 700;">Detalle</p>
+          <p style="font-size: var(--text-body-sm); color: var(--color-neutral-800); margin: 0;" id="inspJsonDetail">-</p>
         </div>
+        <span id="inspJsonId" style="display: none;"></span>
       </div>
 
       <div class="tm-modal__footer">
         <button type="button" class="tm-btn tm-btn--secondary" onclick="copiarLog()">Copiar JSON</button>
-        <button type="button" class="tm-btn tm-btn--primary" onclick="cerrarModalInspeccion()">Entendido</button>
+        <button type="button" class="tm-btn tm-btn--primary" onclick="cerrarModalInspeccion()">Cerrar</button>
       </div>
     </div>
   </div>
@@ -680,18 +427,17 @@
     <span id="toastMessage">Acción completada</span>
   </div>
 
-  <!-- SCRIPT DE INTERACCIÓN -->
+  <script src="../js/services/api-client.js"></script>
+  <script src="../js/auth.js"></script>
   <script>
-    // Toggle de Sidebar
     const sidebarToggle = document.getElementById('sidebarToggle');
-    const sidebar = document.getElementById('tmSidebar');
-    if (sidebarToggle && sidebar) {
+    const dashboardLayout = document.querySelector('.tm-dashboard-layout');
+    if (sidebarToggle && dashboardLayout) {
       sidebarToggle.addEventListener('click', () => {
-        document.body.classList.toggle('tm-sidebar-collapsed');
+        dashboardLayout.classList.toggle('tm-sidebar-collapsed');
       });
     }
 
-    // Dropdown de Perfil
     const profileDropdownBtn = document.getElementById('profileDropdownBtn');
     const profileDropdownMenu = document.getElementById('profileDropdownMenu');
     if (profileDropdownBtn && profileDropdownMenu) {
@@ -709,13 +455,11 @@
       });
     }
 
-    // Logout
     function logout() {
       sessionStorage.removeItem('tm_session');
       window.location.href = '../auth/login.html';
     }
 
-    // Toast Notificaciones
     function showToast(message, type = 'success') {
       const toast = document.getElementById('tmToast');
       const toastMsg = document.getElementById('toastMessage');
@@ -736,70 +480,172 @@
       }
     }
 
-    // Selector de Período Dinámico
-    function setPeriod(btn, period) {
-      document.querySelectorAll('.tm-period-btn').forEach(b => b.classList.remove('tm-period-btn--active'));
-      btn.classList.add('tm-period-btn--active');
+    let eventosAuditoria = [];
+    let categoriaActiva = 'all';
 
-      const kpiUsuarios = document.getElementById('kpiValUsuarios');
-      const kpiActivos = document.getElementById('kpiValActivos');
-      const kpiOfertas = document.getElementById('kpiValOfertas');
-      const kpiPostulaciones = document.getElementById('kpiValPostulaciones');
+    function badgePorCategoria(cat, resultado) {
+      if (resultado === 'DENEGADO') return 'tm-badge--error';
+      if (cat === 'empresa') return 'tm-badge--primary';
+      if (cat === 'cuenta') return 'tm-badge--warning';
+      if (cat === 'catalogo') return 'tm-badge--info';
+      if (cat === 'parametro') return 'tm-badge--success';
+      return 'tm-badge--error';
+    }
 
-      if (period === '24h') {
-        kpiUsuarios.textContent = '48';
-        kpiActivos.textContent = '412';
-        kpiOfertas.textContent = '12';
-        kpiPostulaciones.textContent = '184';
-        showToast('Mostrando métricas de las últimas 24 horas', 'info');
-      } else if (period === '7d') {
-        kpiUsuarios.textContent = '312';
-        kpiActivos.textContent = '890';
-        kpiOfertas.textContent = '64';
-        kpiPostulaciones.textContent = '840';
-        showToast('Mostrando métricas de los últimos 7 días', 'info');
-      } else if (period === '30d') {
-        kpiUsuarios.textContent = '1,428';
-        kpiActivos.textContent = '1,386';
-        kpiOfertas.textContent = '284';
-        kpiPostulaciones.textContent = '3,892';
-        showToast('Mostrando métricas de los últimos 30 días', 'info');
-      } else if (period === 'year') {
-        kpiUsuarios.textContent = '8,940';
-        kpiActivos.textContent = '7,820';
-        kpiOfertas.textContent = '1,650';
-        kpiPostulaciones.textContent = '24,190';
-        showToast('Mostrando métricas consolidadas del año 2026', 'info');
+    function colorAvatarPorCategoria(cat, resultado) {
+      if (resultado === 'DENEGADO') return '#C62828';
+      if (cat === 'empresa') return 'linear-gradient(135deg, #1A1A2E, #2D2D44)';
+      if (cat === 'cuenta') return 'linear-gradient(135deg, #F57F17, #FFA000)';
+      if (cat === 'catalogo') return 'linear-gradient(135deg, #4A148C, #7B1FA2)';
+      if (cat === 'parametro') return 'linear-gradient(135deg, #0D47A1, #1976D2)';
+      return 'linear-gradient(135deg, #2E7D32, #43A047)';
+    }
+
+    function renderizarEventos() {
+      const tbody = document.getElementById('feedTableBody');
+      if (!tbody) return;
+
+      const filtrados = categoriaActiva === 'all'
+        ? eventosAuditoria
+        : eventosAuditoria.filter(ev => ev.categoria === categoriaActiva);
+
+      if (filtrados.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 28px; color: var(--color-neutral-500);">No hay eventos registrados para esta categoría.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map((ev, idx) => {
+        const iniciales = (ev.actor_nombre || 'SY').split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase() || 'SY';
+        const badgeCls = badgePorCategoria(ev.categoria, ev.resultado);
+        const bgAvatar = colorAvatarPorCategoria(ev.categoria, ev.resultado);
+
+        return `
+          <tr data-category="${ev.categoria}">
+            <td>
+              <span class="tm-badge ${badgeCls}" style="font-weight: 700; font-size: 11px;">${ev.accion}</span>
+            </td>
+            <td>
+              <div class="tm-feed-event-cell">
+                <div class="tm-feed-avatar" style="background: ${bgAvatar};">${iniciales}</div>
+                <div>
+                  <strong style="color: var(--color-neutral-900);">${ev.actor_nombre}</strong>
+                  <p style="margin: 0; font-size: 11px; color: var(--color-neutral-500);">${ev.entidad_objetivo || ev.categoria}</p>
+                </div>
+              </div>
+            </td>
+            <td>${ev.detalle}</td>
+            <td style="color: var(--color-neutral-500); white-space: nowrap;">${ev.created_at}</td>
+            <td style="text-align: right;">
+              <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="inspeccionarEventoIndice(${idx})">
+                Inspeccionar
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function cargarDashboardBD(notificar = false) {
+      try {
+        if (typeof ApiClient === 'undefined') return;
+        const res = await ApiClient.getAdminDashboard('all');
+        if (!res || !res.success || !res.data) return;
+
+        const { kpis, distribucion, eventos } = res.data;
+
+        document.getElementById('kpiValEmpresas').textContent = kpis.empresas_total;
+        document.getElementById('kpiBadgeEmpresas').textContent = `${kpis.empresas_pendientes} pendiente${kpis.empresas_pendientes === 1 ? '' : 's'} RUC`;
+        document.getElementById('kpiSubEmpresas').textContent = `${kpis.empresas_verificadas} verificadas • ${kpis.empresas_suspendidas} suspendidas`;
+
+        document.getElementById('kpiValActivos').textContent = kpis.usuarios_activos;
+        document.getElementById('kpiSubActivos').textContent = `${kpis.usuarios_suspendidos} suspendidas • ${kpis.usuarios_total} totales`;
+
+        document.getElementById('kpiValOfertas').textContent = kpis.ofertas_activas;
+        document.getElementById('kpiSubOfertas').textContent = `${kpis.ofertas_total} publicadas • ${kpis.ofertas_cerradas} cerradas`;
+        document.getElementById('kpiPostCount').textContent = `${kpis.postulaciones_total} postulaciones`;
+
+        document.getElementById('kpiValCatalogos').textContent = kpis.catalogos_pendientes;
+        document.getElementById('kpiSubSeguridad').textContent = `${kpis.login_fallidos} accesos fallidos registrados`;
+        document.getElementById('healthMatchAvg').textContent = `${kpis.match_promedio || 0}%`;
+
+        // actualizar barras operativas reales
+        const empPct = kpis.empresas_total > 0 ? Math.round((kpis.empresas_verificadas / kpis.empresas_total) * 100) : 0;
+        const usrPct = kpis.usuarios_total > 0 ? Math.round((kpis.usuarios_activos / kpis.usuarios_total) * 100) : 0;
+        const ofPct = kpis.ofertas_total > 0 ? Math.round((kpis.ofertas_activas / kpis.ofertas_total) * 100) : 0;
+
+        document.getElementById('opEmpResumen').textContent = `${kpis.empresas_verificadas} de ${kpis.empresas_total} verificadas (${empPct}%)`;
+        document.getElementById('opEmpBar').style.width = `${empPct}%`;
+        document.getElementById('opUsrResumen').textContent = `${kpis.usuarios_activos} de ${kpis.usuarios_total} activas (${usrPct}%)`;
+        document.getElementById('opUsrBar').style.width = `${usrPct}%`;
+        document.getElementById('opOfResumen').textContent = `${kpis.ofertas_activas} activas de ${kpis.ofertas_total} publicadas (${ofPct}%)`;
+        document.getElementById('opOfBar').style.width = `${ofPct}%`;
+
+        // distribucion del ecosistema
+        const totalRoles = (distribucion.postulante || 0) + (distribucion.empresa || 0) + (distribucion.reclutador || 0);
+        const pct = (val) => totalRoles > 0 ? ((val / totalRoles) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('ecoSubtitle').textContent = `Desglose de ${totalRoles} cuentas de negocio registradas`;
+        document.getElementById('ecoCountPost').textContent = distribucion.postulante || 0;
+        document.getElementById('ecoPctPost').textContent = `(${pct(distribucion.postulante || 0)}%)`;
+        document.getElementById('barPostulantes').style.width = `${pct(distribucion.postulante || 0)}%`;
+
+        document.getElementById('ecoCountEmp').textContent = distribucion.empresa || 0;
+        document.getElementById('ecoPctEmp').textContent = `(${pct(distribucion.empresa || 0)}%)`;
+        document.getElementById('barEmpresas').style.width = `${pct(distribucion.empresa || 0)}%`;
+
+        document.getElementById('ecoCountRec').textContent = distribucion.reclutador || 0;
+        document.getElementById('ecoPctRec').textContent = `(${pct(distribucion.reclutador || 0)}%)`;
+        document.getElementById('barReclutadores').style.width = `${pct(distribucion.reclutador || 0)}%`;
+
+        eventosAuditoria = Array.isArray(eventos) ? eventos : [];
+        renderizarEventos();
+
+        if (notificar) {
+          showToast('Métricas y auditoría sincronizadas desde MySQL', 'success');
+        }
+      } catch (err) {
+        console.warn('backend offline en dashboard admin:', err);
       }
     }
 
-    function recargarDashboard() {
-      showToast('Actualizando métricas con el servidor central...');
-      const btn = event.currentTarget;
-      btn.disabled = true;
-      setTimeout(() => {
-        btn.disabled = false;
-        showToast('Datos sincronizados en tiempo real', 'success');
-      }, 600);
+    async function recargarDashboard(btn) {
+      if (btn) btn.disabled = true;
+      await cargarDashboardBD(true);
+      if (btn) btn.disabled = false;
     }
 
-    // Filtros del Feed de Actividad
     function filterFeed(btn, category) {
       document.querySelectorAll('.tm-feed-filter-btn').forEach(b => b.classList.remove('tm-feed-filter-btn--active'));
       btn.classList.add('tm-feed-filter-btn--active');
-
-      const rows = document.querySelectorAll('#feedTableBody tr');
-      rows.forEach(row => {
-        if (category === 'all' || row.dataset.category === category) {
-          row.style.display = '';
-        } else {
-          row.style.display = 'none';
-        }
-      });
+      categoriaActiva = category;
+      if (eventosAuditoria.length > 0) {
+        renderizarEventos();
+      } else {
+        document.querySelectorAll('#feedTableBody tr').forEach(row => {
+          row.style.display = (category === 'all' || row.dataset.category === category) ? '' : 'none';
+        });
+      }
     }
 
-    // Modal de Inspección Técnica
     const modalInspeccion = document.getElementById('modalInspeccion');
+
+    function inspeccionarEventoIndice(idx) {
+      const filtrados = categoriaActiva === 'all'
+        ? eventosAuditoria
+        : eventosAuditoria.filter(ev => ev.categoria === categoriaActiva);
+      const ev = filtrados[idx];
+      if (!ev) return;
+
+      inspeccionarEvento(
+        `EVT-${ev.id_evento}`,
+        ev.accion,
+        ev.actor_nombre,
+        ev.detalle,
+        ev.ip_origen || '127.0.0.1',
+        ev.entidad_objetivo || ev.categoria,
+        ev.resultado || 'OK'
+      );
+    }
 
     function inspeccionarEvento(id, cat, actor, detail, ip, endpoint, status) {
       document.getElementById('modalInspId').textContent = id;
@@ -825,8 +671,8 @@
         actor: document.getElementById('inspJsonActor').textContent,
         detail: document.getElementById('inspJsonDetail').textContent,
         client_ip: document.getElementById('inspJsonIp').textContent,
-        endpoint: document.getElementById('inspJsonEndpoint').textContent,
-        http_status: document.getElementById('inspJsonStatus').textContent
+        target: document.getElementById('inspJsonEndpoint').textContent,
+        status: document.getElementById('inspJsonStatus').textContent
       };
 
       navigator.clipboard.writeText(JSON.stringify(payload, null, 2)).then(() => {
@@ -836,11 +682,14 @@
       });
     }
 
-    // Cerrar modal al presionar Escape
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && modalInspeccion.classList.contains('tm-modal--open')) {
         cerrarModalInspeccion();
       }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      cargarDashboardBD(false);
     });
   </script>
 </body>
