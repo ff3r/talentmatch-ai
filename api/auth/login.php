@@ -7,6 +7,7 @@
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../helpers/response.php';
+require_once __DIR__ . '/../helpers/audit.php';
 
 setApiHeaders();
 
@@ -46,20 +47,24 @@ try {
     $user = $stmt->fetch();
 
     if (!$user) {
+        registrarAuditoria($pdo, 'seguridad', 'Intento de Login Fallido', $email, '/api/auth/login.php', 'Correo no registrado en el sistema', 'DENEGADO', null);
         jsonError('Credenciales incorrectas. Verifique correo y contraseña', 401);
     }
 
-    // 2. Verificar estado de la cuenta
+    // verificar estado de la cuenta
     if ($user['estado'] === 'inactivo') {
+        registrarAuditoria($pdo, 'seguridad', 'Acceso Bloqueado', $email, '/api/auth/login.php', 'Intento de ingreso con cuenta suspendida o inactiva', 'DENEGADO', (int)$user['id_usuario']);
         jsonError('Esta cuenta se encuentra desactivada. Contacte con el administrador', 403);
     }
 
     if ($user['estado'] === 'pendiente') {
+        registrarAuditoria($pdo, 'seguridad', 'Acceso Pendiente', $email, '/api/auth/login.php', 'Intento de ingreso con cuenta pendiente de activación', 'DENEGADO', (int)$user['id_usuario']);
         jsonError('Esta cuenta aún no ha sido activada. Por favor revise el correo de invitación', 403);
     }
 
-    // 3. Verificación criptográfica con bcrypt
+    // verificacion criptografica con bcrypt
     if (!password_verify($password, $user['password_hash'])) {
+        registrarAuditoria($pdo, 'seguridad', 'Intento de Login Fallido', $email, '/api/auth/login.php', 'Contraseña incorrecta en inicio de sesión', 'DENEGADO', (int)$user['id_usuario']);
         jsonError('Credenciales incorrectas. Verifique correo y contraseña', 401);
     }
 
@@ -99,8 +104,9 @@ try {
             break;
     }
 
-    // Eliminar hash por seguridad en la respuesta
+    // eliminar hash antes de responder y registrar acceso exitoso
     unset($user['password_hash']);
+    registrarAuditoria($pdo, 'seguridad', 'Inicio de Sesión', $user['nombre_completo'] ?: $email, $user['rol_nombre'], "Acceso concedido para {$email}", 'OK', (int)$user['id_usuario']);
 
     jsonSuccess([
         'user'     => $user,
