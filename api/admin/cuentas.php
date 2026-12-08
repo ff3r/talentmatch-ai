@@ -1,0 +1,132 @@
+<?php
+// endpoint de soporte puntual de cuentas de negocio por correo o dni
+// no lista administradores ni permite cambios de rol
+
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../helpers/response.php';
+require_once __DIR__ . '/../helpers/audit.php';
+
+setApiHeaders();
+
+$method = $_SERVER['REQUEST_METHOD'];
+
+try {
+    $pdo = Database::getConnection();
+
+    if ($method === 'GET') {
+        $q = trim($_GET['q'] ?? '');
+        $soloSuspendidas = isset($_GET['solo_suspendidas']) && $_GET['solo_suspendidas'] === '1';
+
+        if ($q === '' && !$soloSuspendidas) {
+            jsonSuccess([], 'Ingrese un correo electrónico o documento para buscar una cuenta');
+        }
+
+        $where = ["LOWER(r.nombre) <> 'administrador'"];
+        $params = [];
+
+        if ($soloSuspendidas) {
+            $where[] = "u.estado = 'inactivo'";
+        }
+
+        if ($q !== '') {
+            $like = '%' . $q . '%';
+            $where[] = "(u.email LIKE :q1 OR u.nombre_completo LIKE :q2 OR p.numero_documento LIKE :q3 OR rec.numero_documento LIKE :q4 OR e.ruc LIKE :q5)";
+            $params[':q1'] = $like;
+            $params[':q2'] = $like;
+            $params[':q3'] = $like;
+            $params[':q4'] = $like;
+            $params[':q5'] = $like;
+        }
+
+        $sqlWhere = 'WHERE ' . implode(' AND ', $where);
+
+        $stmt = $pdo->prepare("
+            SELECT
+                u.id_usuario,
+                u.email,
+                u.nombre_completo,
+                u.telefono,
+                u.estado,
+                u.created_at,
+                r.nombre AS rol_nombre,
+                COALESCE(p.numero_documento, rec.numero_documento, e.ruc, '') AS documento,
+                COALESCE(p.titular_profesional, rec.cargo_empresa, e.razon_social, '') AS detalle_perfil
+            FROM usuario u
+            INNER JOIN rol r ON u.id_rol = r.id_rol
+            LEFT JOIN postulante p ON p.id_usuario = u.id_usuario
+            LEFT JOIN reclutador rec ON rec.id_usuario = u.id_usuario
+            LEFT JOIN empresa e ON e.id_usuario = u.id_usuario
+            $sqlWhere
+            ORDER BY u.id_usuario DESC
+            LIMIT 25
+        ");
+        $stmt->execute($params);
+        $cuentas = $stmt->fetchAll();
+
+        jsonSuccess($cuentas, 'Búsqueda de cuentas completada');
+    }
+
+    if ($method === 'PATCH') {
+        $input = getJsonInput();
+        $idUsuario = (int)($input['id_usuario'] ?? 0);
+        $nuevoEstado = trim($input['estado'] ?? '');
+        $motivo = trim($input['motivo'] ?? '');
+        $actorNombre = trim($input['actor_nombre'] ?? 'Administrador del Sistema');
+
+        if ($idUsuario <= 0 || !in_array($nuevoEstado, ['activo', 'inactivo'], true)) {
+            jsonError('Parámetros inválidos para actualizar la cuenta', 400);
+        }
+
+        $stmt = $pdo->prepare("
+            SELECT u.id_usuario, u.email, u.nombre_completo, u.estado, r.nombre AS rol_nombre
+            FROM usuario u
+            INNER JOIN rol r ON u.id_rol = r.id_rol
+            WHERE u.id_usuario = :id
+            LIMIT 1
+        ");
+        $stmt->execute([':id' => $idUsuario]);
+        $user = $stmt->fetch();
+
+        if (!$user) {
+            jsonError('Cuenta no encontrada', 404);
+        }
+
+        if (strtolower($user['rol_nombre']) === 'administrador') {
+            jsonError('Las cuentas administrativas no se pueden modificar desde soporte', 403);
+        }
+
+        $pdo->beginTransaction();
+
+        $upd = $pdo->prepare("UPDATE usuario SET estado = :estado WHERE id_usuario = :id");
+        $upd->execute([':estado' => $nuevoEstado, ':id' => $idUsuario]);
+
+        // si la cuenta es empresa, sincronizar estado de verificacion si se suspende o reactiva
+        if (strtolower($user['rol_nombre']) === 'empresa') {
+            $estadoEmp = $nuevoEstado === 'inactivo' ? 'suspendida' : 'verificada';
+            $updEmp = $pdo->prepare("UPDATE empresa SET estado_verificacion = :est WHERE id_usuario = :id");
+            $updEmp->execute([':est' => $estadoEmp, ':id' => $idUsuario]);
+        }
+
+        $accion = $nuevoEstado === 'inactivo' ? 'Suspensión de Cuenta' : 'Reactivación de Cuenta';
+        $detalle = $motivo !== ''
+            ? $motivo
+            : "Cuenta {$user['email']} actualizada a estado {$nuevoEstado} desde soporte";
+
+        registrarAuditoria($pdo, 'cuenta', $accion, $actorNombre, $user['email'], $detalle, 'OK', 4);
+
+        $pdo->commit();
+
+        jsonSuccess([
+            'id_usuario' => $idUsuario,
+            'estado'     => $nuevoEstado
+        ], 'Estado de cuenta actualizado correctamente');
+    }
+
+    jsonError('Método HTTP no soportado', 405);
+
+} catch (PDOException $e) {
+    if (isset($pdo) && $pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    jsonError('Error al gestionar cuentas', 500, ['internal' => $e->getMessage()]);
+}
