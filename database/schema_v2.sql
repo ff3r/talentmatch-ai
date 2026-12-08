@@ -1,6 +1,4 @@
--- sistema: talentmatch
--- descripcion: script ddl de creacion de base de datos y tablas normalizadas
--- motor: mysql 8.0+ / mariadb 10.4+
+-- base de datos talentmatch
 
 DROP DATABASE IF EXISTS talentmatch_db;
 CREATE DATABASE talentmatch_db
@@ -72,7 +70,6 @@ CREATE TABLE reclutador (
     CONSTRAINT fk_reclutador_empresa FOREIGN KEY (id_empresa) REFERENCES empresa (id_empresa) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- terminos sugeridos quedan pendientes de revision hasta aprobarse o fusionarse
 CREATE TABLE catalogo_item (
     id_catalogo_item INT NOT NULL AUTO_INCREMENT,
     categoria ENUM('area', 'habilidad', 'tecnologia', 'idioma', 'formacion', 'certificacion') NOT NULL,
@@ -191,7 +188,6 @@ CREATE TABLE proyecto_postulante (
     CONSTRAINT fk_proyecto_postulante FOREIGN KEY (id_postulante) REFERENCES postulante (id_postulante) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- cada fila guarda una version de archivo sin sobrescribir las anteriores
 CREATE TABLE curriculum (
     id_curriculum INT NOT NULL AUTO_INCREMENT,
     id_postulante INT NOT NULL,
@@ -336,7 +332,6 @@ CREATE TABLE mensaje_seleccion (
     CONSTRAINT fk_mensaje_destinatario FOREIGN KEY (id_destinatario) REFERENCES usuario (id_usuario) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- pareja oferta y postulante con referencia a su evaluacion vigente
 CREATE TABLE coincidencia (
     id_coincidencia INT NOT NULL AUTO_INCREMENT,
     id_oferta_laboral INT NOT NULL,
