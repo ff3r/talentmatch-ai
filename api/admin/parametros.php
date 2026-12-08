@@ -5,7 +5,10 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../helpers/response.php';
 require_once __DIR__ . '/../helpers/audit.php';
 
-setApiHeaders();
+require_once __DIR__ . '/../helpers/csrf.php';
+
+$session = requireRole(['administrador']);
+requireCsrf();
 
 $method = $_SERVER['REQUEST_METHOD'];
 
@@ -44,8 +47,8 @@ try {
         $input = getJsonInput();
         $parametros = is_array($input['parametros'] ?? null) ? $input['parametros'] : [];
         $motivo = trim($input['motivo'] ?? '');
-        $actorNombre = trim($input['actor_nombre'] ?? 'Administrador del Sistema');
-        $actorEmail = trim($input['actor_email'] ?? 'admin@talentmatch.com');
+        $actorNombre = $session['usuario']['nombre_completo'] ?? $session['usuario']['email'];
+        $actorEmail = $session['usuario']['email'];
 
         if ($motivo === '') {
             jsonError('El motivo del cambio es obligatorio para la auditoría', 400);
@@ -131,7 +134,7 @@ try {
         $resumenCambios = count($cambios) > 0 ? implode('; ', array_slice($cambios, 0, 5)) : 'Confirmación sin variación numérica';
         $detalleAuditoria = "Motivo: {$motivo} | Cambios: {$resumenCambios}";
 
-        registrarAuditoria($pdo, 'parametro', 'Parámetros Aplicados', $actorNombre, 'parametro_sistema', $detalleAuditoria, 'OK', 4);
+        registrarAuditoria($pdo, 'parametro', 'Parámetros Aplicados', $actorNombre, 'parametro_sistema', $detalleAuditoria, 'OK', $session['usuario']['id_usuario']);
 
         $pdo->commit();
 

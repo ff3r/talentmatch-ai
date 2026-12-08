@@ -5,7 +5,10 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../helpers/response.php';
 require_once __DIR__ . '/../helpers/audit.php';
 
-setApiHeaders();
+require_once __DIR__ . '/../helpers/csrf.php';
+
+$session = requireRole(['administrador']);
+requireCsrf();
 
 $method = $_SERVER['REQUEST_METHOD'];
 $categoriasValidas = ['area', 'habilidad', 'tecnologia', 'idioma', 'formacion'];
@@ -92,7 +95,7 @@ try {
         $descripcion = trim($input['descripcion'] ?? '');
         $origen = trim($input['origen'] ?? 'sistema');
         $estado = trim($input['estado'] ?? ($origen === 'usuario' ? 'pendiente_revision' : 'activo'));
-        $actorNombre = trim($input['actor_nombre'] ?? 'Administrador del Sistema');
+        $actorNombre = $session['usuario']['nombre_completo'] ?? $session['usuario']['email'];
 
         if (!in_array($categoria, $categoriasValidas, true) || $nombre === '') {
             jsonError('Categoría válida y nombre son obligatorios', 400);
@@ -130,7 +133,7 @@ try {
         ]);
 
         $nuevoId = (int)$pdo->lastInsertId();
-        registrarAuditoria($pdo, 'catalogo', 'Alta en Catálogo', $actorNombre, $nombre, "Opción {$nombre} creada en categoría {$categoria}", 'OK', 4);
+        registrarAuditoria($pdo, 'catalogo', 'Alta en Catálogo', $actorNombre, $nombre, "Opción {$nombre} creada en categoría {$categoria}", 'OK', $session['usuario']['id_usuario']);
 
         jsonSuccess(['id_catalogo_item' => $nuevoId, 'codigo' => $codigo, 'nombre' => $nombre], 'Opción guardada en el catálogo', 201);
     }
@@ -138,7 +141,7 @@ try {
     if ($method === 'PATCH' || $method === 'PUT') {
         $input = getJsonInput();
         $accion = trim($input['accion'] ?? 'editar');
-        $actorNombre = trim($input['actor_nombre'] ?? 'Administrador del Sistema');
+        $actorNombre = $session['usuario']['nombre_completo'] ?? $session['usuario']['email'];
 
         if ($accion === 'fusionar') {
             $idOrigen = (int)($input['id_origen'] ?? 0);
@@ -184,7 +187,7 @@ try {
                 $destino['nombre'],
                 "Término {$origen['nombre']} unificado dentro de {$destino['nombre']}",
                 'OK',
-                4
+                $session['usuario']['id_usuario']
             );
 
             $pdo->commit();
@@ -206,7 +209,7 @@ try {
         if ($accion === 'aprobar') {
             $upd = $pdo->prepare("UPDATE catalogo_item SET estado = 'activo' WHERE id_catalogo_item = :id");
             $upd->execute([':id' => $id]);
-            registrarAuditoria($pdo, 'catalogo', 'Aprobación de Término', $actorNombre, $item['nombre'], "Sugerencia {$item['nombre']} aprobada en categoría {$item['categoria']}", 'OK', 4);
+            registrarAuditoria($pdo, 'catalogo', 'Aprobación de Término', $actorNombre, $item['nombre'], "Sugerencia {$item['nombre']} aprobada en categoría {$item['categoria']}", 'OK', $session['usuario']['id_usuario']);
             jsonSuccess(['id_catalogo_item' => $id, 'estado' => 'activo'], 'Término aprobado y visible en el catálogo');
         }
 
@@ -214,7 +217,7 @@ try {
             $nuevoEstado = $item['estado'] === 'activo' ? 'inactivo' : 'activo';
             $upd = $pdo->prepare("UPDATE catalogo_item SET estado = :est WHERE id_catalogo_item = :id");
             $upd->execute([':est' => $nuevoEstado, ':id' => $id]);
-            registrarAuditoria($pdo, 'catalogo', 'Cambio de Visibilidad', $actorNombre, $item['nombre'], "Opción {$item['nombre']} cambió a {$nuevoEstado}", 'OK', 4);
+            registrarAuditoria($pdo, 'catalogo', 'Cambio de Visibilidad', $actorNombre, $item['nombre'], "Opción {$item['nombre']} cambió a {$nuevoEstado}", 'OK', $session['usuario']['id_usuario']);
             jsonSuccess(['id_catalogo_item' => $id, 'estado' => $nuevoEstado], 'Visibilidad actualizada');
         }
 
@@ -241,14 +244,14 @@ try {
             ':id'   => $id
         ]);
 
-        registrarAuditoria($pdo, 'catalogo', 'Edición de Catálogo', $actorNombre, $nombre, "Opción {$item['nombre']} actualizada a {$nombre}", 'OK', 4);
+        registrarAuditoria($pdo, 'catalogo', 'Edición de Catálogo', $actorNombre, $nombre, "Opción {$item['nombre']} actualizada a {$nombre}", 'OK', $session['usuario']['id_usuario']);
         jsonSuccess(['id_catalogo_item' => $id], 'Opción actualizada correctamente');
     }
 
     if ($method === 'DELETE') {
         $input = getJsonInput();
         $id = (int)($input['id_catalogo_item'] ?? ($_GET['id_catalogo_item'] ?? 0));
-        $actorNombre = trim($input['actor_nombre'] ?? 'Administrador del Sistema');
+        $actorNombre = $session['usuario']['nombre_completo'] ?? $session['usuario']['email'];
 
         if ($id <= 0) {
             jsonError('Identificador de catálogo requerido', 400);
@@ -269,7 +272,7 @@ try {
         $del = $pdo->prepare("DELETE FROM catalogo_item WHERE id_catalogo_item = :id");
         $del->execute([':id' => $id]);
 
-        registrarAuditoria($pdo, 'catalogo', 'Eliminación en Catálogo', $actorNombre, $item['nombre'], "Opción {$item['nombre']} sin usos eliminada del catálogo", 'OK', 4);
+        registrarAuditoria($pdo, 'catalogo', 'Eliminación en Catálogo', $actorNombre, $item['nombre'], "Opción {$item['nombre']} sin usos eliminada del catálogo", 'OK', $session['usuario']['id_usuario']);
         jsonSuccess(['id_catalogo_item' => $id], 'Opción eliminada correctamente');
     }
 

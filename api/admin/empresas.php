@@ -5,7 +5,10 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../helpers/response.php';
 require_once __DIR__ . '/../helpers/audit.php';
 
-setApiHeaders();
+require_once __DIR__ . '/../helpers/csrf.php';
+
+$session = requireRole(['administrador']);
+requireCsrf();
 
 $method = $_SERVER['REQUEST_METHOD'];
 
@@ -79,7 +82,7 @@ try {
         $idEmpresa = (int)($input['id_empresa'] ?? 0);
         $nuevoEstado = trim($input['estado_verificacion'] ?? '');
         $motivo = trim($input['motivo'] ?? '');
-        $actorNombre = trim($input['actor_nombre'] ?? 'Administrador del Sistema');
+        $actorNombre = $session['usuario']['nombre_completo'] ?? $session['usuario']['email'];
 
         if ($idEmpresa <= 0 || !in_array($nuevoEstado, ['verificada', 'suspendida', 'pendiente'], true)) {
             jsonError('Parámetros inválidos para actualizar la empresa', 400);
@@ -116,7 +119,7 @@ try {
             ? $motivo
             : "Estado de verificación actualizado de {$emp['estado_verificacion']} a {$nuevoEstado} para RUC {$emp['ruc']}";
 
-        registrarAuditoria($pdo, 'empresa', $accion, $actorNombre, $emp['razon_social'], $detalle, 'OK', 4);
+        registrarAuditoria($pdo, 'empresa', $accion, $actorNombre, $emp['razon_social'], $detalle, 'OK', $session['usuario']['id_usuario']);
 
         $pdo->commit();
 

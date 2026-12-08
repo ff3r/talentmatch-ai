@@ -9,7 +9,11 @@
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../helpers/response.php';
 
-setApiHeaders();
+require_once __DIR__ . '/../helpers/csrf.php';
+
+$session = requireRole(['empresa']);
+requireCsrf();
+$idEmpresa = $session['perfil']['id_empresa'];
 
 $method = $_SERVER['REQUEST_METHOD'];
 
@@ -20,7 +24,6 @@ try {
     // GET: LISTAR OFERTAS
     // -------------------------------------------------------------
     if ($method === 'GET') {
-        $idEmpresa = isset($_GET['id_empresa']) ? (int)$_GET['id_empresa'] : 1;
 
         $stmt = $pdo->prepare("
             SELECT 
@@ -60,7 +63,6 @@ try {
     // -------------------------------------------------------------
     if ($method === 'POST') {
         $input = getJsonInput();
-        $idEmpresa = isset($input['id_empresa']) ? (int)$input['id_empresa'] : 1;
         $idReclutador = !empty($input['id_reclutador']) ? (int)$input['id_reclutador'] : null;
         $titulo = trim($input['titulo_puesto'] ?? '');
         $area = trim($input['area_puesto'] ?? 'Tecnología');

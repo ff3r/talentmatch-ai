@@ -1,10 +1,10 @@
 <?php
 
 require_once __DIR__ . '/config/database.php';
-require_once __DIR__ . '/helpers/response.php';
+require_once __DIR__ . '/helpers/auth.php';
 
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'db.php') {
-    setApiHeaders();
+    requireRole(['administrador']);
 
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
         header('Allow: GET, OPTIONS');

@@ -45,6 +45,68 @@ function destroyAppSession(): void
     session_destroy();
 }
 
+function accountAccess(PDO $pdo, int $idUsuario): ?array
+{
+    $stmt = $pdo->prepare("
+        SELECT
+            u.id_usuario,
+            u.email,
+            u.nombre_completo,
+            u.estado,
+            LOWER(r.nombre) AS rol,
+            e.id_empresa,
+            e.suspendida,
+            rec.id_reclutador,
+            rec.numero_documento AS documento_reclutador,
+            p.id_postulante,
+            ps.valor AS session_timeout_min
+        FROM usuario AS u
+        INNER JOIN rol AS r ON r.id_rol = u.id_rol
+        LEFT JOIN reclutador AS rec ON rec.id_usuario = u.id_usuario
+            AND r.nombre = 'Reclutador'
+        LEFT JOIN empresa AS e ON (r.nombre = 'Empresa' AND e.id_usuario = u.id_usuario)
+            OR (r.nombre = 'Reclutador' AND e.id_empresa = rec.id_empresa)
+        LEFT JOIN postulante AS p ON p.id_usuario = u.id_usuario
+            AND r.nombre = 'Postulante'
+        LEFT JOIN parametro_sistema AS ps ON ps.clave = 'session_timeout_min'
+        WHERE u.id_usuario = :id_usuario
+    ");
+    $stmt->execute(['id_usuario' => $idUsuario]);
+    return $stmt->fetch() ?: null;
+}
+
+function accountEnabled(?array $user): bool
+{
+    if (!$user || $user['estado'] !== 'activo' || (int) $user['suspendida'] !== 0) {
+        return false;
+    }
+    return match ($user['rol']) {
+        'empresa' => $user['id_empresa'] !== null,
+        'reclutador' => $user['id_empresa'] !== null && $user['id_reclutador'] !== null
+            && $user['documento_reclutador'] !== null,
+        'postulante' => $user['id_postulante'] !== null,
+        'administrador' => true,
+        default => false,
+    };
+}
+
+function accountSessionData(array $user): array
+{
+    $usuario = [
+        'id_usuario' => (int) $user['id_usuario'],
+        'email' => $user['email'],
+        'nombre_completo' => $user['nombre_completo'],
+        'rol' => $user['rol'],
+    ];
+    $perfil = [
+        'id_empresa' => $user['id_empresa'] === null ? null : (int) $user['id_empresa'],
+        'id_reclutador' => $user['id_reclutador'] === null ? null : (int) $user['id_reclutador'],
+        'id_postulante' => $user['id_postulante'] === null ? null : (int) $user['id_postulante'],
+    ];
+
+    return ['usuario' => $usuario, 'perfil' => $perfil];
+}
+
 function requireAuth(): array
 {
     setApiHeaders();
@@ -57,32 +119,7 @@ function requireAuth(): array
     }
 
     try {
-        // revalida el rol y los bloqueos aunque la sesion siga activa.
-        $stmt = Database::getConnection()->prepare("
-            SELECT
-                u.id_usuario,
-                u.email,
-                u.nombre_completo,
-                u.estado,
-                LOWER(r.nombre) AS rol,
-                e.id_empresa,
-                e.suspendida,
-                rec.id_reclutador,
-                p.id_postulante,
-                ps.valor AS session_timeout_min
-            FROM usuario AS u
-            INNER JOIN rol AS r ON r.id_rol = u.id_rol
-            LEFT JOIN reclutador AS rec ON rec.id_usuario = u.id_usuario
-                AND r.nombre = 'Reclutador'
-            LEFT JOIN empresa AS e ON (r.nombre = 'Empresa' AND e.id_usuario = u.id_usuario)
-                OR (r.nombre = 'Reclutador' AND e.id_empresa = rec.id_empresa)
-            LEFT JOIN postulante AS p ON p.id_usuario = u.id_usuario
-                AND r.nombre = 'Postulante'
-            LEFT JOIN parametro_sistema AS ps ON ps.clave = 'session_timeout_min'
-            WHERE u.id_usuario = :id_usuario
-        ");
-        $stmt->execute(['id_usuario' => $idUsuario]);
-        $user = $stmt->fetch();
+        $user = accountAccess(Database::getConnection(), $idUsuario);
     } catch (Throwable $e) {
         error_log('Validación de sesión: ' . $e->getMessage());
         jsonError('No se pudo validar la sesión.', 500);
@@ -97,37 +134,14 @@ function requireAuth(): array
         jsonError('La sesión venció por inactividad.', 401);
     }
 
-    if (!$user || $user['estado'] !== 'activo' || (int) $user['suspendida'] !== 0) {
+    if (!accountEnabled($user)) {
         destroyAppSession();
         jsonError('La cuenta no está habilitada.', 403);
     }
 
-    $perfilCompleto = match ($user['rol']) {
-        'empresa' => $user['id_empresa'] !== null,
-        'reclutador' => $user['id_empresa'] !== null && $user['id_reclutador'] !== null,
-        'postulante' => $user['id_postulante'] !== null,
-        'administrador' => true,
-        default => false,
-    };
-    if (!$perfilCompleto) {
-        destroyAppSession();
-        jsonError('El perfil de la cuenta no está habilitado.', 403);
-    }
-
-    $_SESSION['ultima_actividad'] = $now;
-    $_SESSION['usuario'] = [
-        'id_usuario' => (int) $user['id_usuario'],
-        'email' => $user['email'],
-        'nombre_completo' => $user['nombre_completo'],
-        'rol' => $user['rol'],
-    ];
-    $_SESSION['perfil'] = [
-        'id_empresa' => $user['id_empresa'] === null ? null : (int) $user['id_empresa'],
-        'id_reclutador' => $user['id_reclutador'] === null ? null : (int) $user['id_reclutador'],
-        'id_postulante' => $user['id_postulante'] === null ? null : (int) $user['id_postulante'],
-    ];
-
-    return ['usuario' => $_SESSION['usuario'], 'perfil' => $_SESSION['perfil']];
+    $session = accountSessionData($user);
+    $_SESSION = array_merge($_SESSION, $session, ['ultima_actividad' => $now]);
+    return $session;
 }
 
 function requireRole(array $roles): array

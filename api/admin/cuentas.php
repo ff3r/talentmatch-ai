@@ -6,7 +6,10 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../helpers/response.php';
 require_once __DIR__ . '/../helpers/audit.php';
 
-setApiHeaders();
+require_once __DIR__ . '/../helpers/csrf.php';
+
+$session = requireRole(['administrador']);
+requireCsrf();
 
 $method = $_SERVER['REQUEST_METHOD'];
 
@@ -71,7 +74,7 @@ try {
         $idUsuario = (int)($input['id_usuario'] ?? 0);
         $nuevoEstado = trim($input['estado'] ?? '');
         $motivo = trim($input['motivo'] ?? '');
-        $actorNombre = trim($input['actor_nombre'] ?? 'Administrador del Sistema');
+        $actorNombre = $session['usuario']['nombre_completo'] ?? $session['usuario']['email'];
 
         if ($idUsuario <= 0 || !in_array($nuevoEstado, ['activo', 'inactivo'], true)) {
             jsonError('Parámetros inválidos para actualizar la cuenta', 400);
@@ -95,6 +98,14 @@ try {
             jsonError('Las cuentas administrativas no se pueden modificar desde soporte', 403);
         }
 
+        if ($nuevoEstado === 'activo' && strtolower($user['rol_nombre']) === 'reclutador') {
+            $documento = $pdo->prepare('SELECT numero_documento FROM reclutador WHERE id_usuario = :id');
+            $documento->execute(['id' => $idUsuario]);
+            if (!$documento->fetchColumn()) {
+                jsonError('El reclutador debe activar su cuenta con la invitación.', 409);
+            }
+        }
+
         $pdo->beginTransaction();
 
         $upd = $pdo->prepare("UPDATE usuario SET estado = :estado WHERE id_usuario = :id");
@@ -112,7 +123,7 @@ try {
             ? $motivo
             : "Cuenta {$user['email']} actualizada a estado {$nuevoEstado} desde soporte";
 
-        registrarAuditoria($pdo, 'cuenta', $accion, $actorNombre, $user['email'], $detalle, 'OK', 4);
+        registrarAuditoria($pdo, 'cuenta', $accion, $actorNombre, $user['email'], $detalle, 'OK', $session['usuario']['id_usuario']);
 
         $pdo->commit();
 

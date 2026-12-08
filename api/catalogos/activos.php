@@ -1,9 +1,9 @@
 <?php
 
 require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../helpers/response.php';
+require_once __DIR__ . '/../helpers/auth.php';
 
-setApiHeaders();
+requireRole(['empresa', 'reclutador', 'postulante', 'administrador']);
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
     header('Allow: GET, OPTIONS');
     jsonError('Método no permitido. Utilice GET.', 405);

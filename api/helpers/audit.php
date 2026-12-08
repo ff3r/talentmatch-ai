@@ -1,11 +1,6 @@
 <?php
-// helper para registrar eventos de auditoria sin interrumpir el flujo principal
 
 function obtenerIpCliente(): string {
-    if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-        $partes = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']);
-        return trim($partes[0]);
-    }
     return $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 }
 
@@ -52,6 +47,9 @@ function registrarAuditoria(
             ':resultado'    => $resultado
         ]);
     } catch (Throwable $e) {
-        // si falla el log no debe bloquear la operacion principal
+        if ($categoria === 'seguridad') {
+            throw $e;
+        }
+        error_log('Auditoría: ' . $e->getMessage());
     }
 }

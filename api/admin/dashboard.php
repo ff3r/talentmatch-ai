@@ -4,7 +4,10 @@
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../helpers/response.php';
 
-setApiHeaders();
+require_once __DIR__ . '/../helpers/csrf.php';
+
+requireRole(['administrador']);
+requireCsrf();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     jsonError('Método no permitido. Utilice GET', 405);
