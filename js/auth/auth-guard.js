@@ -25,17 +25,18 @@
     'empresa': 'empresa',
     'reclutador': 'reclutador',
     'postulante': 'postulante',
-    'admin': 'admin'
+    'admin': 'admin',
+    'administrador': 'admin'
   };
 
   if (currentSection && roleSectionMap[userRole] !== currentSection) {
-    const user = AuthService.getCurrentUser();
     const redirectMap = {
-      'empresa': 'empresa/dashboard.html',
-      'reclutador': 'reclutador/dashboard.html',
-      'postulante': 'postulante/dashboard.html',
-      'admin': 'admin/dashboard.html'
+      'empresa': '../empresa/dashboard.html',
+      'reclutador': '../reclutador/dashboard.html',
+      'postulante': '../postulante/dashboard.html',
+      'admin': '../admin/dashboard.html',
+      'administrador': '../admin/dashboard.html'
     };
-    window.location.href = redirectMap[userRole];
+    window.location.href = redirectMap[userRole] || '../auth/login.html';
   }
 })();
