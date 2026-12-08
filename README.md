@@ -74,7 +74,7 @@ Sirva el proyecto desde Apache con `AllowOverride All` en el directorio del siti
 ### Paso 5: Abrir la Aplicación
 Abra su navegador web e ingrese a:
 * [Página principal](http://localhost/talentmatch-ai/index.html)
-* [Diagnóstico de conexión](http://localhost/talentmatch-ai/api/db.php)
+* [Diagnóstico de conexión para administradores](http://localhost/talentmatch-ai/api/db.php)
 * [Inicio de sesión](http://localhost/talentmatch-ai/auth/login.html)
 
 ---
@@ -102,6 +102,10 @@ La API RESTful responde en formato JSON estándar (`success`, `message`, `data`,
 | `GET` | `/api/db.php` | Diagnóstico de salud y verificación de conexión a MySQL. |
 | `POST` | `/api/auth/login.php` | Autenticación real contra `usuario` con verificación `bcrypt`. |
 | `POST` | `/api/auth/activar-cuenta.php` | Registro de DNI, hash de contraseña y activación de cuenta. |
+| `GET` | `/api/auth/me.php` | Usuario, perfil y token CSRF de la sesión. |
+| `POST` | `/api/auth/logout.php` | Cierre de sesión y caducidad de la cookie. |
+| `POST` | `/api/auth/registro-empresa.php` | Alta de empresa pendiente de verificación. |
+| `POST` | `/api/auth/registro-postulante.php` | Alta de postulante con DNI. |
 | `GET` | `/api/empresa/reclutadores.php` | Listado de reclutadores de la empresa con ofertas asignadas. |
 | `POST` | `/api/empresa/reclutadores.php` | Registro de nuevo reclutador en estado pendiente y token temporal. |
 | `PATCH` | `/api/empresa/reclutadores.php` | Alternar estado del reclutador (activo / inactivo). |
@@ -175,15 +179,13 @@ talentmatch-ai/
 │   └── pages/
 └── js/                             # Lógica cliente y adaptadores
     ├── auth.js
-    ├── app.js
+    ├── auth/
     └── services/
         └── api-client.js           # Cliente HTTP asíncrono para la API PHP
 ```
 
 ---
 
-## 7. Despliegue en Línea y Modo Fallback
+## 7. Acceso desde el navegador
 
-* **Demostración en Línea (GitHub Pages):**  
-  [https://ff3r.github.io/talentmatch-ai/](https://ff3r.github.io/talentmatch-ai/)
-* En entornos sin servidor backend activo, el cliente `api-client.js` conmuta de forma transparente al almacén de credenciales y datos simulados en memoria, asegurando que todos los flujos de navegación sean plenamente evaluables sin interrupciones.
+Abra la aplicación desde Apache con PHP y la base v2 cargada. El acceso a los paneles requiere una cookie de sesión PHP. Los formularios envían JSON al servidor y las operaciones autenticadas de escritura incluyen el encabezado `X-CSRF-Token`.

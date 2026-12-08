@@ -45,7 +45,7 @@
           <p class="tm-auth-header__subtitle">Crea tu cuenta corporativa y publica ofertas hoy mismo</p>
         </div>
 
-        <form id="registerCompanyForm" class="tm-form" novalidate>
+        <form id="registerCompanyForm" class="tm-form" method="post" novalidate>
 
           <div class="tm-form__group">
             <label for="companyName" class="tm-form__label">Razón Social / Nombre de Empresa</label>
@@ -55,9 +55,9 @@
           </div>
 
           <div class="tm-form__group">
-            <label for="companyRuc" class="tm-form__label">RUC / NIT</label>
+            <label for="companyRuc" class="tm-form__label">RUC</label>
             <input type="text" id="companyRuc" name="companyRuc" class="tm-form__input"
-              placeholder="Número de identificación fiscal" required>
+              placeholder="11 dígitos" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
             <span class="tm-form__error" id="companyRucError"></span>
           </div>
 
@@ -75,6 +75,11 @@
               <option value="otro">Otro</option>
             </select>
             <span class="tm-form__error" id="companySectorError"></span>
+          </div>
+
+          <div class="tm-form__group">
+            <label for="ubicacion_sede" class="tm-form__label">Ubicación de la sede</label>
+            <input type="text" id="ubicacion_sede" name="ubicacion_sede" class="tm-form__input" placeholder="Ej. San Isidro, Lima" maxlength="150" required>
           </div>
 
           <div class="tm-form__group">
@@ -100,6 +105,7 @@
             <span class="tm-form__error" id="passwordError"></span>
           </div>
 
+          <p class="tm-form__error" id="authMessage" aria-live="polite"></p>
           <div class="tm-form__actions">
             <button type="submit" class="tm-btn tm-btn--primary tm-btn--block">
               Registrar Empresa
@@ -120,6 +126,7 @@
 
   </div>
 
+  <script src="../js/services/api-client.js"></script>
   <script src="../js/auth.js" defer></script>
 </body>
 

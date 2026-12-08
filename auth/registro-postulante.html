@@ -40,23 +40,25 @@
           <p class="tm-auth-header__subtitle">Únete a nuestra plataforma y destaca entre las mejores empresas</p>
         </div>
 
-        <form id="registerCandidateForm" class="tm-form" novalidate>
+        <form id="registerCandidateForm" class="tm-form" method="post" novalidate>
           
           <div class="tm-form__group">
-            <label for="fullName" class="tm-form__label">Nombre Completo</label>
-            <input
-              type="text"
-              id="fullName"
-              name="fullName"
-              class="tm-form__input"
-              placeholder="Ej. Carlos Eduardo López"
-              required
-            >
-            <span class="tm-form__error" id="fullNameError"></span>
+            <label for="nombres" class="tm-form__label">Nombres</label>
+            <input type="text" id="nombres" name="nombres" class="tm-form__input" autocomplete="given-name" maxlength="100" required>
           </div>
 
           <div class="tm-form__group">
-            <label for="interestArea" class="tm-form__label">Área de Interés Principal</label>
+            <label for="apellidos" class="tm-form__label">Apellidos</label>
+            <input type="text" id="apellidos" name="apellidos" class="tm-form__input" autocomplete="family-name" maxlength="100" required>
+          </div>
+
+          <div class="tm-form__group">
+            <label for="numero_documento" class="tm-form__label">Documento de identidad (DNI)</label>
+            <input type="text" id="numero_documento" name="numero_documento" class="tm-form__input" placeholder="8 dígitos" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required>
+          </div>
+
+          <div class="tm-form__group">
+            <label for="interestArea" class="tm-form__label">Área del puesto deseado</label>
             <select id="interestArea" name="interestArea" class="tm-form__input" required>
               <option value="" disabled selected>Selecciona un área</option>
               <option value="desarrollo">Desarrollo de Software</option>
@@ -103,6 +105,7 @@
             <span class="tm-form__error" id="passwordError"></span>
           </div>
 
+          <p class="tm-form__error" id="authMessage" aria-live="polite"></p>
           <div class="tm-form__actions">
             <button type="submit" class="tm-btn tm-btn--primary tm-btn--block">
               Crear mi cuenta
@@ -123,6 +126,7 @@
 
   </div>
 
+  <script src="../js/services/api-client.js"></script>
   <script src="../js/auth.js" defer></script>
 </body>
 </html>

@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" hidden>
 
 <head>
   <meta charset="UTF-8">
+  <script src="../js/services/api-client.js"></script>
+  <script src="../js/auth/auth-service.js" defer></script>
+  <script src="../js/auth/auth-guard.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Equipo de Reclutadores | TalentMatch AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,7 +122,7 @@
                 Configuraci&oacute;n
               </a>
               <div style="border-top: 1px solid var(--color-neutral-200); margin: var(--space-1) 0;"></div>
-              <button class="tm-dropdown__item" id="logoutBtn" style="color: var(--color-primary-700); width: 100%; border: none; background: none; text-align: left; cursor: pointer;">
+              <button class="tm-dropdown__item" type="button" data-logout style="color: var(--color-primary-700); width: 100%; border: none; background: none; text-align: left; cursor: pointer;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                 Cerrar Sesi&oacute;n
               </button>
@@ -165,33 +168,7 @@
                 <th style="text-align: right;">Acciones de Control</th>
               </tr>
             </thead>
-            <tbody id="tbodyReclutadores">
-              <!-- Reclutador 1 (Activo predeterminado) -->
-              <tr id="row-rec-1">
-                <td>
-                  <div class="tm-user-cell">
-                    <div class="tm-user-cell__avatar">MF</div>
-                    <div>
-                      <div class="tm-user-cell__name">Mar&iacute;a Fernanda G&oacute;mez</div>
-                      <div class="tm-user-cell__email">reclutador@talentmatch.com</div>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  <span style="font-weight: var(--font-weight-medium); color: var(--color-neutral-800);">Reclutador</span>
-                </td>
-                <td style="color: var(--color-neutral-600);">01/10/2026</td>
-                <td class="col-estado">
-                  <span class="tm-badge tm-badge--success" style="font-weight: 700;">Activo</span>
-                </td>
-                <td style="text-align: right;" class="col-acciones">
-                  <a href="reclutador-detalle.html" class="tm-btn tm-btn--ghost tm-btn--sm" style="color: var(--color-neutral-700); margin-right: var(--space-2);">Ver detalle</a>
-                  <button class="tm-btn tm-btn--ghost tm-btn--sm btn-toggle-estado" data-id="rec-1" data-estado="activo" style="color: var(--color-primary-700);">
-                    Desactivar Acceso
-                  </button>
-                </td>
-              </tr>
-            </tbody>
+            <tbody id="tbodyReclutadores"></tbody>
           </table>
         </div>
 
@@ -251,8 +228,6 @@
     <span id="toastMensaje">Invitaci&oacute;n enviada con &eacute;xito</span>
   </div>
 
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/services/api-client.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // Toggle Sidebar Responsive
@@ -276,17 +251,6 @@
           if (!dropdownMenu.contains(e.target)) {
             dropdownMenu.classList.remove('is-active');
           }
-        });
-      }
-
-      // Cierre de sesión
-      const logoutBtn = document.getElementById('logoutBtn');
-      if (logoutBtn) {
-        logoutBtn.addEventListener('click', () => {
-          if (typeof AuthService !== 'undefined' && AuthService.logout) {
-            AuthService.logout();
-          }
-          window.location.href = '../auth/login.html';
         });
       }
 
@@ -326,20 +290,6 @@
       if (btnCerrarModal) btnCerrarModal.addEventListener('click', cerrarInvitacion);
       if (btnCancelarModal) btnCancelarModal.addEventListener('click', cerrarInvitacion);
 
-      // Persistencia simple en localStorage
-      const STORAGE_KEY = 'talentmatch_reclutadores_gestion';
-      const obtenerReclutadores = () => {
-        try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-        } catch {
-          return [];
-        }
-      };
-
-      const guardarReclutadores = (lista) => {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
-      };
-
       const renderizarFila = (item) => {
         const initials = item.nombre
           .split(' ')
@@ -354,42 +304,44 @@
         if (item.estado === 'activo') {
           badgeHtml = '<span class="tm-badge tm-badge--success" style="font-weight: 700;">Activo</span>';
           botonAccionHtml = `
-            <button class="tm-btn tm-btn--ghost tm-btn--sm btn-toggle-estado" data-id="${item.id}" data-estado="activo" style="color: var(--color-primary-700);">
+            <button class="tm-btn tm-btn--ghost tm-btn--sm btn-toggle-estado" data-id="${escapeHtml(item.id)}" data-estado="activo" style="color: var(--color-primary-700);">
               Desactivar Acceso
             </button>
           `;
+        } else if (item.estado === 'inactivo' && !item.activado) {
+          badgeHtml = '<span class="tm-badge tm-badge--neutral">Invitación cancelada</span>';
         } else if (item.estado === 'inactivo') {
           badgeHtml = '<span class="tm-badge tm-badge--neutral" style="font-weight: 700;">Inactivo</span>';
           botonAccionHtml = `
-            <button class="tm-btn tm-btn--ghost tm-btn--sm btn-toggle-estado" data-id="${item.id}" data-estado="inactivo" style="color: #2E7D32;">
+            <button class="tm-btn tm-btn--ghost tm-btn--sm btn-toggle-estado" data-id="${escapeHtml(item.id)}" data-estado="inactivo" style="color: #2E7D32;">
               Reactivar Acceso
             </button>
           `;
         } else {
           badgeHtml = '<span class="tm-badge tm-badge--warning" style="font-weight: 700;">Pendiente de activaci&oacute;n</span>';
           botonAccionHtml = `
-            <button class="tm-btn tm-btn--ghost tm-btn--sm btn-toggle-estado" data-id="${item.id}" data-estado="pendiente" style="color: var(--color-neutral-500);">
+            <button class="tm-btn tm-btn--ghost tm-btn--sm btn-toggle-estado" data-id="${escapeHtml(item.id)}" data-estado="pendiente" style="color: var(--color-neutral-500);">
               Cancelar Invitaci&oacute;n
             </button>
           `;
         }
 
         const tr = document.createElement('tr');
-        tr.id = `row-${item.id}`;
+        tr.id = `row-${escapeHtml(item.id)}`;
         tr.innerHTML = `
           <td>
             <div class="tm-user-cell">
-              <div class="tm-user-cell__avatar" style="${item.estado === 'inactivo' ? 'background: var(--color-neutral-200); color: var(--color-neutral-500);' : ''}">${initials}</div>
+              <div class="tm-user-cell__avatar" style="${item.estado === 'inactivo' ? 'background: var(--color-neutral-200); color: var(--color-neutral-500);' : ''}">${escapeHtml(initials)}</div>
               <div>
-                <div class="tm-user-cell__name" style="${item.estado === 'inactivo' ? 'color: var(--color-neutral-500);' : ''}">${item.nombre}</div>
-                <div class="tm-user-cell__email">${item.email}</div>
+                <div class="tm-user-cell__name" style="${item.estado === 'inactivo' ? 'color: var(--color-neutral-500);' : ''}">${escapeHtml(item.nombre)}</div>
+                <div class="tm-user-cell__email">${escapeHtml(item.email)}</div>
               </div>
             </div>
           </td>
           <td>
-            <span style="font-weight: var(--font-weight-medium); color: var(--color-neutral-800);">${item.cargo}</span>
+            <span style="font-weight: var(--font-weight-medium); color: var(--color-neutral-800);">${escapeHtml(item.cargo)}</span>
           </td>
-          <td style="color: var(--color-neutral-600);">${item.fecha}</td>
+          <td style="color: var(--color-neutral-600);">${escapeHtml(item.fecha)}</td>
           <td class="col-estado">
             ${badgeHtml}
           </td>
@@ -401,177 +353,71 @@
       };
 
       const cargarLista = async () => {
-        // Intentar consultar base de datos MySQL real mediante PDO
         try {
-          if (typeof ApiClient !== 'undefined') {
-            const res = await ApiClient.getReclutadores(1);
-            if (res && res.success && Array.isArray(res.data) && res.data.length > 0) {
-              tbody.innerHTML = '';
-              res.data.forEach(item => {
-                const filaData = {
-                  id: item.id_usuario,
-                  nombre: item.nombre_completo,
-                  email: item.email,
-                  cargo: item.cargo_empresa,
-                  fecha: (item.created_at || '').substring(0, 10).split('-').reverse().join('/'),
-                  estado: item.estado
-                };
-                tbody.appendChild(renderizarFila(filaData));
-              });
-              return;
-            }
-          }
-        } catch (err) {
-          console.warn('Backend no disponible, cargando lista local:', err);
+          const res = await ApiClient.getReclutadores();
+          if (!res.success) throw new Error(res.message);
+          tbody.replaceChildren(...res.data.map(item => renderizarFila({
+            id: item.id_usuario,
+            nombre: item.nombre_completo,
+            email: item.email,
+            cargo: item.cargo_empresa,
+            fecha: item.created_at.substring(0, 10).split('-').reverse().join('/'),
+            estado: item.estado,
+            activado: Boolean(item.numero_documento)
+          })));
+        } catch (error) {
+          mostrarToast(error.message, true);
         }
-
-        // Fallback local
-        const lista = obtenerReclutadores();
-        lista.forEach(rec => {
-          tbody.appendChild(renderizarFila(rec));
-        });
       };
 
       cargarLista();
 
-      // Inicializar EmailJS con tu Public Key
       if (typeof emailjs !== 'undefined') {
         emailjs.init('AIxDaceBi0xmQKGkA');
       }
 
-      // Formulario Invitar Reclutador con Envío Real por EmailJS y Gmail
-      if (formInvitacion) {
-        formInvitacion.addEventListener('submit', (e) => {
-          e.preventDefault();
-
-          const nombre = document.getElementById('invNombre').value.trim();
-          const email = document.getElementById('invEmail').value.trim();
-          const cargo = 'Reclutador';
-          const btnSubmit = formInvitacion.querySelector('button[type="submit"]');
-
-          if (!nombre || !email) return;
-
-          // Feedback visual en el botón durante el envío
-          const textoOriginalBtn = btnSubmit.innerHTML;
-          btnSubmit.disabled = true;
-          btnSubmit.innerHTML = 'Enviando invitación...';
-
-          const hoy = new Date();
-          const fechaStr = `${String(hoy.getDate()).padStart(2, '0')}/${String(hoy.getMonth() + 1).padStart(2, '0')}/${hoy.getFullYear()}`;
-
-          const nuevoReclutador = {
-            id: 'rec-' + Date.now().toString(),
-            nombre,
-            email,
-            cargo,
-            fecha: fechaStr,
-            estado: 'pendiente'
-          };
-
-          // Construcción del enlace de activación compatible con Gmail (HTTPS en GitHub Pages o servidor web)
-          let baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/empresa/')) + '/';
-          if (baseUrl.startsWith('file:///')) {
-            baseUrl = 'https://ff3r.github.io/talentmatch-ai/';
-          }
-          const enlaceActivacion = `${baseUrl}auth/activar-cuenta.html?nombre=${encodeURIComponent(nombre)}&email=${encodeURIComponent(email)}&empresa=${encodeURIComponent('TechCorp Internacional S.A.')}`;
-
-          // Parámetros configurados en tu plantilla de EmailJS
-          const templateParams = {
-            destinatario_nombre: nombre,
-            destinatario_email: email,
-            empresa_nombre: 'TechCorp Internacional S.A.',
-            enlace_activacion: enlaceActivacion
-          };
-
-          // Persistencia en base de datos MySQL (POST /api/empresa/reclutadores.php)
-          if (typeof ApiClient !== 'undefined') {
-            ApiClient.invitarReclutador(nombre, email, cargo, 1).catch(err => console.warn('Sync BD reclutador:', err));
-          }
-
-          // Disparo de correo real a Gmail mediante EmailJS
-          emailjs.send('service_o0ufr7q', 'template_e4ls7dq', templateParams)
-            .then(() => {
-              const lista = obtenerReclutadores();
-              lista.push(nuevoReclutador);
-              guardarReclutadores(lista);
-
-              tbody.appendChild(renderizarFila(nuevoReclutador));
-              cerrarInvitacion();
-              mostrarToast(`¡Invitación enviada con éxito al correo de ${nombre}!`);
-            })
-            .catch((error) => {
-              console.error('Error al enviar por EmailJS:', error);
-              // Registro en tabla local de respaldo
-              const lista = obtenerReclutadores();
-              lista.push(nuevoReclutador);
-              guardarReclutadores(lista);
-
-              tbody.appendChild(renderizarFila(nuevoReclutador));
-              cerrarInvitacion();
-              mostrarToast(`Invitación registrada en la tabla para ${email}`);
-            })
-            .finally(() => {
-              btnSubmit.disabled = false;
-              btnSubmit.innerHTML = textoOriginalBtn;
+      formInvitacion.addEventListener('submit', async event => {
+        event.preventDefault();
+        const nombre = document.getElementById('invNombre').value.trim();
+        const email = document.getElementById('invEmail').value.trim();
+        const boton = formInvitacion.querySelector('[type="submit"]');
+        boton.disabled = true;
+        try {
+          const res = await ApiClient.invitarReclutador(nombre, email);
+          if (!res.success) throw new Error(res.message);
+          const enlace = new URL('../' + res.data.link_activacion, location.href).href;
+          cerrarInvitacion();
+          await cargarLista();
+          try {
+            await emailjs.send('service_o0ufr7q', 'template_e4ls7dq', {
+              destinatario_nombre: nombre, destinatario_email: email,
+              empresa_nombre: res.data.empresa, enlace_activacion: enlace
             });
-        });
-      }
-
-      // Delegación para cambiar estado (Pausar / Desactivar / Reactivar)
-      tbody.addEventListener('click', (e) => {
-        const btn = e.target.closest('.btn-toggle-estado');
-        if (!btn) return;
-
-        const id = btn.getAttribute('data-id');
-        const estadoActual = btn.getAttribute('data-estado');
-        const row = document.getElementById(`row-${id}`);
-
-        if (id === 'rec-1') {
-          // Reclutador predeterminado en memoria de sesión
-          const colEstado = row.querySelector('.col-estado');
-          const colAcciones = row.querySelector('.col-acciones');
-
-          if (estadoActual === 'activo') {
-            colEstado.innerHTML = '<span class="tm-badge tm-badge--neutral" style="font-weight: 700;">Inactivo</span>';
-            colAcciones.innerHTML = `
-              <button class="tm-btn tm-btn--ghost tm-btn--sm btn-toggle-estado" data-id="rec-1" data-estado="inactivo" style="color: #2E7D32;">
-                Reactivar Acceso
-              </button>
-            `;
-            mostrarToast('Acceso desactivado para María Fernanda Gómez', true);
-          } else {
-            colEstado.innerHTML = '<span class="tm-badge tm-badge--success" style="font-weight: 700;">Activo</span>';
-            colAcciones.innerHTML = `
-              <button class="tm-btn tm-btn--ghost tm-btn--sm btn-toggle-estado" data-id="rec-1" data-estado="activo" style="color: var(--color-primary-700);">
-                Desactivar Acceso
-              </button>
-            `;
-            mostrarToast('Acceso reactivado exitosamente');
+            mostrarToast('Invitación enviada.');
+          } catch {
+            window.prompt('Invitación creada. El correo no se pudo enviar. Copia el enlace para compartirlo.', enlace);
           }
-          return;
+        } catch (error) {
+          mostrarToast(error.message, true);
+        } finally {
+          boton.disabled = false;
         }
+      });
 
-        // Reclutadores guardados en localStorage
-        let lista = obtenerReclutadores();
-        const item = lista.find(r => r.id === id);
-        if (!item) return;
-
-        if (estadoActual === 'activo') {
-          item.estado = 'inactivo';
-          guardarReclutadores(lista);
-          row.replaceWith(renderizarFila(item));
-          mostrarToast(`Acceso pausado para ${item.nombre}`, true);
-        } else if (estadoActual === 'inactivo') {
-          item.estado = 'activo';
-          guardarReclutadores(lista);
-          row.replaceWith(renderizarFila(item));
-          mostrarToast(`Acceso reactivado para ${item.nombre}`);
-        } else if (estadoActual === 'pendiente') {
-          // Cancelar invitación
-          lista = lista.filter(r => r.id !== id);
-          guardarReclutadores(lista);
-          row.remove();
-          mostrarToast(`Invitación cancelada para ${item.nombre}`, true);
+      tbody.addEventListener('click', async event => {
+        const boton = event.target.closest('.btn-toggle-estado');
+        if (!boton) return;
+        boton.disabled = true;
+        const estado = boton.dataset.estado === 'inactivo' ? 'activo' : 'inactivo';
+        try {
+          const res = await ApiClient.toggleEstadoReclutador(Number(boton.dataset.id), estado);
+          if (!res.success) throw new Error(res.message);
+          await cargarLista();
+          mostrarToast('Acceso actualizado.');
+        } catch (error) {
+          mostrarToast(error.message, true);
+        } finally {
+          boton.disabled = false;
         }
       });
     });

@@ -1,207 +1,112 @@
-/**
- * TalentMatch AI - Módulo de Autenticación Simulada
- * Fecha: 2026-10-01
- * Nota de migración: Este archivo será eliminado en producción.
- * La autenticación se delegará al endpoint POST /api/auth/login del backend.
- */
+(() => {
+  const form = document.querySelector('form.tm-form');
+  if (!form) return;
+  const params = new URLSearchParams(location.search);
+  const notice = document.getElementById('authMessage');
+  const submit = form.querySelector('[type="submit"]');
+  const value = id => document.getElementById(id).value;
+  const selection = id => document.getElementById(id).selectedOptions[0].text;
+  const activation = form.id === 'activarCuentaForm';
+  const login = form.id === 'loginForm';
+  const invitation = { email: params.get('email') || '', token: params.get('token') || '' };
 
-const TM_CREDENTIALS = {
-  "empresa@talentmatch.com": {
-    password: "Empresa2026*",
-    role: "empresa",
-    name: "TechCorp Internacional S.A.",
-    avatar: "TC",
-    redirect: "../empresa/dashboard.html"
-  },
-  "reclutador@talentmatch.com": {
-    password: "Reclutador2026*",
-    role: "reclutador",
-    name: "Ana Patricia Martinez",
-    avatar: "AM",
-    redirect: "../reclutador/dashboard.html"
-  },
-  "postulante@talentmatch.com": {
-    password: "Postulante2026*",
-    role: "postulante",
-    name: "Carlos Eduardo Lopez",
-    avatar: "CL",
-    redirect: "../postulante/dashboard.html"
-  },
-  "admin@talentmatch.com": {
-    password: "Admin2026*",
-    role: "admin",
-    name: "Administrador del Sistema",
-    avatar: "AS",
-    redirect: "../admin/dashboard.html"
+  for (const toggle of form.querySelectorAll('.tm-form__toggle-password')) {
+    toggle.setAttribute('aria-pressed', 'false');
+    toggle.addEventListener('click', () => {
+      const input = toggle.parentElement.querySelector('input');
+      const visible = input.type === 'password';
+      input.type = visible ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed', String(visible));
+      toggle.setAttribute('aria-label', visible ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    });
   }
-};
 
-const AuthService = (() => {
-  const SESSION_KEY = 'tm_session';
-
-  async function authenticate(email, password) {
-    // 1. Intentar autenticación contra backend MySQL (POST /api/auth/login.php)
-    try {
-      if (typeof ApiClient !== 'undefined') {
-        const response = await ApiClient.login(email, password);
-        if (response && response.success && response.data) {
-          const u = response.data.user;
-          const roleName = (u.rol_nombre || '').toLowerCase();
-          const initials = (u.nombre_completo || 'TM')
-            .split(' ')
-            .filter(Boolean)
-            .map(n => n[0])
-            .join('')
-            .substring(0, 2)
-            .toUpperCase();
-
-          const session = {
-            id_usuario: u.id_usuario,
-            email: u.email,
-            role: roleName,
-            name: u.nombre_completo,
-            avatar: initials,
-            loginTimestamp: Date.now(),
-            profile: response.data.profile
-          };
-
-          sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-          return { success: true, user: session, redirect: response.data.redirect };
-        } else if (response && response.message) {
-          return { success: false, error: response.message };
-        }
-      }
-    } catch (err) {
-      console.warn('Conexión backend no disponible, utilizando fallback local:', err);
-    }
-
-    // 2. Fallback local para entorno estático / GitHub Pages
-    const user = TM_CREDENTIALS[email];
-
-    if (!user || user.password !== password) {
-      return { success: false, error: 'Credenciales inválidas' };
-    }
-
-    const session = {
-      email: email,
-      role: user.role,
-      name: user.name,
-      avatar: user.avatar,
-      loginTimestamp: Date.now()
+  if (login) {
+    const notices = {
+      activada: 'Cuenta activada. Inicia sesión con tu nueva contraseña.',
+      registrada: 'Registro completado. Ya puedes iniciar sesión.',
+      conexion: 'No se pudo verificar la sesión. Vuelve a intentarlo.'
     };
-
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-
-    return { success: true, user: session, redirect: user.redirect };
+    const aviso = params.get('aviso');
+    notice.textContent = Object.hasOwn(notices, aviso) ? notices[aviso] : '';
+    if (aviso === 'activada' || aviso === 'registrada') notice.style.color = 'var(--color-neutral-700)';
   }
 
-  function logout() {
-    sessionStorage.removeItem(SESSION_KEY);
-    window.location.href = '../auth/login.html';
+  async function loadInvitation() {
+    submit.disabled = true;
+    const company = document.querySelector('#subtituloEmpresa strong');
+    company.textContent = params.get('empresa') || 'tu empresa';
+    document.getElementById('email').value = invitation.email;
+    if (!invitation.token || !invitation.email) {
+      notice.textContent = 'El enlace de invitación está incompleto.';
+      return;
+    }
+    try {
+      const result = await ApiClient.activarCuenta({ ...invitation, consultar: true });
+      if (!result.success) {
+        notice.textContent = result.message;
+        return;
+      }
+      document.getElementById('nombres').value = result.data.nombres;
+      document.getElementById('apellidos').value = result.data.apellidos;
+      company.textContent = result.data.empresa;
+      submit.disabled = false;
+    } catch {
+      notice.textContent = 'No se pudo consultar la invitación. Recarga la página para reintentar.';
+    }
   }
 
-  function getCurrentUser() {
-    const session = sessionStorage.getItem(SESSION_KEY);
-    return session ? JSON.parse(session) : null;
-  }
+  if (activation) loadInvitation();
 
-  function isAuthenticated() {
-    return getCurrentUser() !== null;
-  }
-
-  function getUserRole() {
-    const user = getCurrentUser();
-    return user ? user.role : null;
-  }
-
-  return {
-    authenticate,
-    logout,
-    getCurrentUser,
-    isAuthenticated,
-    getUserRole
-  };
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    notice.textContent = '';
+    notice.style.removeProperty('color');
+    const password = value('password');
+    if (!form.reportValidity()) return;
+    if (!login && ([...password].length < 8 || !/\p{L}/u.test(password) || !/[0-9]/.test(password)
+        || new TextEncoder().encode(password).length > 72)) {
+      notice.textContent = 'Usa al menos 8 caracteres con letras y números, hasta 72 bytes.';
+      return;
+    }
+    if (activation && password !== value('confirmPassword')) {
+      notice.textContent = 'Las contraseñas deben coincidir.';
+      return;
+    }
+    const email = value('email').trim();
+    submit.disabled = true;
+    try {
+      let result;
+      if (login) {
+        result = await ApiClient.login(email, password);
+      } else if (activation) {
+        result = await ApiClient.activarCuenta({ ...invitation, nombres: value('nombres'), apellidos: value('apellidos'),
+          numero_documento: value('documentNumber'), password });
+      } else if (form.id === 'registerCompanyForm') {
+        result = await ApiClient.registrarEmpresa({
+          email, password, razon_social: value('companyName'), ruc: value('companyRuc'),
+          sector_industrial: selection('companySector'), ubicacion_sede: value('ubicacion_sede')
+        });
+      } else {
+        result = await ApiClient.registrarPostulante({
+          email, password, nombres: value('nombres'), apellidos: value('apellidos'),
+          numero_documento: value('numero_documento'), puesto_deseado: selection('interestArea')
+        });
+      }
+      if (!result.success) {
+        notice.textContent = result.message;
+        return;
+      }
+      if (login) {
+        location.replace('../' + AuthService.section(result.data.usuario.rol) + '/dashboard.html');
+      } else {
+        location.replace('login.html?aviso=' + (activation ? 'activada' : 'registrada'));
+      }
+    } catch {
+      notice.textContent = 'No se pudo conectar con el servidor. Vuelve a intentarlo.';
+    } finally {
+      submit.disabled = false;
+    }
+  });
 })();
-
-if (typeof window !== 'undefined') {
-  window.logout = AuthService.logout;
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  const loginForm = document.getElementById('loginForm');
-  const emailInput = document.getElementById('email');
-  const passwordInput = document.getElementById('password');
-  const emailError = document.getElementById('emailError');
-  const passwordError = document.getElementById('passwordError');
-  const togglePasswordBtn = document.querySelector('.tm-form__toggle-password');
-
-  if (togglePasswordBtn) {
-    togglePasswordBtn.addEventListener('click', () => {
-      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-      passwordInput.setAttribute('type', type);
-      togglePasswordBtn.setAttribute('aria-label',
-        type === 'password' ? 'Mostrar contraseña' : 'Ocultar contraseña'
-      );
-    });
-  }
-
-  if (loginForm) {
-    loginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      emailError.textContent = '';
-      passwordError.textContent = '';
-
-      const email = emailInput.value.trim();
-      const password = passwordInput.value;
-
-      let hasError = false;
-
-      if (!email) {
-        emailError.textContent = 'El correo electrónico es obligatorio';
-        hasError = true;
-      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        emailError.textContent = 'Ingrese un correo electrónico válido';
-        hasError = true;
-      }
-
-      if (!password) {
-        passwordError.textContent = 'La contraseña es obligatoria';
-        hasError = true;
-      }
-
-      if (hasError) return;
-
-      // Deshabilitar botón temporalmente para prevenir doble envío
-      const submitBtn = loginForm.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Validando acceso...';
-      }
-
-      try {
-        const result = await AuthService.authenticate(email, password);
-
-        if (result.success) {
-          const user = AuthService.getCurrentUser();
-          const redirectMap = {
-            'empresa': '../empresa/dashboard.html',
-            'reclutador': '../reclutador/dashboard.html',
-            'postulante': '../postulante/dashboard.html',
-            'admin': '../admin/dashboard.html'
-          };
-          window.location.href = result.redirect ? ('../' + result.redirect.replace(/^\.\.\//, '')) : redirectMap[user.role];
-        } else {
-          passwordError.textContent = result.error;
-        }
-      } catch (err) {
-        passwordError.textContent = 'Error al comunicarse con el servidor';
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Iniciar Sesión';
-        }
-      }
-    });
-  }
-});

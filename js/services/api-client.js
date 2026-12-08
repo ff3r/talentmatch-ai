@@ -1,122 +1,68 @@
-/**
- * TalentMatch AI - Cliente de Conexión API REST (Backend PHP / MySQL)
- * Conecta los formularios del Frontend con los endpoints PDO de /api/
- */
+const apiBase = new URL('../../api/', document.currentScript.src);
+let csrfToken = '';
 
-const ApiClient = {
-  // Ruta relativa base para resolver dinámicamente en cualquier subcarpeta
-  getBaseUrl() {
-    const origin = window.location.origin;
-    const pathname = window.location.pathname;
-    
-    // detectar subdirectorio para resolver ruta relativa de la api
-    if (pathname.includes('/auth/') || pathname.includes('/empresa/') || pathname.includes('/reclutador/') || pathname.includes('/postulante/') || pathname.includes('/admin/')) {
-      return '../api';
+window.escapeHtml = function (value) {
+  const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(value ?? '').replace(/[&<>"']/g, char => entities[char]);
+};
+
+const ApiClient = window.ApiClient = {
+  async request(path, method = 'GET', data = null, authenticated = true) {
+    const headers = { Accept: 'application/json' };
+    if (data !== null) headers['Content-Type'] = 'application/json';
+    if (authenticated && method !== 'GET') {
+      if (!csrfToken) {
+        const session = await this.me();
+        if (!session.success) return session;
+      }
+      headers['X-CSRF-Token'] = csrfToken;
     }
-    return 'api';
-  },
-
-  /**
-   * Verifica si el servidor PHP backend está activo
-   */
-  async checkHealth() {
-    try {
-      const res = await fetch(`${this.getBaseUrl()}/db.php`);
-      return await res.json();
-    } catch (e) {
-      return { success: false, message: 'Servidor backend no disponible' };
-    }
-  },
-
-  /**
-   * Petición POST de Login contra MySQL
-   */
-  async login(email, password) {
-    const res = await fetch(`${this.getBaseUrl()}/auth/login.php`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
+    const response = await fetch(new URL(path, apiBase), {
+      method, headers, credentials: 'same-origin', cache: 'no-store',
+      body: data === null ? null : JSON.stringify(data)
     });
-    return await res.json();
+    const result = await response.json();
+    if (result.data?.csrf_token) csrfToken = result.data.csrf_token;
+    if (response.status === 401 || (path === 'auth/logout.php' && result.success)) csrfToken = '';
+    return { ...result, status: response.status };
   },
 
-  /**
-   * Activación de cuenta de Reclutador
-   */
-  async activarCuenta(email, numeroDocumento, password, token = '') {
-    const res = await fetch(`${this.getBaseUrl()}/auth/activar-cuenta.php`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, numero_documento: numeroDocumento, password, token })
-    });
-    return await res.json();
+  checkHealth() { return this.request('db.php'); },
+  me() { return this.request('auth/me.php'); },
+  logout() { return this.request('auth/logout.php', 'POST'); },
+  login(email, password) { return this.request('auth/login.php', 'POST', { email, password }, false); },
+  registrarEmpresa(data) { return this.request('auth/registro-empresa.php', 'POST', data, false); },
+  registrarPostulante(data) { return this.request('auth/registro-postulante.php', 'POST', data, false); },
+  activarCuenta(data) { return this.request('auth/activar-cuenta.php', 'POST', data, false); },
+
+  async getReclutadores() {
+    return this.request('empresa/reclutadores.php');
   },
 
-  /**
-   * Obtener equipo de reclutadores de MySQL
-   */
-  async getReclutadores(idEmpresa = 1) {
-    const res = await fetch(`${this.getBaseUrl()}/empresa/reclutadores.php?id_empresa=${idEmpresa}`);
-    return await res.json();
+  async invitarReclutador(nombre, email, cargo = 'Reclutador') {
+    return this.request('empresa/reclutadores.php', 'POST', { nombre, email, cargo });
   },
 
-  /**
-   * Guardar invitación de reclutador en MySQL
-   */
-  async invitarReclutador(nombre, email, cargo = 'Reclutador', idEmpresa = 1) {
-    const res = await fetch(`${this.getBaseUrl()}/empresa/reclutadores.php`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nombre, email, cargo, id_empresa: idEmpresa })
-    });
-    return await res.json();
-  },
-
-  /**
-   * Cambiar estado de reclutador en MySQL (activo / inactivo)
-   */
   async toggleEstadoReclutador(idUsuario, nuevoEstado) {
-    const res = await fetch(`${this.getBaseUrl()}/empresa/reclutadores.php`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id_usuario: idUsuario, estado: nuevoEstado })
-    });
-    return await res.json();
+    return this.request('empresa/reclutadores.php', 'PATCH', { id_usuario: idUsuario, estado: nuevoEstado });
   },
 
-  /**
-   * Obtener ofertas laborales de MySQL
-   */
-  async getOfertas(idEmpresa = 1) {
-    const res = await fetch(`${this.getBaseUrl()}/empresa/ofertas.php?id_empresa=${idEmpresa}`);
-    return await res.json();
+  async getOfertas() {
+    return this.request('empresa/ofertas.php');
   },
 
-  /**
-   * Crear oferta laboral en MySQL con transacción
-   */
   async crearOferta(ofertaData) {
-    const res = await fetch(`${this.getBaseUrl()}/empresa/ofertas.php`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(ofertaData)
-    });
-    return await res.json();
+    return this.request('empresa/ofertas.php', 'POST', ofertaData);
   },
 
-  /**
-   * Obtener candidatos de MySQL
-   */
   async getCandidatos() {
-    const res = await fetch(`${this.getBaseUrl()}/reclutador/candidatos.php`);
-    return await res.json();
+    return this.request('reclutador/candidatos.php');
   },
 
   // endpoints del modulo administrador
   async getAdminDashboard(categoria = 'all') {
     const qs = categoria && categoria !== 'all' ? `?categoria=${encodeURIComponent(categoria)}` : '';
-    const res = await fetch(`${this.getBaseUrl()}/admin/dashboard.php${qs}`);
-    return await res.json();
+    return this.request(`admin/dashboard.php${qs}`);
   },
 
   async getAdminEmpresas(estado = '', q = '') {
@@ -124,21 +70,15 @@ const ApiClient = {
     if (estado) params.set('estado', estado);
     if (q) params.set('q', q);
     const qs = params.toString() ? `?${params.toString()}` : '';
-    const res = await fetch(`${this.getBaseUrl()}/admin/empresas.php${qs}`);
-    return await res.json();
+    return this.request(`admin/empresas.php${qs}`);
   },
 
   async updateEstadoEmpresa(idEmpresa, estadoVerificacion, motivo = '') {
-    const res = await fetch(`${this.getBaseUrl()}/admin/empresas.php`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        id_empresa: idEmpresa,
-        estado_verificacion: estadoVerificacion,
-        motivo
-      })
+    return this.request('admin/empresas.php', 'PATCH', {
+      id_empresa: idEmpresa,
+      estado_verificacion: estadoVerificacion,
+      motivo
     });
-    return await res.json();
   },
 
   async buscarCuentasAdmin(q = '', soloSuspendidas = false) {
@@ -146,21 +86,15 @@ const ApiClient = {
     if (q) params.set('q', q);
     if (soloSuspendidas) params.set('solo_suspendidas', '1');
     const qs = params.toString() ? `?${params.toString()}` : '';
-    const res = await fetch(`${this.getBaseUrl()}/admin/cuentas.php${qs}`);
-    return await res.json();
+    return this.request(`admin/cuentas.php${qs}`);
   },
 
   async toggleEstadoCuentaAdmin(idUsuario, nuevoEstado, motivo = '') {
-    const res = await fetch(`${this.getBaseUrl()}/admin/cuentas.php`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        id_usuario: idUsuario,
-        estado: nuevoEstado,
-        motivo
-      })
+    return this.request('admin/cuentas.php', 'PATCH', {
+      id_usuario: idUsuario,
+      estado: nuevoEstado,
+      motivo
     });
-    return await res.json();
   },
 
   async getAdminCatalogos(categoria = '', soloActivos = false, estado = '') {
@@ -169,50 +103,26 @@ const ApiClient = {
     if (soloActivos) params.set('solo_activos', '1');
     if (estado) params.set('estado', estado);
     const qs = params.toString() ? `?${params.toString()}` : '';
-    const res = await fetch(`${this.getBaseUrl()}/admin/catalogos.php${qs}`);
-    return await res.json();
+    return this.request(`admin/catalogos.php${qs}`);
   },
 
   async crearCatalogoItem(payload) {
-    const res = await fetch(`${this.getBaseUrl()}/admin/catalogos.php`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    return await res.json();
+    return this.request('admin/catalogos.php', 'POST', payload);
   },
 
   async actualizarCatalogoItem(payload) {
-    const res = await fetch(`${this.getBaseUrl()}/admin/catalogos.php`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    return await res.json();
+    return this.request('admin/catalogos.php', 'PATCH', payload);
   },
 
   async eliminarCatalogoItem(idCatalogoItem) {
-    const res = await fetch(`${this.getBaseUrl()}/admin/catalogos.php`, {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id_catalogo_item: idCatalogoItem })
-    });
-    return await res.json();
+    return this.request('admin/catalogos.php', 'DELETE', { id_catalogo_item: idCatalogoItem });
   },
 
   async getAdminParametros() {
-    const res = await fetch(`${this.getBaseUrl()}/admin/parametros.php`);
-    return await res.json();
+    return this.request('admin/parametros.php');
   },
 
   async guardarAdminParametros(parametros, motivo) {
-    const res = await fetch(`${this.getBaseUrl()}/admin/parametros.php`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ parametros, motivo })
-    });
-    return await res.json();
+    return this.request('admin/parametros.php', 'PUT', { parametros, motivo });
   }
 };
-
-window.ApiClient = ApiClient;

@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" hidden>
 <head>
   <meta charset="UTF-8">
+  <script src="../js/services/api-client.js"></script>
+  <script src="../js/auth/auth-service.js" defer></script>
+  <script src="../js/auth/auth-guard.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Análisis de Matching | TalentMatch AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -267,6 +270,12 @@
             <span class="tm-navbar__username">Ana Patricia Martinez</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-neutral-500)"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
+          <div class="tm-dropdown__menu" id="profileDropdownMenu">
+              <button type="button" data-logout class="tm-dropdown__item tm-dropdown__item--danger">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                Cerrar Sesión
+              </button>
+          </div>
         </div>
       </div>
     </header>
@@ -547,6 +556,13 @@
   </div>
   
   <script>
+    const menu = document.getElementById('profileDropdownMenu');
+    const profileButton = document.getElementById('profileDropdownBtn');
+    document.addEventListener('click', event => {
+      if (profileButton.contains(event.target)) menu.classList.toggle('is-active');
+      else if (!menu.contains(event.target)) menu.classList.remove('is-active');
+    });
+
     function toggleMatchDetail(id) {
       const detail = document.getElementById(id);
       const btn = detail.previousElementSibling.querySelector("button");

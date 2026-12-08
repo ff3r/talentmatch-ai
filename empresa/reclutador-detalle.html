@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" hidden>
 
 <head>
   <meta charset="UTF-8">
+  <script src="../js/services/api-client.js"></script>
+  <script src="../js/auth/auth-service.js" defer></script>
+  <script src="../js/auth/auth-guard.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panel de Empresa | TalentMatch AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,7 +113,7 @@
               </a>
             </div>
             <div style="padding: var(--space-2); border-top: 1px solid var(--color-neutral-200);">
-              <button onclick="AuthService.logout()" class="tm-dropdown__item tm-dropdown__item--danger">
+              <button type="button" data-logout class="tm-dropdown__item tm-dropdown__item--danger">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
                 Cerrar Sesión
               </button>
@@ -376,7 +379,6 @@
     </div>
   </div>
 
-  <script src="../js/auth.js" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // Toggle Sidebar
