@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../helpers/ofertas-postulante.php';
 require_once __DIR__ . '/../helpers/postulaciones.php';
+require_once __DIR__ . '/../services/matching.php';
 
 $session = requireRole(['postulante']);
 $id = $session['perfil']['id_postulante'];
@@ -41,6 +42,7 @@ try {
         jsonError('Método no permitido.', 405);
     }
     $input = getJsonInput();
+    $pdo->exec('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
     $pdo->beginTransaction();
     bloquearPostulante($pdo, $id);
     if ($method === 'POST') {
@@ -74,11 +76,7 @@ try {
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         ", [$oferta, $id, $cv['id_curriculum'], $codigo, $monto, $moneda, $disponibilidad ?: null, $mensaje ?: null]);
         $app = (int) $pdo->lastInsertId();
-        // el motor del siguiente bloque puede procesar la coincidencia pendiente
-        postulanteQuery($pdo, "
-            INSERT INTO coincidencia (id_oferta_laboral, id_postulante, requiere_recalculo)
-            VALUES (?, ?, 1) ON DUPLICATE KEY UPDATE requiere_recalculo = 1
-        ", [$oferta, $id]);
+        $evaluacion = evaluarCoincidencia($pdo, $oferta, $id, contextoMatching($pdo, $oferta));
         $anterior = null;
         $estado = 'enviada';
     } else {
@@ -100,7 +98,11 @@ try {
         VALUES (?, ?, ?, ?, 1)
     ", [$app, $user, $anterior, $estado]);
     $pdo->commit();
-    jsonSuccess(['id_postulacion' => $app, 'estado' => $estado], $method === 'POST' ? 'Postulación enviada.' : 'Postulación retirada.', $method === 'POST' ? 201 : 200);
+    $resultado = ['id_postulacion' => $app, 'estado' => $estado];
+    if (isset($evaluacion)) {
+        $resultado['evaluacion'] = $evaluacion;
+    }
+    jsonSuccess($resultado, $method === 'POST' ? 'Postulación enviada.' : 'Postulación retirada.', $method === 'POST' ? 201 : 200);
 } catch (Throwable $error) {
     postulanteError($error, $pdo ?? null);
 }
