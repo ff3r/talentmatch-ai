@@ -1,158 +1,285 @@
 <?php
-/**
- * TalentMatch AI - Endpoint de Convocatorias y Ofertas Laborales
- * Métodos:
- *  - GET: Listar ofertas de la empresa (con requisitos y candidatos postulados)
- *  - POST: Publicar nueva oferta laboral (Transacción atómica con requisitos)
- */
 
-require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../helpers/response.php';
-
-require_once __DIR__ . '/../helpers/csrf.php';
+require_once __DIR__ . '/../helpers/empresa.php';
 
 $session = requireRole(['empresa']);
 requireCsrf();
-$idEmpresa = $session['perfil']['id_empresa'];
-
+$empresa = $session['perfil']['id_empresa'];
+$actor = $session['usuario']['id_usuario'];
 $method = $_SERVER['REQUEST_METHOD'];
+
+function ofertaCatalogo(PDO $pdo, mixed $value, array $categorias, int $actor, ?int $actual = null): ?int
+{
+    if ($value === null || $value === '') {
+        return null;
+    }
+    if (is_array($value) && count($categorias) === 1) {
+        $nombre = authText($value, 'nombre', 150);
+        $categoria = $categorias[0];
+        $stmt = empresaQuery($pdo, "
+            INSERT INTO catalogo_item (categoria, codigo, nombre, origen, estado, id_usuario_creador)
+            VALUES (?, ?, ?, 'usuario', 'pendiente_revision', ?)
+            ON DUPLICATE KEY UPDATE id_catalogo_item = LAST_INSERT_ID(id_catalogo_item)
+        ", [$categoria, 'USR-' . bin2hex(random_bytes(10)), $nombre, $actor]);
+        $value = (int) $pdo->lastInsertId();
+    }
+    $id = empresaInt($value);
+    $item = empresaQuery($pdo, '
+        SELECT categoria, estado, id_usuario_creador FROM catalogo_item WHERE id_catalogo_item = ?
+    ', [$id])->fetch();
+    if (!$item || !in_array($item['categoria'], $categorias, true)
+        || ($item['estado'] !== 'activo' && $id !== $actual
+            && !($item['estado'] === 'pendiente_revision' && $item['id_usuario_creador'] === $actor))) {
+        jsonError('Selecciona un elemento válido del catálogo.', 422);
+    }
+    return $id;
+}
+
+function ofertaLectura(PDO $pdo, int $empresa, ?int $id): array
+{
+    $sql = "
+        SELECT o.id_oferta_laboral, o.codigo_oferta, o.titulo_puesto, o.id_area, a.nombre AS area,
+            o.id_nivel_formacion, f.nombre AS formacion, o.descripcion, o.funciones, o.modalidad, o.ubicacion,
+            o.anos_experiencia_minima, o.anos_experiencia_maxima, o.salario_minimo, o.salario_maximo,
+            o.moneda_salario, o.salario_visible, o.beneficios, o.estado, o.fecha_creacion, o.fecha_publicacion,
+            o.fecha_vencimiento,
+            (SELECT COUNT(*) FROM postulacion AS p WHERE p.id_oferta_laboral = o.id_oferta_laboral) AS postulaciones,
+            (SELECT COUNT(*) FROM postulacion AS p WHERE p.id_oferta_laboral = o.id_oferta_laboral AND p.estado = 'en_revision') AS en_revision,
+            (SELECT COUNT(*) FROM postulacion AS p WHERE p.id_oferta_laboral = o.id_oferta_laboral AND p.estado = 'preseleccionado') AS preseleccionados
+        FROM oferta_laboral AS o
+        LEFT JOIN catalogo_item AS a ON a.id_catalogo_item = o.id_area
+        LEFT JOIN catalogo_item AS f ON f.id_catalogo_item = o.id_nivel_formacion
+        WHERE o.id_empresa = ?
+    ";
+    if ($id === null) {
+        return empresaQuery($pdo, $sql . ' ORDER BY o.fecha_creacion DESC, o.id_oferta_laboral DESC', [$empresa])->fetchAll();
+    }
+    $oferta = empresaQuery($pdo, $sql . ' AND o.id_oferta_laboral = ?', [$empresa, $id])->fetch();
+    if (!$oferta) {
+        jsonError('Oferta no encontrada.', 404);
+    }
+    $oferta['requisitos'] = empresaQuery($pdo, "
+        SELECT r.id_catalogo_item, r.obligatorio, r.nivel_requerido, c.nombre, c.categoria
+        FROM requisito_oferta AS r
+        INNER JOIN catalogo_item AS c ON c.id_catalogo_item = r.id_catalogo_item
+        WHERE r.id_oferta_laboral = ? ORDER BY r.id_catalogo_item
+    ", [$id])->fetchAll();
+    $oferta['reclutadores'] = empresaQuery($pdo, "
+        SELECT a.id_reclutador, u.nombre_completo, u.estado
+        FROM oferta_reclutador AS a
+        INNER JOIN reclutador AS r ON r.id_reclutador = a.id_reclutador
+        INNER JOIN usuario AS u ON u.id_usuario = r.id_usuario
+        WHERE a.id_oferta_laboral = ? ORDER BY u.nombre_completo
+    ", [$id])->fetchAll();
+    $oferta['candidatos'] = empresaQuery($pdo, "
+        SELECT p.id_postulacion, p.estado, p.fecha_postulacion, u.nombre_completo, c.titular_profesional
+        FROM postulacion AS p
+        INNER JOIN postulante AS c ON c.id_postulante = p.id_postulante
+        INNER JOIN usuario AS u ON u.id_usuario = c.id_usuario
+        WHERE p.id_oferta_laboral = ?
+        ORDER BY p.fecha_postulacion DESC, p.id_postulacion DESC
+    ", [$id])->fetchAll();
+    return $oferta;
+}
 
 try {
     $pdo = Database::getConnection();
-
-    // -------------------------------------------------------------
-    // GET: LISTAR OFERTAS
-    // -------------------------------------------------------------
     if ($method === 'GET') {
-
-        $stmt = $pdo->prepare("
-            SELECT 
-                o.id_oferta_laboral,
-                o.codigo_oferta,
-                o.titulo_puesto,
-                o.area_puesto,
-                o.descripcion,
-                o.modalidad,
-                o.ubicacion,
-                o.anos_experiencia_minima,
-                o.estado,
-                o.fecha_publicacion,
-                u.nombre_completo AS reclutador_asignado,
-                (SELECT COUNT(*) FROM postulacion p WHERE p.id_oferta_laboral = o.id_oferta_laboral) AS total_postulantes
-            FROM oferta_laboral o
-            LEFT JOIN reclutador r ON o.id_reclutador = r.id_reclutador
-            LEFT JOIN usuario u ON r.id_usuario = u.id_usuario
-            WHERE o.id_empresa = :id_empresa
-            ORDER BY o.id_oferta_laboral DESC
-        ");
-        $stmt->execute([':id_empresa' => $idEmpresa]);
-        $ofertas = $stmt->fetchAll();
-
-        // Cargar requisitos para cada oferta
-        $reqStmt = $pdo->prepare("SELECT id_requisito_oferta, descripcion_habilidad, tipo, nivel_requerido FROM requisito_oferta WHERE id_oferta_laboral = :id_oferta");
-        foreach ($ofertas as &$oferta) {
-            $reqStmt->execute([':id_oferta' => $oferta['id_oferta_laboral']]);
-            $oferta['requisitos'] = $reqStmt->fetchAll();
-        }
-
-        jsonSuccess($ofertas, 'Ofertas laborales obtenidas exitosamente');
+        jsonSuccess(ofertaLectura($pdo, $empresa, isset($_GET['id']) ? empresaInt($_GET['id']) : null));
+    }
+    if (!in_array($method, ['POST', 'PUT', 'PATCH'], true)) {
+        jsonError('Método no permitido.', 405);
+    }
+    $in = getJsonInput();
+    $crear = $method === 'POST';
+    $id = $crear ? null : empresaInt($_GET['id'] ?? $in['id_oferta_laboral'] ?? null);
+    $pdo->beginTransaction();
+    // el bloqueo de la empresa serializa la comprobacion del cupo
+    $cuenta = empresaQuery($pdo, 'SELECT estado_verificacion, suspendida FROM empresa WHERE id_empresa = ? FOR UPDATE', [$empresa])->fetch();
+    if ((int) $cuenta['suspendida'] !== 0) {
+        jsonError('La empresa está suspendida.', 403);
+    }
+    $anterior = $crear ? [] : ofertaLectura($pdo, $empresa, $id);
+    $estado = $in['estado'] ?? $anterior['estado'] ?? 'borrador';
+    $transiciones = [
+        'borrador' => ['activa', 'en_revision', 'cerrada'],
+        'en_revision' => ['activa', 'borrador', 'cerrada'],
+        'activa' => ['pausada', 'cerrada'],
+        'pausada' => ['activa', 'cerrada'],
+        'cerrada' => [],
+    ];
+    $previo = $anterior['estado'] ?? null;
+    if (!is_string($estado) || !isset($transiciones[$estado])
+        || ($crear && !in_array($estado, ['borrador', 'activa'], true))
+        || (!$crear && $estado !== $previo && !in_array($estado, $transiciones[$previo], true))) {
+        jsonError('Cambio de estado no permitido.', 409);
+    }
+    $param = $pdo->query("
+        SELECT clave, valor FROM parametro_sistema
+        WHERE clave IN ('limite_ofertas_empresa', 'dias_expiracion_oferta')
+    ")->fetchAll(PDO::FETCH_KEY_PAIR);
+    if ($crear && (int) empresaQuery($pdo, "
+        SELECT COUNT(*) FROM oferta_laboral WHERE id_empresa = ? AND estado <> 'cerrada'
+    ", [$empresa])->fetchColumn() >= max(0, (int) ($param['limite_ofertas_empresa'] ?? 10))) {
+        jsonError('La empresa alcanzó su límite de ofertas abiertas.', 409);
+    }
+    $publicar = $estado === 'activa' && $previo !== 'activa';
+    if ($publicar && $cuenta['estado_verificacion'] !== 'verificada') {
+        jsonError('La empresa debe estar verificada para publicar.', 403);
     }
 
-    // -------------------------------------------------------------
-    // POST: PUBLICAR NUEVA OFERTA LABORAL
-    // -------------------------------------------------------------
-    if ($method === 'POST') {
-        $input = getJsonInput();
-        $idReclutador = !empty($input['id_reclutador']) ? (int)$input['id_reclutador'] : null;
-        $titulo = trim($input['titulo_puesto'] ?? '');
-        $area = trim($input['area_puesto'] ?? 'Tecnología');
-        $descripcion = trim($input['descripcion'] ?? '');
-        $modalidad = trim($input['modalidad'] ?? 'Presencial');
-        $ubicacion = trim($input['ubicacion'] ?? 'Lima, Perú');
-        $experienciaMinima = isset($input['anos_experiencia_minima']) ? (int)$input['anos_experiencia_minima'] : 0;
-        $requisitos = is_array($input['requisitos'] ?? null) ? $input['requisitos'] : [];
-
-        if (empty($titulo)) {
-            jsonError('El título del puesto es obligatorio', 400);
+    $fields = ['titulo_puesto' => 150, 'descripcion' => 15000, 'funciones' => 15000, 'ubicacion' => 150,
+        'beneficios' => 15000, 'modalidad' => 15, 'moneda_salario' => 3, 'fecha_vencimiento' => 19];
+    $values = [];
+    foreach ($fields as $key => $size) {
+        $values[$key] = array_key_exists($key, $in) || ($crear && $key === 'titulo_puesto')
+            ? (authText($in, $key, $size, $key === 'titulo_puesto') ?: null)
+            : ($anterior[$key] ?? null);
+    }
+    foreach (['anos_experiencia_minima', 'anos_experiencia_maxima'] as $key) {
+        $value = array_key_exists($key, $in) ? $in[$key] : ($anterior[$key] ?? null);
+        $values[$key] = $value === '' || $value === null ? null : empresaInt($value, 0);
+    }
+    foreach (['salario_minimo', 'salario_maximo'] as $key) {
+        $value = array_key_exists($key, $in) ? $in[$key] : ($anterior[$key] ?? null);
+        if ($value !== '' && $value !== null && (!is_scalar($value) || !preg_match('/^\d{1,10}(\.\d{1,2})?$/D', (string) $value))) {
+            jsonError('Revisa el importe salarial.', 422);
         }
+        $values[$key] = $value === '' ? null : $value;
+    }
+    foreach (['id_area' => 'area', 'id_nivel_formacion' => 'formacion'] as $key => $category) {
+        $current = $anterior[$key] ?? null;
+        $values[$key] = array_key_exists($key, $in) ? ofertaCatalogo($pdo, $in[$key], [$category], $actor, $current) : $current;
+    }
+    $values['salario_visible'] = isset($in['salario_visible']) ? empresaInt($in['salario_visible'], 0) : ($anterior['salario_visible'] ?? 0);
+    if (!in_array($values['modalidad'], [null, 'Remoto', 'Presencial', 'Hibrido'], true)
+        || ($values['moneda_salario'] !== null && !preg_match('/^[A-Z]{3}$/D', $values['moneda_salario']))
+        || !in_array($values['salario_visible'], [0, 1], true)) {
+        jsonError('Revisa las condiciones de la oferta.', 422);
+    }
+    foreach ([['salario_minimo', 'salario_maximo'], ['anos_experiencia_minima', 'anos_experiencia_maxima']] as [$min, $max]) {
+        if ($values[$min] !== null && $values[$max] !== null && (float) $values[$min] > (float) $values[$max]) {
+            jsonError('El mínimo debe ser menor o igual al máximo.', 422);
+        }
+    }
+    $expiry = $values['fecha_vencimiento'];
+    if ($expiry !== null && strlen($expiry) === 10) {
+        $expiry .= ' 23:59:59';
+    }
+    if ($expiry !== null) {
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $expiry, new DateTimeZone('UTC'));
+        if (!$date || $date->format('Y-m-d H:i:s') !== $expiry) {
+            jsonError('La fecha de vencimiento no es válida.', 422);
+        }
+    }
+    if ($expiry === null && ($crear || $publicar)) {
+        $expiry = gmdate('Y-m-d H:i:s', time() + 86400 * max(1, min(3650, (int) ($param['dias_expiracion_oferta'] ?? 30))));
+    }
+    if ($publicar && empty($anterior['fecha_publicacion']) && (!$values['id_area'] || !$values['descripcion']
+        || !$values['modalidad'] || !$values['ubicacion'])) {
+        jsonError('Completa el área, la descripción, la modalidad y la ubicación para publicar.', 422);
+    }
+    if (($publicar || (array_key_exists('fecha_vencimiento', $in) && $estado === 'activa'))
+        && ($expiry === null || $expiry <= gmdate('Y-m-d H:i:s'))) {
+        jsonError('Indica una fecha de vencimiento futura.', 422);
+    }
+    $values['fecha_vencimiento'] = $expiry;
+    $values['fecha_publicacion'] = $anterior['fecha_publicacion'] ?? ($publicar ? gmdate('Y-m-d H:i:s') : null);
+    $values['estado'] = $estado;
+    $recalculo = false;
+    foreach (['id_area', 'id_nivel_formacion', 'anos_experiencia_minima', 'anos_experiencia_maxima'] as $key) {
+        $recalculo = $recalculo || ($anterior[$key] ?? null) !== $values[$key];
+    }
+    if ($crear) {
+        $values += ['id_empresa' => $empresa, 'codigo_oferta' => 'OFE-' . strtoupper(bin2hex(random_bytes(8)))];
+        empresaQuery($pdo, 'INSERT INTO oferta_laboral (' . implode(', ', array_keys($values)) . ') VALUES ('
+            . implode(', ', array_fill(0, count($values), '?')) . ')', array_values($values));
+        $id = (int) $pdo->lastInsertId();
+    } else {
+        $sets = array_map(static fn ($key) => $key . ' = ?', array_keys($values));
+        empresaQuery($pdo, 'UPDATE oferta_laboral SET ' . implode(', ', $sets) . ' WHERE id_oferta_laboral = ? AND id_empresa = ?',
+            [...array_values($values), $id, $empresa]);
+    }
 
-        // Generar código de oferta único: OFE-AÑO-RANDOM
-        $codigoOferta = 'OFE-' . date('Y') . '-' . strtoupper(bin2hex(random_bytes(2)));
-
-        $pdo->beginTransaction();
-
-        $insOferta = $pdo->prepare("
-            INSERT INTO oferta_laboral (id_empresa, id_reclutador, codigo_oferta, titulo_puesto, area_puesto, descripcion, modalidad, ubicacion, anos_experiencia_minima, estado)
-            VALUES (:id_empresa, :id_reclutador, :codigo, :titulo, :area, :descripcion, :modalidad, :ubicacion, :exp, 'activa')
-        ");
-        $insOferta->execute([
-            ':id_empresa'     => $idEmpresa,
-            ':id_reclutador'  => $idReclutador,
-            ':codigo'         => $codigoOferta,
-            ':titulo'         => $titulo,
-            ':area'           => $area,
-            ':descripcion'    => $descripcion,
-            ':modalidad'      => $modalidad,
-            ':ubicacion'      => $ubicacion,
-            ':exp'            => $experienciaMinima
-        ]);
-        $idOferta = (int)$pdo->lastInsertId();
-
-        // sincronizar area con el catalogo sin bloquear la publicacion
-        if ($area !== '') {
-            $busqArea = $pdo->prepare("SELECT id_catalogo_item FROM catalogo_item WHERE categoria = 'area' AND LOWER(nombre) = LOWER(:nom) LIMIT 1");
-            $busqArea->execute([':nom' => $area]);
-            $areaExistente = $busqArea->fetch();
-
-            if ($areaExistente) {
-                $updUso = $pdo->prepare("UPDATE catalogo_item SET usos_referencia = usos_referencia + 1 WHERE id_catalogo_item = :id");
-                $updUso->execute([':id' => $areaExistente['id_catalogo_item']]);
-            } else {
-                $codArea = 'SUG-' . strtoupper(substr(preg_replace('/[^a-zA-Z0-9]/', '', $area), 0, 4)) . rand(10, 99);
-                $insCat = $pdo->prepare("
-                    INSERT INTO catalogo_item (categoria, codigo, nombre, descripcion, origen, estado, usos_referencia)
-                    VALUES ('area', :cod, :nom, 'Sugerida al publicar una oferta laboral', 'usuario', 'pendiente_revision', 1)
-                ");
-                $insCat->execute([':cod' => $codArea, ':nom' => $area]);
+    if (array_key_exists('requisitos', $in)) {
+        if (!is_array($in['requisitos']) || !array_is_list($in['requisitos']) || count($in['requisitos']) > 100) {
+            jsonError('Revisa la lista de requisitos.', 422);
+        }
+        $original = array_column($anterior['requisitos'] ?? [], null, 'id_catalogo_item');
+        $nuevos = [];
+        foreach ($in['requisitos'] as $req) {
+            if (!is_array($req)) {
+                jsonError('Revisa los requisitos.', 422);
             }
-        }
-
-        // insertar requisitos atomicos en 3fn
-        if (!empty($requisitos)) {
-            $insReq = $pdo->prepare("
-                INSERT INTO requisito_oferta (id_oferta_laboral, descripcion_habilidad, tipo, nivel_requerido)
-                VALUES (:id_oferta, :desc, :tipo, :nivel)
-            ");
-            foreach ($requisitos as $req) {
-                $descReq = is_string($req) ? $req : ($req['descripcion'] ?? '');
-                $tipoReq = is_array($req) ? ($req['tipo'] ?? 'tecnico') : 'tecnico';
-                $nivelReq = is_array($req) ? ($req['nivel'] ?? 'Obligatorio') : 'Obligatorio';
-
-                if (!empty($descReq)) {
-                    $insReq->execute([
-                        ':id_oferta' => $idOferta,
-                        ':desc'      => $descReq,
-                        ':tipo'      => $tipoReq,
-                        ':nivel'     => $nivelReq
-                    ]);
+            $item = $req['id_catalogo_item'] ?? null;
+            $categories = ['habilidad', 'tecnologia', 'idioma', 'formacion', 'certificacion'];
+            if (is_array($item)) {
+                $categoria = $item['categoria'] ?? '';
+                if (!in_array($categoria, $categories, true)) {
+                    jsonError('Categoría de requisito inválida.', 422);
                 }
+                $categories = [$categoria];
+            }
+            $existing = is_scalar($item) && isset($original[(int) $item]) ? (int) $item : null;
+            $item = ofertaCatalogo($pdo, $item, $categories, $actor, $existing);
+            $required = empresaInt($req['obligatorio'] ?? 1, 0);
+            if (!$item || isset($nuevos[$item]) || $required > 1) {
+                jsonError('Revisa requisitos repetidos u obligatorios.', 422);
+            }
+            $nivel = authText($req, 'nivel_requerido', 50, false) ?: null;
+            $nuevos[$item] = true;
+            if (isset($original[$item]) && $original[$item]['obligatorio'] === $required
+                && $original[$item]['nivel_requerido'] === $nivel) {
+                continue;
+            }
+            empresaQuery($pdo, "
+                INSERT INTO requisito_oferta (id_oferta_laboral, id_catalogo_item, obligatorio, nivel_requerido)
+                VALUES (?, ?, ?, ?)
+                ON DUPLICATE KEY UPDATE obligatorio = VALUES(obligatorio), nivel_requerido = VALUES(nivel_requerido)
+            ", [$id, $item, $required, $nivel]);
+            $recalculo = true;
+        }
+        foreach (array_diff_key($original, $nuevos) as $item => $req) {
+            empresaQuery($pdo, 'DELETE FROM requisito_oferta WHERE id_oferta_laboral = ? AND id_catalogo_item = ?', [$id, $item]);
+            $recalculo = true;
+        }
+    }
+    if (!$crear && isset($in['asignacion'])) {
+        if (array_key_exists('reclutadores', $in) || !is_array($in['asignacion']) || !is_bool($in['asignacion']['agregar'] ?? null)) {
+            jsonError('Revisa la asignación del reclutador.', 422);
+        }
+        $rec = empresaInt($in['asignacion']['id_reclutador'] ?? null);
+        $in['reclutadores'] = array_values(array_diff(array_column($anterior['reclutadores'], 'id_reclutador'), [$rec]));
+        if ($in['asignacion']['agregar']) {
+            $in['reclutadores'][] = $rec;
+        }
+    }
+    if (array_key_exists('reclutadores', $in)) {
+        if (!is_array($in['reclutadores']) || !array_is_list($in['reclutadores'])) {
+            jsonError('Revisa la lista de reclutadores.', 422);
+        }
+        $actuales = array_column($anterior['reclutadores'] ?? [], 'id_reclutador');
+        $ids = array_unique(array_map('empresaInt', $in['reclutadores']));
+        foreach (array_diff($ids, $actuales) as $rec) {
+            $stmt = empresaQuery($pdo, "
+                INSERT INTO oferta_reclutador (id_oferta_laboral, id_reclutador, id_empresa)
+                SELECT ?, r.id_reclutador, r.id_empresa FROM reclutador AS r
+                INNER JOIN usuario AS u ON u.id_usuario = r.id_usuario
+                WHERE r.id_reclutador = ? AND r.id_empresa = ? AND u.estado = 'activo'
+            ", [$id, $rec, $empresa]);
+            if ($stmt->rowCount() !== 1) {
+                jsonError('Selecciona reclutadores activos de tu empresa.', 422);
             }
         }
-
-        $pdo->commit();
-
-        jsonSuccess([
-            'id_oferta_laboral' => $idOferta,
-            'codigo_oferta'     => $codigoOferta,
-            'titulo_puesto'     => $titulo
-        ], 'Oferta laboral publicada exitosamente en MySQL', 201);
+        foreach (array_diff($actuales, $ids) as $rec) {
+            empresaQuery($pdo, 'DELETE FROM oferta_reclutador WHERE id_oferta_laboral = ? AND id_reclutador = ? AND id_empresa = ?', [$id, $rec, $empresa]);
+        }
     }
-
-    jsonError('Método HTTP no soportado', 405);
-
-} catch (PDOException $e) {
-    if (isset($pdo) && $pdo->inTransaction()) {
-        $pdo->rollBack();
+    if (!$crear && $recalculo) {
+        empresaQuery($pdo, 'UPDATE coincidencia SET requiere_recalculo = 1 WHERE id_oferta_laboral = ?', [$id]);
     }
-    jsonError('Error en la base de datos al gestionar ofertas', 500, ['internal' => $e->getMessage()]);
+    $pdo->commit();
+    jsonSuccess(['id_oferta_laboral' => $id], $crear ? 'Oferta creada.' : 'Oferta actualizada.', $crear ? 201 : 200);
+} catch (Throwable $error) {
+    empresaError($error, $pdo ?? null);
 }
