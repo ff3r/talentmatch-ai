@@ -62,9 +62,9 @@ function postulanteMoneda(array $input, string $key, ?string $monto): ?string
     return $monto === null ? null : $moneda;
 }
 
-function postulanteUrl(array $input, string $key): ?string
+function postulanteUrl(array $input, string $key, int $max = 255): ?string
 {
-    $url = authText($input, $key, 255, false);
+    $url = authText($input, $key, $max, false);
     if ($url === '') {
         return null;
     }

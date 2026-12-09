@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../helpers/postulante.php';
+require_once __DIR__ . '/../helpers/secciones-perfil.php';
 require_once __DIR__ . '/../helpers/cv.php';
 
 $session = requireRole(['postulante']);
@@ -8,21 +8,6 @@ requireCsrf();
 $id = $session['perfil']['id_postulante'];
 $user = $session['usuario']['id_usuario'];
 $method = $_SERVER['REQUEST_METHOD'];
-
-$secciones = [
-    'formacion' => ['id_formacion', ['institucion' => 150, 'grado_obtenido' => 150, 'descripcion' => 10000],
-        ['institucion', 'grado_obtenido'], ['anio_inicio', 'anio_egreso'], [], 'id_nivel_formacion', ['formacion']],
-    'experiencia' => ['id_experiencia', ['empresa' => 150, 'cargo' => 150, 'modalidad_ubicacion' => 150, 'funciones_desempenadas' => 10000],
-        ['empresa', 'cargo'], [], ['fecha_inicio', 'fecha_fin'], null, []],
-    'postulante_competencia' => ['id_catalogo_item', ['nivel' => 50],
-        [], [], [], 'id_catalogo_item', ['habilidad', 'tecnologia', 'idioma']],
-    'certificacion_postulante' => ['id_certificacion', ['nombre' => 150, 'emisor' => 150],
-        ['nombre'], ['anio'], [], 'id_catalogo_item', ['certificacion']],
-    'curso_postulante' => ['id_curso', ['nombre' => 150, 'institucion' => 150, 'descripcion' => 10000],
-        ['nombre'], [], ['fecha_inicio', 'fecha_fin'], null, []],
-    'proyecto_postulante' => ['id_proyecto', ['nombre' => 150, 'descripcion' => 10000],
-        ['nombre'], [], ['fecha_inicio', 'fecha_fin'], null, []],
-];
 
 function datosPostulante(PDO $pdo, int $id): array
 {
@@ -36,24 +21,10 @@ function datosPostulante(PDO $pdo, int $id): array
     ', [$id])->fetch();
 }
 
-function perfilPostulante(PDO $pdo, int $id, array $secciones): array
+function perfilPostulante(PDO $pdo, int $id): array
 {
     $perfil = datosPostulante($pdo, $id);
-    foreach ($secciones as $table => [$pk, $textos, , $anios, $fechas, $fk]) {
-        if ($table === 'postulante_competencia') {
-            continue;
-        }
-        $fields = array_unique(array_filter([$pk, ...array_keys($textos), ...$anios, ...$fechas, $fk,
-            $table === 'experiencia' ? 'periodo_original' : null, $table === 'proyecto_postulante' ? 'enlace' : null]));
-        $perfil[$table] = postulanteQuery($pdo, 'SELECT ' . implode(', ', $fields)
-            . " FROM {$table} WHERE id_postulante = ? ORDER BY {$pk} DESC", [$id])->fetchAll();
-    }
-    $perfil['postulante_competencia'] = postulanteQuery($pdo, '
-        SELECT pc.id_catalogo_item, pc.nivel, c.nombre, c.categoria
-        FROM postulante_competencia AS pc
-        INNER JOIN catalogo_item AS c ON c.id_catalogo_item = pc.id_catalogo_item
-        WHERE pc.id_postulante = ? ORDER BY c.nombre
-    ', [$id])->fetchAll();
+    $perfil += seccionesPerfil($pdo, $id);
     $perfil['curriculos'] = cvVersions($pdo, $id);
     return $perfil + getProfileMetrics($pdo, $id);
 }
@@ -196,7 +167,7 @@ function guardarSeccion(PDO $pdo, int $id, string $table, array $definition, arr
 try {
     $pdo = Database::getConnection();
     if ($method === 'GET') {
-        jsonSuccess(perfilPostulante($pdo, $id, $secciones));
+        jsonSuccess(perfilPostulante($pdo, $id));
     }
     if (!in_array($method, ['PUT', 'POST', 'DELETE'], true)) {
         jsonError('Método no permitido.', 405);
@@ -207,13 +178,13 @@ try {
     bloquearPostulante($pdo, $id);
     if ($seccion === 'general' && $method !== 'DELETE') {
         actualizarPerfilGeneral($pdo, $id, $user, $input);
-    } elseif (is_string($seccion) && isset($secciones[$seccion])) {
-        guardarSeccion($pdo, $id, $seccion, $secciones[$seccion], $input, $method);
+    } elseif (is_string($seccion) && isset(SECCIONES_PERFIL[$seccion])) {
+        guardarSeccion($pdo, $id, $seccion, SECCIONES_PERFIL[$seccion], $input, $method);
     } else {
         jsonError('Sección de perfil inválida.', 422);
     }
     marcarCoincidenciasPostulante($pdo, $id);
-    $perfil = perfilPostulante($pdo, $id, $secciones);
+    $perfil = perfilPostulante($pdo, $id);
     $pdo->commit();
     jsonSuccess($perfil, 'Perfil actualizado.');
 } catch (Throwable $error) {
