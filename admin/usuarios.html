@@ -21,7 +21,6 @@
 <body class="tm-admin-page">
   <div class="tm-dashboard-layout">
 
-    <!-- sidebar de administracion -->
     <aside class="tm-sidebar" id="tmSidebar">
       <div class="tm-sidebar__header">
         <a href="dashboard.html" style="display: flex; align-items: center; text-decoration: none;">
@@ -57,7 +56,6 @@
       </nav>
     </aside>
 
-    <!-- navbar superior -->
     <header class="tm-navbar">
       <div class="tm-navbar__left">
         <button class="tm-navbar__toggle" id="sidebarToggle" aria-label="Alternar barra lateral">
@@ -114,7 +112,6 @@
       </div>
     </header>
 
-    <!-- contenido principal -->
     <main class="tm-main tm-page-content">
       <div class="tm-admin-dashboard" style="max-width: 1300px; margin: 0 auto;">
 
@@ -127,7 +124,6 @@
           </div>
         </div>
 
-        <!-- metricas kpi -->
         <section class="tm-kpi-grid">
           <div class="tm-kpi-card">
             <div>
@@ -202,7 +198,6 @@
           </div>
         </section>
 
-        <!-- contenedor de empresas y soporte puntual -->
         <section class="tm-feed-card">
           <div class="tm-tabs" style="margin-bottom: var(--space-6);">
             <button type="button" class="tm-tabs__tab tm-tabs__tab--active" id="tabBtnEmpresas" onclick="cambiarTab('empresas')">
@@ -213,7 +208,6 @@
             </button>
           </div>
 
-          <!-- empresas -->
           <div id="panelEmpresas" class="tm-admin-tab">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
               <div>
@@ -252,7 +246,6 @@
             </div>
           </div>
 
-          <!-- soporte puntual de cuentas -->
           <div id="panelSoporte" class="tm-admin-tab" style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
               <div>
@@ -299,7 +292,6 @@
 
   </div>
 
-  <!-- modal: inspeccionar detalle -->
   <div class="tm-modal" id="modalInspeccionar" role="dialog" aria-modal="true">
     <div class="tm-modal__overlay" onclick="cerrarModalInspeccionar()"></div>
     <div class="tm-modal__dialog" style="max-width: 560px;">
@@ -336,6 +328,7 @@
         </div>
 
         <div style="background: var(--color-neutral-50); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-neutral-200);" id="inspDetalleBloque">
+          <div id="inspVerificacion" hidden><strong>Observación de verificación</strong><p id="inspVerificacionVal"></p></div>
           <p style="font-size: var(--text-caption); color: var(--color-neutral-500); margin: 0 0 4px 0; font-weight: 700;" id="inspExtraLabel">Información Adicional</p>
           <div style="font-size: var(--text-body-sm); color: var(--color-neutral-800); margin: 0;" id="inspExtraVal">-</div>
         </div>
@@ -347,10 +340,27 @@
     </div>
   </div>
 
-  <!-- toast notificaciones -->
   <div id="tmToast" style="position: fixed; bottom: 24px; right: 24px; background: var(--color-neutral-900); color: var(--color-white); padding: 12px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); font-size: var(--text-body-sm); display: flex; align-items: center; gap: 10px; z-index: 1000; transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
     <span id="toastIcon"></span>
     <span id="toastMessage">Acción completada</span>
+  </div>
+
+  <div class="tm-modal" id="modalVerificacion" role="dialog" aria-modal="true" aria-labelledby="tituloVerificacion">
+    <div class="tm-modal__overlay" onclick="cerrarVerificacion()"></div>
+    <div class="tm-modal__dialog">
+      <div class="tm-modal__header"><h2 id="tituloVerificacion" class="tm-modal__title">Verificar RUC</h2></div>
+      <form id="formVerificacion">
+        <div class="tm-modal__body">
+          <label class="tm-form__group">Observación de verificación
+            <textarea class="tm-form__input" name="observacion_verificacion" maxlength="1000"></textarea>
+          </label>
+        </div>
+        <div class="tm-modal__footer">
+          <button type="button" class="tm-btn tm-btn--secondary" onclick="cerrarVerificacion()">Cancelar</button>
+          <button type="submit" class="tm-btn tm-btn--primary">Confirmar verificación</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script>
@@ -410,7 +420,6 @@
 
     function badgeEstadoEmpresa(estado) {
       if (estado === 'verificada') return '<span class="tm-badge tm-badge--success" style="font-weight: 700;">Verificada</span>';
-      if (estado === 'suspendida') return '<span class="tm-badge tm-badge--error" style="font-weight: 700;">Suspendida</span>';
       return '<span class="tm-badge tm-badge--warning" style="font-weight: 700;">Pendiente RUC</span>';
     }
 
@@ -418,7 +427,7 @@
       document.getElementById('kpiTotalEmpresas').textContent = lista.length;
       document.getElementById('kpiPendientesEmpresas').textContent = lista.filter(e => e.estado_verificacion === 'pendiente').length;
       document.getElementById('kpiVerificadasEmpresas').textContent = lista.filter(e => e.estado_verificacion === 'verificada').length;
-      document.getElementById('kpiSuspendidasEmpresas').textContent = lista.filter(e => e.estado_verificacion === 'suspendida').length;
+      document.getElementById('kpiSuspendidasEmpresas').textContent = lista.filter(e => Number(e.suspendida) === 1).length;
     }
 
     function renderEmpresas(lista) {
@@ -432,26 +441,14 @@
 
       tbody.innerHTML = lista.map((emp) => {
         const iniciales = (emp.razon_social || 'EM').split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
-        const bg = emp.estado_verificacion === 'suspendida'
+        const bg = Number(emp.suspendida) === 1
           ? '#C62828'
           : (emp.estado_verificacion === 'pendiente' ? 'linear-gradient(135deg, #4A148C, #7B1FA2)' : 'linear-gradient(135deg, #0D47A1, #1976D2)');
 
-        let botonesEstado = '';
-        if (emp.estado_verificacion === 'pendiente') {
-          botonesEstado = `
-            <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="cambiarEstadoEmpresa(${emp.id_empresa}, 'verificada')">Verificar RUC</button>
-            <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="cambiarEstadoEmpresa(${emp.id_empresa}, 'suspendida')">Suspender</button>
-          `;
-        } else if (emp.estado_verificacion === 'verificada') {
-          botonesEstado = `
-            <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="cambiarEstadoEmpresa(${emp.id_empresa}, 'suspendida')">Suspender</button>
-          `;
-        } else {
-          botonesEstado = `
-            <button class="tm-btn tm-btn--secondary tm-btn--sm" style="color: #2E7D32; border-color: #A5D6A7; background-color: #F1F8E9;" onclick="cambiarEstadoEmpresa(${emp.id_empresa}, 'verificada')">Reactivar</button>
-          `;
-        }
-
+        const suspendida = Number(emp.suspendida) === 1;
+        const botonesEstado = (emp.estado_verificacion === 'pendiente'
+          ? `<button class="tm-btn tm-btn--primary tm-btn--sm" onclick="verificarEmpresa(${Number(emp.id_empresa)})">Verificar RUC</button>` : '') +
+          `<button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="cambiarEstadoEmpresa(${Number(emp.id_empresa)}, {suspendida:${suspendida ? 0 : 1}})">${suspendida ? 'Reactivar' : 'Suspender'}</button>`;
         return `
           <tr>
             <td>
@@ -471,7 +468,8 @@
             <td style="font-size: 0.88rem; color: var(--color-neutral-700);">
               ${escapeHtml(emp.total_reclutadores || 0)} recl. • ${escapeHtml(emp.total_ofertas || 0)} ofertas
             </td>
-            <td>${badgeEstadoEmpresa(emp.estado_verificacion)}</td>
+            <td>${badgeEstadoEmpresa(emp.estado_verificacion)}
+              <span class="tm-badge ${suspendida ? 'tm-badge--error' : 'tm-badge--success'}">${suspendida ? 'Suspendida' : 'Habilitada'}</span></td>
             <td style="text-align: right; white-space: nowrap;">
               <div style="display: inline-flex; gap: 6px; justify-content: flex-end; flex-wrap: nowrap;">
                 ${botonesEstado}
@@ -484,16 +482,12 @@
     }
 
     async function cargarEmpresas() {
-      const estadoFiltro = document.getElementById('filtroEstadoEmpresa').value;
       try {
         const resTodas = await ApiClient.getAdminEmpresas('', '');
         if (resTodas && resTodas.success && Array.isArray(resTodas.data)) {
           empresasCache = resTodas.data;
           actualizarKpisEmpresas(empresasCache);
-          const filtradas = estadoFiltro
-            ? empresasCache.filter(e => e.estado_verificacion === estadoFiltro)
-            : empresasCache;
-          renderEmpresas(filtradas);
+          filtrarEmpresasLocal();
           return;
         }
       } catch (err) {
@@ -506,21 +500,27 @@
       const q = (document.getElementById('empresaSearchInput').value || '').toLowerCase().trim();
       const estadoFiltro = document.getElementById('filtroEstadoEmpresa').value;
       const filtradas = empresasCache.filter(e => {
-        const matchEstado = !estadoFiltro || e.estado_verificacion === estadoFiltro;
+        const matchEstado = !estadoFiltro || (estadoFiltro === 'suspendida' ? Number(e.suspendida) === 1 : e.estado_verificacion === estadoFiltro);
         const txt = `${e.razon_social} ${e.ruc} ${e.email}`.toLowerCase();
         return matchEstado && (!q || txt.includes(q));
       });
       renderEmpresas(filtradas);
     }
 
-    async function cambiarEstadoEmpresa(idEmpresa, nuevoEstado) {
+    function verificarEmpresa(id) {
+      const form = document.getElementById('formVerificacion');
+      form.dataset.empresa = id;
+      form.reset();
+      document.getElementById('modalVerificacion').classList.add('tm-modal--open');
+      form.elements.observacion_verificacion.focus();
+    }
+
+    async function cambiarEstadoEmpresa(idEmpresa, campos) {
       try {
-        const res = await ApiClient.updateEstadoEmpresa(idEmpresa, nuevoEstado);
+        const res = await ApiClient.updateEstadoEmpresa(idEmpresa, campos);
         if (res && res.success) {
-          const msg = nuevoEstado === 'verificada'
-            ? 'Empresa verificada y habilitada correctamente'
-            : 'Empresa suspendida y registrada en auditoría';
-          showToast(msg, 'success');
+          showToast(res.message, 'success');
+          cerrarVerificacion();
           await cargarEmpresas();
         } else {
           showToast(res.message || 'No se pudo actualizar la empresa', 'info');
@@ -529,6 +529,24 @@
         showToast('Error al conectar con el servidor', 'info');
       }
     }
+
+    function cerrarVerificacion() {
+      document.getElementById('modalVerificacion').classList.remove('tm-modal--open');
+    }
+
+    document.getElementById('formVerificacion').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      event.submitter.disabled = true;
+      try {
+        await cambiarEstadoEmpresa(Number(form.dataset.empresa), {
+          estado_verificacion: 'verificada',
+          observacion_verificacion: form.elements.observacion_verificacion.value
+        });
+      } finally {
+        event.submitter.disabled = false;
+      }
+    });
 
     function inspeccionarEmpresa(idEmpresa) {
       const emp = empresasCache.find(e => Number(e.id_empresa) === Number(idEmpresa));
@@ -541,7 +559,12 @@
       document.getElementById('inspName').textContent = emp.razon_social;
       document.getElementById('inspEmail').textContent = emp.email;
       document.getElementById('inspBadgeTipo').textContent = 'Empresa';
-      document.getElementById('inspBadgeEstado').textContent = emp.estado_verificacion;
+      document.getElementById('inspBadgeEstado').innerHTML = badgeEstadoEmpresa(emp.estado_verificacion)
+        + (Number(emp.suspendida) ? ' · Suspendida' : ' · Habilitada');
+      document.getElementById('inspVerificacion').hidden = false;
+      document.getElementById('inspVerificacionVal').textContent = [
+        emp.observacion_verificacion, emp.fecha_verificacion && emp.fecha_verificacion + ' UTC', emp.verificador
+      ].filter(Boolean).join(' · ') || 'Sin revisión registrada.';
       document.getElementById('inspField1Label').textContent = 'RUC / Sector';
       document.getElementById('inspField1Val').textContent = `${emp.ruc} • ${emp.sector_industrial || 'General'}`;
       document.getElementById('inspField2Label').textContent = 'Ubicación / Registro';
@@ -659,6 +682,7 @@
     }
 
     function inspeccionarCuenta(idUsuario) {
+      document.getElementById('inspVerificacion').hidden = true;
       const u = cuentasCache.find(item => Number(item.id_usuario) === Number(idUsuario));
       if (!u) return;
 

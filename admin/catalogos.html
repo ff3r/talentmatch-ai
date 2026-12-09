@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../css/pages/admin.css">
   <style>
-    /* Estilos claros y amplios para Catálogos */
+    /* estilos claros y amplios para catalogos */
     .tm-cat-tab-btn {
       padding: 12px 20px;
       font-size: 1rem;
@@ -62,7 +62,6 @@
 <body class="tm-admin-page">
   <div class="tm-dashboard-layout">
 
-    <!-- SIDEBAR DE ADMINISTRACIÓN -->
     <aside class="tm-sidebar" id="tmSidebar">
       <div class="tm-sidebar__header">
         <a href="dashboard.html" style="display: flex; align-items: center; text-decoration: none;">
@@ -98,7 +97,6 @@
       </nav>
     </aside>
 
-    <!-- NAVBAR SUPERIOR -->
     <header class="tm-navbar">
       <div class="tm-navbar__left">
         <button class="tm-navbar__toggle" id="sidebarToggle" aria-label="Alternar barra lateral">
@@ -115,7 +113,6 @@
           <span style="font-size: var(--text-caption); font-weight: 700; color: #2E7D32;">Sistema en línea</span>
         </div>
 
-        <!-- Dropdown Usuario Administrador -->
         <div class="tm-dropdown">
           <button class="tm-dropdown__toggle" id="profileDropdownBtn">
             <span class="tm-avatar tm-avatar--sm">AD</span>
@@ -124,7 +121,7 @@
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </button>
-          
+
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
               <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900); margin: 0 0 2px 0;">Administrador del Sistema</p>
@@ -156,11 +153,9 @@
       </div>
     </header>
 
-    <!-- CONTENIDO PRINCIPAL -->
     <main class="tm-main tm-page-content">
       <div class="tm-admin-dashboard" style="max-width: 1300px; margin: 0 auto;">
 
-        <!-- HERO HEADER -->
         <div class="tm-admin-hero">
           <div>
             <h2 class="tm-admin-hero__title">Curación de Catálogos</h2>
@@ -178,7 +173,6 @@
           </div>
         </div>
 
-        <!-- kpis de curacion -->
         <section class="tm-kpi-grid">
           <div class="tm-kpi-card">
             <div>
@@ -253,7 +247,6 @@
           </div>
         </section>
 
-        <!-- SECCIÓN PRINCIPAL: TABS Y TABLA -->
         <section class="tm-feed-card">
           <div style="border-bottom: 2px solid var(--color-neutral-200); display: flex; gap: var(--space-2); overflow-x: auto; margin-bottom: var(--space-6);">
             <button class="tm-cat-tab-btn" onclick="cambiarCatalogo('pendientes', this)">
@@ -274,6 +267,9 @@
             <button class="tm-cat-tab-btn" onclick="cambiarCatalogo('formacion', this)">
               Niveles de Estudio <span class="tm-cat-tab-badge" id="badgeTabFormacion">0</span>
             </button>
+            <button class="tm-cat-tab-btn" onclick="cambiarCatalogo('certificacion', this)">
+              Certificaciones <span class="tm-cat-tab-badge" id="badgeTabCertificacion">0</span>
+            </button>
           </div>
 
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
@@ -285,7 +281,7 @@
                 Ramas profesionales base y términos sugeridos por empresas al publicar vacantes.
               </p>
             </div>
-            
+
             <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; width: 100%; max-width: 500px; justify-content: flex-end;">
               <select id="filtroEstadoSelect" class="tm-form__input" style="width: 170px;" onchange="filtrarCatalogo()">
                 <option value="todos">Todos</option>
@@ -299,7 +295,6 @@
             </div>
           </div>
 
-          <!-- TABLA LIMPIA Y AMPLIA -->
           <div style="overflow-x: auto;">
             <table class="tm-table" style="font-size: 0.95rem;">
               <thead>
@@ -313,12 +308,10 @@
                 </tr>
               </thead>
               <tbody id="catalogoTableBody">
-                <!-- Poblado dinámicamente -->
               </tbody>
             </table>
           </div>
 
-          <!-- EMPTY STATE -->
           <div id="catalogoEmptyState" style="display: none; text-align: center; padding: var(--space-8); color: var(--color-neutral-500);">
             <p style="font-size: 1.1rem; font-weight: 700; margin: 0;">No se encontraron resultados para la búsqueda.</p>
           </div>
@@ -330,7 +323,6 @@
 
   </div>
 
-  <!-- MODAL: AGREGAR O EDITAR -->
   <div class="tm-modal" id="modalCatalogoItem" role="dialog" aria-modal="true">
     <div class="tm-modal__overlay" onclick="cerrarModalCatalogo()"></div>
     <div class="tm-modal__dialog" style="max-width: 520px; padding: var(--space-6);">
@@ -345,20 +337,20 @@
       <div class="tm-modal__body" style="padding: var(--space-4) 0 0 0;">
         <form id="formCatalogoItem" onsubmit="guardarItemCatalogo(event)">
           <input type="hidden" id="itemModalId">
-          
+
           <div class="tm-form__group" style="margin-bottom: var(--space-4);">
             <label class="tm-form__label" for="itemCodigoInput">Código Corto</label>
-            <input type="text" id="itemCodigoInput" class="tm-form__input" placeholder="ej. DEV-BACK" required>
+            <input type="text" id="itemCodigoInput" maxlength="30" class="tm-form__input" placeholder="ej. DEV-BACK" required>
           </div>
 
           <div class="tm-form__group" style="margin-bottom: var(--space-4);">
             <label class="tm-form__label" for="itemNombreInput">Nombre de la Opción</label>
-            <input type="text" id="itemNombreInput" class="tm-form__input" placeholder="ej. Desarrollo Cloud" required>
+            <input type="text" id="itemNombreInput" maxlength="150" class="tm-form__input" placeholder="ej. Desarrollo Cloud" required>
           </div>
 
           <div class="tm-form__group" style="margin-bottom: var(--space-4);">
             <label class="tm-form__label" for="itemDetalleInput">Descripción (opcional)</label>
-            <input type="text" id="itemDetalleInput" class="tm-form__input" placeholder="Breve descripción de la opción">
+            <input type="text" id="itemDetalleInput" maxlength="255" class="tm-form__input" placeholder="Breve descripción de la opción">
           </div>
 
           <div class="tm-form__group" style="margin-bottom: var(--space-4);">
@@ -378,7 +370,6 @@
     </div>
   </div>
 
-  <!-- MODAL: FUSIONAR OPCIÓN (UNIFICAR / MERGE) -->
   <div class="tm-modal" id="modalFusionarItem" role="dialog" aria-modal="true">
     <div class="tm-modal__overlay" onclick="cerrarModalFusionar()"></div>
     <div class="tm-modal__dialog" style="max-width: 520px; padding: var(--space-6);">
@@ -400,7 +391,6 @@
         <div class="tm-form__group" style="margin-bottom: var(--space-4);">
           <label class="tm-form__label" for="selectOpcionDestino">Seleccionar Opción de Destino Principal</label>
           <select id="selectOpcionDestino" class="tm-form__input" style="width: 100%;">
-            <!-- opciones del catalogo activo -->
           </select>
         </div>
 
@@ -412,7 +402,6 @@
     </div>
   </div>
 
-  <!-- MODAL: ELIMINAR (SOLO PARA 0 USOS) -->
   <div class="tm-modal" id="modalEliminarConfirm" role="dialog" aria-modal="true">
     <div class="tm-modal__overlay" onclick="cerrarModalEliminar()"></div>
     <div class="tm-modal__dialog" style="max-width: 480px; padding: var(--space-6);">
@@ -435,7 +424,6 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFICACIONES -->
   <div id="tmToast" style="position: fixed; bottom: 24px; right: 24px; z-index: 9999; transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
     <div style="background: #1A1A2E; color: white; padding: 14px 24px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; border-left: 4px solid var(--color-primary-700);">
       <span id="toastIcon" style="color: #4CAF50; display: flex; align-items: center;"></span>
@@ -479,6 +467,11 @@
         titulo: 'Niveles de Estudio',
         subtitulo: 'Grados académicos aceptados en la plataforma.',
         modalTitle: 'Nivel de Estudio'
+      },
+      certificacion: {
+        titulo: 'Certificaciones',
+        subtitulo: 'Certificaciones vinculadas a perfiles y requisitos de ofertas.',
+        modalTitle: 'Certificación'
       }
     };
 
@@ -509,6 +502,7 @@
       document.getElementById('badgeTabHabilidad').textContent = pc.habilidad || 0;
       document.getElementById('badgeTabTecnologia').textContent = pc.tecnologia || 0;
       document.getElementById('badgeTabIdioma').textContent = pc.idioma || 0;
+      document.getElementById('badgeTabCertificacion').textContent = pc.certificacion || 0;
       document.getElementById('badgeTabFormacion').textContent = pc.formacion || 0;
     }
 
@@ -555,7 +549,9 @@
           : '';
 
         let accionesHtml = '';
-        if (esPendiente) {
+        if (item.id_catalogo_destino) {
+          accionesHtml = '<span class="tm-badge tm-badge--info">Fusionado</span>';
+        } else if (esPendiente) {
           accionesHtml = `
             <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="aprobarItem(${item.id_catalogo_item})">Aprobar</button>
             <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="abrirModalFusionar(${item.id_catalogo_item})">Fusionar</button>
@@ -566,7 +562,7 @@
           const toggleStyle = esActivo ? '' : 'color: #2E7D32; border-color: #A5D6A7; background-color: #F1F8E9;';
           const accionFinal = usos > 0
             ? `<button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="abrirModalFusionar(${item.id_catalogo_item})">Fusionar</button>`
-            : `<button class="tm-btn tm-btn--danger tm-btn--sm" onclick="solicitarEliminar(${item.id_catalogo_item}, '${item.nombre.replace(/'/g, "\\'")}')">Eliminar</button>`;
+            : `<button class="tm-btn tm-btn--danger tm-btn--sm" onclick="solicitarEliminar(${Number(item.id_catalogo_item)})">Eliminar</button>`;
 
           accionesHtml = `
             <button class="tm-btn tm-btn--secondary tm-btn--sm" onclick="abrirModalEditar(${item.id_catalogo_item})">Editar</button>
@@ -579,15 +575,15 @@
           <tr>
             <td style="padding: 14px 16px;">
               <span style="font-family: monospace; font-size: 12px; font-weight: 700; background: var(--color-neutral-100); padding: 4px 8px; border-radius: 4px; color: var(--color-neutral-800);">
-                ${item.codigo}
+                ${escapeHtml(item.codigo)}
               </span>
             </td>
             <td style="padding: 14px 16px;">
-              <strong style="color: var(--color-neutral-900); font-size: 1rem;">${item.nombre}</strong>${origenBadge}
-              ${catalogoActual === 'pendientes' ? `<div style="font-size: 11px; color: var(--color-neutral-500);">Categoría: ${item.categoria}</div>` : ''}
+              <strong style="color: var(--color-neutral-900); font-size: 1rem;">${escapeHtml(item.nombre)}</strong>${origenBadge}
+              ${catalogoActual === 'pendientes' ? `<div style="font-size: 11px; color: var(--color-neutral-500);">Categoría: ${escapeHtml(item.categoria)}</div>` : ''}
             </td>
             <td style="padding: 14px 16px; color: var(--color-neutral-600); max-width: 320px; white-space: normal; font-size: 0.92rem;">
-              ${item.descripcion || '—'}
+              ${escapeHtml(item.descripcion || '—')}
             </td>
             <td style="padding: 14px 16px; text-align: center;">
               <strong style="color: ${usos > 0 ? 'var(--color-neutral-900)' : 'var(--color-neutral-400)'};">${usos}</strong>
@@ -733,7 +729,7 @@
       );
 
       selectDestino.innerHTML = opcionesDestino.map(i =>
-        `<option value="${i.id_catalogo_item}">${i.nombre} (${i.usos_referencia || 0} usos)</option>`
+        `<option value="${i.id_catalogo_item}">${escapeHtml(i.nombre)} (${i.usos_referencia || 0} usos)</option>`
       ).join('');
 
       document.getElementById('modalFusionarItem').classList.add('tm-modal--open');
@@ -767,7 +763,8 @@
       }
     }
 
-    function solicitarEliminar(id, nombre) {
+    function solicitarEliminar(id) {
+      const nombre = itemsCatalogo.find(item => Number(item.id_catalogo_item) === Number(id))?.nombre;
       itemAEliminarId = id;
       document.getElementById('deleteItemNombre').textContent = `"${nombre}"`;
       document.getElementById('modalEliminarConfirm').classList.add('tm-modal--open');

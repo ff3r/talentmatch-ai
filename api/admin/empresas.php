@@ -5,7 +5,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../helpers/response.php';
 require_once __DIR__ . '/../helpers/audit.php';
 
-require_once __DIR__ . '/../helpers/csrf.php';
+require_once __DIR__ . '/../helpers/auth-input.php';
 
 $session = requireRole(['administrador']);
 requireCsrf();
@@ -16,13 +16,15 @@ try {
     $pdo = Database::getConnection();
 
     if ($method === 'GET') {
-        $estado = trim($_GET['estado'] ?? '');
-        $q = trim($_GET['q'] ?? '');
+        $estado = authText($_GET, 'estado', 30, false);
+        $q = authText($_GET, 'q', 150, false);
 
         $where = [];
         $params = [];
 
-        if ($estado !== '' && in_array($estado, ['pendiente', 'verificada', 'suspendida'], true)) {
+        if ($estado === 'suspendida') {
+            $where[] = 'e.suspendida = 1';
+        } elseif (in_array($estado, ['pendiente', 'verificada'], true)) {
             $where[] = "e.estado_verificacion = :estado";
             $params[':estado'] = $estado;
         }
@@ -46,7 +48,8 @@ try {
                 e.sector_industrial,
                 e.ubicacion_sede,
                 e.sitio_web,
-                e.estado_verificacion,
+                e.estado_verificacion, e.suspendida, e.observacion_verificacion, e.fecha_verificacion,
+                e.id_usuario_verificador, verificador.nombre_completo AS verificador,
                 e.created_at,
                 u.email,
                 u.telefono,
@@ -55,8 +58,9 @@ try {
                 (SELECT COUNT(*) FROM oferta_laboral o WHERE o.id_empresa = e.id_empresa) AS total_ofertas
             FROM empresa e
             INNER JOIN usuario u ON e.id_usuario = u.id_usuario
+            LEFT JOIN usuario AS verificador ON verificador.id_usuario = e.id_usuario_verificador
             $sqlWhere
-            ORDER BY FIELD(e.estado_verificacion, 'pendiente', 'verificada', 'suspendida'), e.id_empresa DESC
+            ORDER BY FIELD(e.estado_verificacion, 'pendiente', 'verificada'), e.id_empresa DESC
         ");
         $stmt->execute($params);
         $empresas = $stmt->fetchAll();
@@ -80,61 +84,56 @@ try {
     if ($method === 'PATCH') {
         $input = getJsonInput();
         $idEmpresa = (int)($input['id_empresa'] ?? 0);
-        $nuevoEstado = trim($input['estado_verificacion'] ?? '');
-        $motivo = trim($input['motivo'] ?? '');
-        $actorNombre = $session['usuario']['nombre_completo'] ?? $session['usuario']['email'];
+        $verificacion = $input['estado_verificacion'] ?? null;
+        $suspendida = $input['suspendida'] ?? null;
+        $motivo = authText($input, 'motivo', 1000, false);
+        $actor = $session['usuario'];
 
-        if ($idEmpresa <= 0 || !in_array($nuevoEstado, ['verificada', 'suspendida', 'pendiente'], true)) {
-            jsonError('Parámetros inválidos para actualizar la empresa', 400);
+        if ($idEmpresa <= 0 || ($verificacion === null) === ($suspendida === null)
+            || ($verificacion !== null && !in_array($verificacion, ['pendiente', 'verificada'], true))
+            || ($suspendida !== null && !in_array($suspendida, [0, 1, true, false], true))) {
+            jsonError('Indica una operación válida de verificación o suspensión.', 400);
         }
-
-        $empStmt = $pdo->prepare("
-            SELECT e.id_empresa, e.id_usuario, e.razon_social, e.ruc, e.estado_verificacion
-            FROM empresa e
-            WHERE e.id_empresa = :id
-            LIMIT 1
-        ");
-        $empStmt->execute([':id' => $idEmpresa]);
-        $emp = $empStmt->fetch();
-
-        if (!$emp) {
-            jsonError('Empresa no encontrada', 404);
-        }
-
-        $estadoUsuario = $nuevoEstado === 'suspendida' ? 'inactivo' : 'activo';
 
         $pdo->beginTransaction();
+        $stmt = $pdo->prepare('SELECT id_usuario, razon_social, estado_verificacion, suspendida
+            FROM empresa WHERE id_empresa = ? FOR UPDATE');
+        $stmt->execute([$idEmpresa]);
+        $empresa = $stmt->fetch();
+        if (!$empresa) {
+            jsonError('Empresa no encontrada.', 404);
+        }
 
-        $updEmp = $pdo->prepare("UPDATE empresa SET estado_verificacion = :est WHERE id_empresa = :id");
-        $updEmp->execute([':est' => $nuevoEstado, ':id' => $idEmpresa]);
-
-        $updUsr = $pdo->prepare("UPDATE usuario SET estado = :est WHERE id_usuario = :id");
-        $updUsr->execute([':est' => $estadoUsuario, ':id' => $emp['id_usuario']]);
-
-        $accion = $nuevoEstado === 'verificada'
-            ? 'Verificación RUC'
-            : ($nuevoEstado === 'suspendida' ? 'Suspensión de Empresa' : 'Revisión de Empresa');
-
-        $detalle = $motivo !== ''
-            ? $motivo
-            : "Estado de verificación actualizado de {$emp['estado_verificacion']} a {$nuevoEstado} para RUC {$emp['ruc']}";
-
-        registrarAuditoria($pdo, 'empresa', $accion, $actorNombre, $emp['razon_social'], $detalle, 'OK', $session['usuario']['id_usuario']);
+        if ($verificacion !== null) {
+            $observacion = array_key_exists('observacion_verificacion', $input)
+                ? authText($input, 'observacion_verificacion', 1000, false) : $motivo;
+            $stmt = $pdo->prepare('UPDATE empresa SET estado_verificacion = ?, observacion_verificacion = ?,
+                fecha_verificacion = UTC_TIMESTAMP(), id_usuario_verificador = ? WHERE id_empresa = ?');
+            $stmt->execute([$verificacion, $observacion === '' ? null : $observacion, $actor['id_usuario'], $idEmpresa]);
+            $accion = 'Revisión de RUC';
+            $detalle = 'Verificación: ' . $empresa['estado_verificacion'] . ' → ' . $verificacion . '. ' . $observacion;
+        } else {
+            $stmt = $pdo->prepare('UPDATE empresa SET suspendida = ? WHERE id_empresa = ?');
+            $stmt->execute([(int) $suspendida, $idEmpresa]);
+            $stmt = $pdo->prepare('UPDATE usuario SET estado = ? WHERE id_usuario = ?');
+            $stmt->execute([$suspendida ? 'inactivo' : 'activo', $empresa['id_usuario']]);
+            $accion = $suspendida ? 'Suspensión de Empresa' : 'Reactivación de Empresa';
+            $detalle = $motivo ?: $accion;
+        }
+        registrarAuditoria($pdo, 'empresa', $accion, $actor['nombre_completo'] ?? $actor['email'],
+            $empresa['razon_social'], $detalle, 'OK', $actor['id_usuario']);
 
         $pdo->commit();
-
-        jsonSuccess([
-            'id_empresa'          => $idEmpresa,
-            'estado_verificacion' => $nuevoEstado,
-            'estado_usuario'      => $estadoUsuario
-        ], 'Estado de empresa actualizado correctamente');
+        jsonSuccess(['id_empresa' => $idEmpresa, 'estado_verificacion' => $verificacion ?? $empresa['estado_verificacion'],
+            'suspendida' => (int) ($suspendida ?? $empresa['suspendida'])], 'Empresa actualizada.');
     }
 
     jsonError('Método HTTP no soportado', 405);
 
-} catch (PDOException $e) {
+} catch (Throwable $e) {
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();
     }
-    jsonError('Error al gestionar empresas', 500, ['internal' => $e->getMessage()]);
+    error_log('Administración: ' . $e->getMessage());
+    jsonError('Error al gestionar empresas', 500);
 }

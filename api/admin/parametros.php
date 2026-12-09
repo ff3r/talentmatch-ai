@@ -5,7 +5,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../helpers/response.php';
 require_once __DIR__ . '/../helpers/audit.php';
 
-require_once __DIR__ . '/../helpers/csrf.php';
+require_once __DIR__ . '/../helpers/auth-input.php';
 
 $session = requireRole(['administrador']);
 requireCsrf();
@@ -27,13 +27,10 @@ try {
             }
         }
 
-        $histStmt = $pdo->query("
-            SELECT id_evento, accion, actor_nombre, entidad_objetivo, detalle, ip_origen, resultado, created_at
-            FROM auditoria_evento
-            WHERE categoria = 'parametro'
-            ORDER BY id_evento DESC
-            LIMIT 20
-        ");
+        $histStmt = $pdo->query('SELECT h.clave, h.valor_anterior, h.valor_nuevo, h.motivo, h.fecha_cambio,
+                h.id_usuario_actor, COALESCE(u.nombre_completo, u.email) AS actor_nombre
+            FROM parametro_historial AS h INNER JOIN usuario AS u ON u.id_usuario = h.id_usuario_actor
+            ORDER BY h.id_parametro_historial DESC LIMIT 50');
         $historial = $histStmt->fetchAll();
 
         jsonSuccess([
@@ -46,95 +43,69 @@ try {
     if ($method === 'PUT' || $method === 'POST') {
         $input = getJsonInput();
         $parametros = is_array($input['parametros'] ?? null) ? $input['parametros'] : [];
-        $motivo = trim($input['motivo'] ?? '');
-        $actorNombre = $session['usuario']['nombre_completo'] ?? $session['usuario']['email'];
-        $actorEmail = $session['usuario']['email'];
-
-        if ($motivo === '') {
-            jsonError('El motivo del cambio es obligatorio para la auditoría', 400);
-        }
-
-        // validar suma exacta de ponderaciones
-        $sumaPesos = (int)($parametros['peso_experiencia'] ?? 0)
-            + (int)($parametros['peso_tecnologias'] ?? 0)
-            + (int)($parametros['peso_formacion'] ?? 0)
-            + (int)($parametros['peso_competencias'] ?? 0)
-            + (int)($parametros['peso_idiomas'] ?? 0);
-
-        if ($sumaPesos !== 100) {
-            jsonError("La suma de ponderaciones debe ser exactamente 100% (actual: {$sumaPesos}%)", 400);
-        }
-
-        $algunFormato = !empty($parametros['formato_pdf'])
-            || !empty($parametros['formato_docx'])
-            || !empty($parametros['formato_doc']);
-
-        if (!$algunFormato) {
-            jsonError('Debe mantener al menos un formato de CV habilitado', 400);
-        }
-
-        $clavesPermitidas = [
-            'umbral_matching',
-            'peso_experiencia',
-            'peso_tecnologias',
-            'peso_formacion',
-            'peso_competencias',
-            'peso_idiomas',
-            'analisis_semantico',
-            'formato_pdf',
-            'formato_docx',
-            'formato_doc',
-            'max_file_size_mb',
-            'ocr_parser_cv',
-            'limite_ofertas_empresa',
-            'dias_expiracion_oferta',
-            'session_timeout_min',
-            'max_intentos_login',
-            'registrar_alertas_seguridad'
+        $motivo = authText($input, 'motivo', 2000);
+        $actor = $session['usuario'];
+        $pesos = ['peso_experiencia', 'peso_tecnologias', 'peso_formacion', 'peso_competencias', 'peso_idiomas'];
+        $rangos = array_fill_keys($pesos, [0, 100]) + [
+            'umbral_matching' => [0, 100], 'formato_pdf' => [0, 1], 'max_file_size_mb' => [2, 50],
+            'limite_ofertas_empresa' => [1, 100], 'dias_expiracion_oferta' => [7, 120],
+            'session_timeout_min' => [15, 480], 'max_intentos_login' => [3, 10],
         ];
-
-        // leer valores actuales para resumen de cambios
-        $actuales = [];
-        foreach ($pdo->query("SELECT clave, valor FROM parametro_sistema")->fetchAll() as $r) {
-            $actuales[$r['clave']] = $r['valor'];
+        if (!$parametros) {
+            jsonError('Indica los parámetros a actualizar.', 400);
         }
-
+        foreach ($parametros as $clave => &$valor) {
+            if (!isset($rangos[$clave])) {
+                jsonError('Parámetro no disponible.', 422);
+            }
+            if ($clave === 'formato_pdf' && is_bool($valor)) {
+                $valor = (int) $valor;
+            }
+            [$minimo, $maximo] = $rangos[$clave];
+            if ((!is_int($valor) && !is_string($valor)) || filter_var($valor, FILTER_VALIDATE_INT,
+                ['options' => ['min_range' => $minimo, 'max_range' => $maximo]]) === false) {
+                jsonError('Valor fuera de rango para ' . $clave . '.', 422);
+            }
+            $valor = (string) (int) $valor;
+        }
+        unset($valor);
         $pdo->beginTransaction();
+        $actuales = $pdo->query('SELECT clave, valor FROM parametro_sistema ORDER BY clave FOR UPDATE')->fetchAll(PDO::FETCH_KEY_PAIR);
+        if (array_intersect(array_keys($parametros), $pesos)
+            && array_sum(array_intersect_key($parametros + $actuales, array_flip($pesos))) !== 100) {
+            jsonError('La suma de ponderaciones debe ser exactamente 100%.', 422);
+        }
 
         $upsert = $pdo->prepare("
             INSERT INTO parametro_sistema (clave, valor, updated_at, updated_by)
-            VALUES (:clave, :valor, CURRENT_TIMESTAMP, :by)
+            VALUES (:clave, :valor, UTC_TIMESTAMP(), :by)
             ON DUPLICATE KEY UPDATE
                 valor = VALUES(valor),
-                updated_at = CURRENT_TIMESTAMP,
+                updated_at = UTC_TIMESTAMP(),
                 updated_by = VALUES(updated_by)
         ");
 
+        $historial = $pdo->prepare('INSERT INTO parametro_historial
+            (clave, valor_anterior, valor_nuevo, motivo, id_usuario_actor, fecha_cambio)
+            VALUES (?, ?, ?, ?, ?, UTC_TIMESTAMP())');
         $cambios = [];
-        foreach ($clavesPermitidas as $clave) {
-            if (!array_key_exists($clave, $parametros)) {
+        foreach ($parametros as $clave => $valor) {
+            $anterior = $actuales[$clave] ?? null;
+            if ($anterior === $valor) {
                 continue;
             }
-            $valorStr = is_bool($parametros[$clave])
-                ? ($parametros[$clave] ? '1' : '0')
-                : trim((string)$parametros[$clave]);
-
-            $upsert->execute([
-                ':clave' => $clave,
-                ':valor' => $valorStr,
-                ':by'    => $actorEmail
-            ]);
-
-            if (!isset($actuales[$clave]) || $actuales[$clave] !== $valorStr) {
-                $anterior = $actuales[$clave] ?? '-';
-                $cambios[] = "{$clave}: {$anterior} -> {$valorStr}";
-            }
+            $upsert->execute(['clave' => $clave, 'valor' => $valor, 'by' => $actor['email']]);
+            $historial->execute([$clave, $anterior, $valor, $motivo, $actor['id_usuario']]);
+            $cambios[] = $clave;
         }
-
-        $resumenCambios = count($cambios) > 0 ? implode('; ', array_slice($cambios, 0, 5)) : 'Confirmación sin variación numérica';
-        $detalleAuditoria = "Motivo: {$motivo} | Cambios: {$resumenCambios}";
-
-        registrarAuditoria($pdo, 'parametro', 'Parámetros Aplicados', $actorNombre, 'parametro_sistema', $detalleAuditoria, 'OK', $session['usuario']['id_usuario']);
+        if (array_intersect($cambios, [...$pesos, 'umbral_matching'])) {
+            $pdo->exec('UPDATE coincidencia SET requiere_recalculo = 1');
+        }
+        $resumenCambios = implode(', ', $cambios);
+        if ($cambios) {
+            registrarAuditoria($pdo, 'parametro', 'Parámetros aplicados', $actor['nombre_completo'] ?? $actor['email'],
+                'parametro_sistema', $motivo . ' | Campos: ' . $resumenCambios, 'OK', $actor['id_usuario']);
+        }
 
         $pdo->commit();
 
@@ -146,9 +117,10 @@ try {
 
     jsonError('Método HTTP no soportado', 405);
 
-} catch (PDOException $e) {
+} catch (Throwable $e) {
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();
     }
-    jsonError('Error al guardar parámetros del sistema', 500, ['internal' => $e->getMessage()]);
+    error_log('Administración: ' . $e->getMessage());
+    jsonError('Error al guardar parámetros del sistema', 500);
 }

@@ -98,11 +98,10 @@ const ApiClient = window.ApiClient = {
     return this.request(`admin/empresas.php${qs}`);
   },
 
-  async updateEstadoEmpresa(idEmpresa, estadoVerificacion, motivo = '') {
+  async updateEstadoEmpresa(idEmpresa, campos) {
     return this.request('admin/empresas.php', 'PATCH', {
       id_empresa: idEmpresa,
-      estado_verificacion: estadoVerificacion,
-      motivo
+      ...campos
     });
   },
 

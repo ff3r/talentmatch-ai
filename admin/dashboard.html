@@ -21,7 +21,6 @@
 <body class="tm-admin-page">
   <div class="tm-dashboard-layout">
 
-    <!-- SIDEBAR DE ADMINISTRACIÓN -->
     <aside class="tm-sidebar" id="tmSidebar">
       <div class="tm-sidebar__header">
         <a href="dashboard.html" style="display: flex; align-items: center; text-decoration: none;">
@@ -57,7 +56,6 @@
       </nav>
     </aside>
 
-    <!-- NAVBAR SUPERIOR -->
     <header class="tm-navbar">
       <div class="tm-navbar__left">
         <button class="tm-navbar__toggle" id="sidebarToggle" aria-label="Alternar barra lateral">
@@ -69,13 +67,11 @@
       </div>
 
       <div class="tm-navbar__right">
-        <!-- indicador de estado -->
         <div class="tm-health-indicator" style="margin-right: var(--space-2); display: flex; align-items: center; gap: 6px;">
           <span class="tm-health-dot"></span>
           <span style="font-size: var(--text-caption); font-weight: 700; color: #2E7D32;">Sistema en línea</span>
         </div>
 
-        <!-- Dropdown Usuario Administrador -->
         <div class="tm-dropdown">
           <button class="tm-dropdown__toggle" id="profileDropdownBtn">
             <span class="tm-avatar tm-avatar--sm">AD</span>
@@ -84,7 +80,7 @@
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </button>
-          
+
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
               <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900); margin: 0 0 2px 0;">Administrador del Sistema</p>
@@ -116,11 +112,9 @@
       </div>
     </header>
 
-    <!-- CONTENIDO PRINCIPAL -->
     <main class="tm-main tm-page-content">
       <div class="tm-admin-dashboard" style="max-width: 1300px; margin: 0 auto;">
 
-        <!-- HERO HEADER CON SELECTOR DE PERÍODO -->
         <div class="tm-admin-hero">
           <div>
             <h2 class="tm-admin-hero__title">Panel de Control Global</h2>
@@ -139,7 +133,6 @@
           </div>
         </div>
 
-        <!-- KPI CARDS: MÉTRICAS GLOBALES -->
         <section class="tm-kpi-grid">
           <div class="tm-kpi-card">
             <div>
@@ -155,7 +148,7 @@
               <p class="tm-kpi-card__label">Empresas Registradas</p>
             </div>
             <div class="tm-kpi-card__footer">
-              <span id="kpiSubEmpresas">1 verificada • 1 suspendida</span>
+              <span id="kpiSubEmpresas">—</span>
               <a href="usuarios.html" style="color: var(--color-primary-700); font-weight: 700; text-decoration: none;">Revisar</a>
             </div>
           </div>
@@ -174,7 +167,7 @@
               <p class="tm-kpi-card__label">Cuentas Activas en Plataforma</p>
             </div>
             <div class="tm-kpi-card__footer">
-              <span id="kpiSubActivos" style="color: var(--color-neutral-600);">2 suspendidas • 7 totales</span>
+              <span id="kpiSubActivos" style="color: var(--color-neutral-600);">—</span>
               <a href="usuarios.html#soporte" style="color: var(--color-primary-700); font-weight: 700; text-decoration: none;">Soporte</a>
             </div>
           </div>
@@ -218,9 +211,7 @@
           </div>
         </section>
 
-        <!-- estado operativo y distribucion -->
         <section class="tm-admin-grid-2col">
-          <!-- resumen operativo desde mysql -->
           <div class="tm-chart-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5);">
             <div>
               <h3 class="tm-chart-card__title">Estado Operativo de Módulos</h3>
@@ -266,7 +257,6 @@
             </div>
           </div>
 
-          <!-- Distribución del Ecosistema & Monitor de Salud -->
           <div class="tm-chart-card">
             <h3 class="tm-chart-card__title">Distribución del Ecosistema</h3>
             <p class="tm-chart-card__subtitle" id="ecoSubtitle">Desglose de cuentas registradas por tipo de perfil</p>
@@ -321,7 +311,7 @@
                 </span>
               </div>
               <div class="tm-health-row">
-                <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Match Promedio IA</span>
+                <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Afinidad promedio vigente</span>
                 <span id="healthMatchAvg" style="font-size: var(--text-caption); font-weight: 700; color: var(--color-neutral-800);">95.0%</span>
               </div>
               <div class="tm-health-row">
@@ -332,7 +322,6 @@
           </div>
         </section>
 
-        <!-- actividad y auditoria del sistema -->
         <section class="tm-feed-card">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4);">
             <div>
@@ -374,7 +363,6 @@
 
   </div>
 
-  <!-- modal de inspeccion de evento -->
   <div class="tm-modal" id="modalInspeccion" role="dialog" aria-modal="true">
     <div class="tm-modal__overlay" onclick="cerrarModalInspeccion()"></div>
     <div class="tm-modal__dialog" style="max-width: 540px;">
@@ -422,7 +410,6 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFICACIONES -->
   <div id="tmToast" style="position: fixed; bottom: 24px; right: 24px; background: var(--color-neutral-900); color: var(--color-white); padding: 12px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); font-size: var(--text-body-sm); display: flex; align-items: center; gap: 10px; z-index: 1000; transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
     <span id="toastIcon">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -552,7 +539,7 @@
 
         document.getElementById('kpiValEmpresas').textContent = kpis.empresas_total;
         document.getElementById('kpiBadgeEmpresas').textContent = `${kpis.empresas_pendientes} pendiente${kpis.empresas_pendientes === 1 ? '' : 's'} RUC`;
-        document.getElementById('kpiSubEmpresas').textContent = `${kpis.empresas_verificadas} verificadas • ${kpis.empresas_suspendidas} suspendidas`;
+        document.getElementById('kpiSubEmpresas').textContent = `${kpis.empresas_verificadas} verificadas • ${kpis.empresas_pendientes} pendientes • ${kpis.empresas_suspendidas} suspendidas`;
 
         document.getElementById('kpiValActivos').textContent = kpis.usuarios_activos;
         document.getElementById('kpiSubActivos').textContent = `${kpis.usuarios_suspendidos} suspendidas • ${kpis.usuarios_total} totales`;

@@ -6,7 +6,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../helpers/response.php';
 require_once __DIR__ . '/../helpers/audit.php';
 
-require_once __DIR__ . '/../helpers/csrf.php';
+require_once __DIR__ . '/../helpers/auth-input.php';
 
 $session = requireRole(['administrador']);
 requireCsrf();
@@ -17,7 +17,7 @@ try {
     $pdo = Database::getConnection();
 
     if ($method === 'GET') {
-        $q = trim($_GET['q'] ?? '');
+        $q = authText($_GET, 'q', 150, false);
         $soloSuspendidas = isset($_GET['solo_suspendidas']) && $_GET['solo_suspendidas'] === '1';
 
         if ($q === '' && !$soloSuspendidas) {
@@ -72,20 +72,24 @@ try {
     if ($method === 'PATCH') {
         $input = getJsonInput();
         $idUsuario = (int)($input['id_usuario'] ?? 0);
-        $nuevoEstado = trim($input['estado'] ?? '');
-        $motivo = trim($input['motivo'] ?? '');
+        $nuevoEstado = authText($input, 'estado', 20);
+        $motivo = authText($input, 'motivo', 1000, false);
         $actorNombre = $session['usuario']['nombre_completo'] ?? $session['usuario']['email'];
 
         if ($idUsuario <= 0 || !in_array($nuevoEstado, ['activo', 'inactivo'], true)) {
             jsonError('Parámetros inválidos para actualizar la cuenta', 400);
         }
 
+        $pdo->beginTransaction();
+        $lock = $pdo->prepare('SELECT id_empresa FROM empresa WHERE id_usuario = ? FOR UPDATE');
+        $lock->execute([$idUsuario]);
+
         $stmt = $pdo->prepare("
             SELECT u.id_usuario, u.email, u.nombre_completo, u.estado, r.nombre AS rol_nombre
             FROM usuario u
             INNER JOIN rol r ON u.id_rol = r.id_rol
             WHERE u.id_usuario = :id
-            LIMIT 1
+            LIMIT 1 FOR UPDATE
         ");
         $stmt->execute([':id' => $idUsuario]);
         $user = $stmt->fetch();
@@ -106,15 +110,13 @@ try {
             }
         }
 
-        $pdo->beginTransaction();
-
         $upd = $pdo->prepare("UPDATE usuario SET estado = :estado WHERE id_usuario = :id");
         $upd->execute([':estado' => $nuevoEstado, ':id' => $idUsuario]);
 
-        // si la cuenta es empresa, sincronizar estado de verificacion si se suspende o reactiva
+        // sincronizar el acceso de la empresa con el de su cuenta
         if (strtolower($user['rol_nombre']) === 'empresa') {
-            $estadoEmp = $nuevoEstado === 'inactivo' ? 'suspendida' : 'verificada';
-            $updEmp = $pdo->prepare("UPDATE empresa SET estado_verificacion = :est WHERE id_usuario = :id");
+            $estadoEmp = (int) ($nuevoEstado === 'inactivo');
+            $updEmp = $pdo->prepare("UPDATE empresa SET suspendida = :est WHERE id_usuario = :id");
             $updEmp->execute([':est' => $estadoEmp, ':id' => $idUsuario]);
         }
 
@@ -135,9 +137,10 @@ try {
 
     jsonError('Método HTTP no soportado', 405);
 
-} catch (PDOException $e) {
+} catch (Throwable $e) {
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();
     }
-    jsonError('Error al gestionar cuentas', 500, ['internal' => $e->getMessage()]);
+    error_log('Administración: ' . $e->getMessage());
+    jsonError('Error al gestionar cuentas', 500);
 }

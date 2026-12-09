@@ -4,7 +4,7 @@
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../helpers/response.php';
 
-require_once __DIR__ . '/../helpers/csrf.php';
+require_once __DIR__ . '/../helpers/auth-input.php';
 
 requireRole(['administrador']);
 requireCsrf();
@@ -22,8 +22,8 @@ try {
             COUNT(*) AS total,
             SUM(CASE WHEN estado_verificacion = 'verificada' THEN 1 ELSE 0 END) AS verificadas,
             SUM(CASE WHEN estado_verificacion = 'pendiente' THEN 1 ELSE 0 END) AS pendientes,
-            SUM(CASE WHEN estado_verificacion = 'suspendida' THEN 1 ELSE 0 END) AS suspendidas
-        FROM empresa
+            SUM(CASE WHEN e.suspendida = 1 THEN 1 ELSE 0 END) AS suspendidas
+        FROM empresa AS e
     ")->fetch();
 
     // kpis de cuentas excluyendo administradores
@@ -68,7 +68,7 @@ try {
     ")->fetch();
 
     $postTotal = (int)$pdo->query("SELECT COUNT(*) FROM postulacion")->fetchColumn();
-    $matchAvg = $pdo->query("SELECT ROUND(AVG(puntaje_matching), 1) FROM evaluacion_ia")->fetchColumn();
+    $matchAvg = $pdo->query("SELECT ROUND(AVG(puntaje_matching), 1) FROM coincidencia AS c INNER JOIN evaluacion_ia AS v ON v.id_evaluacion_ia = c.id_evaluacion_vigente")->fetchColumn();
 
     // terminos de catalogo pendientes de curacion
     $catPendientes = (int)$pdo->query("SELECT COUNT(*) FROM catalogo_item WHERE estado = 'pendiente_revision'")->fetchColumn();
@@ -77,7 +77,7 @@ try {
     $loginFallidos = (int)$pdo->query("SELECT COUNT(*) FROM auditoria_evento WHERE categoria = 'seguridad' AND resultado = 'DENEGADO'")->fetchColumn();
 
     // eventos recientes de auditoria
-    $categoria = trim($_GET['categoria'] ?? '');
+    $categoria = authText($_GET, 'categoria', 30, false);
     if ($categoria !== '' && $categoria !== 'all') {
         $evStmt = $pdo->prepare("
             SELECT id_evento, categoria, accion, actor_nombre, entidad_objetivo, detalle, ip_origen, resultado, created_at
@@ -118,6 +118,7 @@ try {
         'eventos'      => $eventos
     ], 'Resumen administrativo obtenido');
 
-} catch (PDOException $e) {
-    jsonError('Error al consultar métricas administrativas', 500, ['internal' => $e->getMessage()]);
+} catch (Throwable $e) {
+    error_log('Administración: ' . $e->getMessage());
+    jsonError('Error al consultar métricas administrativas', 500);
 }

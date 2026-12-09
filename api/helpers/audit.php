@@ -47,7 +47,7 @@ function registrarAuditoria(
             ':resultado'    => $resultado
         ]);
     } catch (Throwable $e) {
-        if ($categoria === 'seguridad') {
+        if ($categoria === 'seguridad' || $pdo->inTransaction()) {
             throw $e;
         }
         error_log('Auditoría: ' . $e->getMessage());

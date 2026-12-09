@@ -45,7 +45,7 @@ function contextoMatching(PDO $pdo, int $oferta): array
     $claves = array_map(fn ($key) => 'peso_' . $key, array_keys(DIMENSIONES_MATCHING));
     $claves[] = 'umbral_matching';
     $parametros = postulanteQuery($pdo, 'SELECT clave, valor FROM parametro_sistema
-        WHERE clave IN (?, ?, ?, ?, ?, ?)', $claves)->fetchAll(PDO::FETCH_KEY_PAIR);
+        WHERE clave IN (?, ?, ?, ?, ?, ?) LOCK IN SHARE MODE', $claves)->fetchAll(PDO::FETCH_KEY_PAIR);
     foreach ($claves as $clave) {
         if (!is_numeric($parametros[$clave] ?? null) || $parametros[$clave] < 0 || $parametros[$clave] > 100) {
             throw new RuntimeException('Configuración de matching inválida.');
