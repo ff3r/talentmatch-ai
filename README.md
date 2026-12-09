@@ -1,191 +1,107 @@
-# TalentMatch AI
+# TalentMatch AI · Semana 11
 
-> **Plataforma inteligente de reclutamiento y selección de talento impulsada por Inteligencia Artificial.**  
-> Arquitectura web distribuida con frontend responsivo (Vanilla HTML5/CSS3/ES6+), API backend ligera en PHP con PDO y persistencia relacional en MySQL normalizada en Tercera Forma Normal (3FN).
+Portal de reclutamiento y selección. La empresa publica ofertas y asigna reclutadores. El postulante registra su perfil, carga su CV y sigue sus postulaciones. El reclutador compara perfiles con los requisitos de la oferta, gestiona etapas y agenda entrevistas. Administración supervisa empresas, cuentas, catálogos, parámetros y auditoría.
 
----
+## Arquitectura
 
-## 1. Arquitectura Técnica del Proyecto
+| Capa | Implementación |
+| --- | --- |
+| Cliente | HTML, CSS y JavaScript. Las vistas consumen la API por HTTP/JSON con el cliente de `js/services/api-client.js` y envían CV mediante `FormData`. |
+| Servidor | PHP nativo en `api/`, con endpoints por rol, validación y transacciones para cambios relacionados. |
+| Persistencia | MySQL o MariaDB con PDO, consultas preparadas nativas, claves foráneas y fechas de negocio en UTC. El esquema y la semilla se encuentran en `database/`. |
+| Archivos | `storage/cv/` conserva las versiones del PDF. Apache deniega el acceso directo y el endpoint de descarga comprueba la autorización. Cada postulación conserva la versión del CV con la que se envió. |
 
-El sistema está estructurado bajo una arquitectura de tres capas limpiamente desacopladas:
+El motor `reglas-ponderadas-v1` compara experiencia, formación, tecnologías, competencias e idiomas. Lee ponderaciones y umbral desde la BD, redistribuye el peso de los criterios aplicables y limita la clasificación cuando faltan requisitos obligatorios. Se ejecuta al postular y por solicitud del reclutador. Cada versión tiene un desglose y la coincidencia apunta a la evaluación vigente. Las decisiones de contratación y descarte corresponden al equipo de selección.
 
-1. **Capa de Presentación (Frontend):**
-   * HTML5 semántico y CSS modular con diseño responsive.
-   * Vanilla JavaScript (ES6+) con cliente HTTP asíncrono (`js/services/api-client.js`).
-   * Envío real de notificaciones e invitaciones por correo mediante EmailJS.
-   * **Modo Híbrido Resiliente:** Si el backend MySQL está activo, opera con persistencia real; si se ejecuta en entornos estáticos (GitHub Pages), activa automáticamente un fallback local sin interrumpir la navegación.
+La autenticación usa bcrypt y sesiones PHP con cookie HttpOnly y SameSite. Las mutaciones autenticadas requieren `X-CSRF-Token`. El servidor valida rol, pertenencia y asignación. El cliente inserta datos con `textContent` o con escape de HTML. La carga de CV verifica extensión, MIME real, firma PDF y el tamaño permitido.
 
-2. **Capa de Servicios y Negocio (API Backend):**
-   * PHP 8.0+ con arquitectura RESTful en la carpeta `/api/`.
-   * Conector centralizado PDO (`Database.php`) bajo el patrón de diseño creacional **Singleton**.
-   * Sentencias preparadas nativas (`PDO::ATTR_EMULATE_PREPARES => false`) con protección contra Inyección SQL (OWASP).
-   * Hashing criptográfico irreversible de contraseñas mediante algoritmo **bcrypt** con sal aleatoria (`password_hash` / `password_verify`).
-   * Transacciones atómicas (`beginTransaction` / `commit`) para la publicación de convocatorias y sus requisitos.
-
-3. **Capa de Persistencia (Base de Datos):**
-   * Motor: **MySQL 8.0+** / **MariaDB 10.4+** (InnoDB, UTF-8 Multilingüe `utf8mb4`).
-   * Esquema v2 con **27 tablas**.
-   * Claves primarias numéricas subrogadas, claves foráneas con restricciones referenciales y claves alternas únicas.
-
----
-
-## 2. Requisitos del Sistema
-
-* **PHP:** Versión 8.0 o superior (con extensión `pdo_mysql` habilitada).
-* **Base de Datos:** MySQL 8.0+ o MariaDB 10.4+ (ej. XAMPP, WampServer, Docker o servicio local).
-* **Gestor de BD (Opcional):** DataGrip, MySQL Workbench, DBeaver o phpMyAdmin.
-* **Navegador Web:** Google Chrome, Microsoft Edge, Mozilla Firefox o Safari actualizado.
-
----
-
-## 3. Instrucciones de Despliegue y Pruebas Locales
-
-Siga los siguientes pasos para levantar y evaluar el proyecto con base de datos real:
-
-### Paso 1: Clonar el Repositorio
-```bash
-git clone https://github.com/ff3r/talentmatch-ai.git
-cd talentmatch-ai
+```mermaid
+sequenceDiagram
+    participant P as Postulante
+    participant A as API PHP
+    participant D as MySQL
+    participant R as Reclutador
+    P->>A: Envía postulación con sesión y CSRF
+    A->>D: Guarda postulación, historial, CV y evaluación
+    D-->>A: Confirma transacción
+    A-->>P: HTTP 201
+    R->>A: Consulta oferta asignada y agenda entrevista
+    A->>D: Valida asignación y registra entrevista
+    P->>A: Consulta seguimiento
+    A-->>P: Etapas, entrevista y mensajes
 ```
 
-### Paso 2: Crear e Importar la Base de Datos
-1. Inicie el servicio de MySQL en su entorno local (puerto 3306).
-2. Abra su cliente SQL de preferencia (DataGrip, Workbench o phpMyAdmin).
-3. Ejecute los scripts en el siguiente orden estricto:
-   - **1° Creación de estructura (DDL):**
-     ```text
-     database/schema_v2.sql
-     ```
-     Crea la base de datos `talentmatch_db` y sus 27 tablas.
-   - **2° Inserción de datos iniciales (DML):**
-     ```text
-     database/datos_semilla_v2.sql
-     ```
-     Inserta los roles, usuarios con hashes seguros `bcrypt`, empresa, reclutadores, postulante, ofertas, requisitos, postulación y evaluación IA.
+## Puesta en marcha local
 
-### Paso 3: Configurar la conexión
+1. Instala PHP 8.1 o superior con `pdo_mysql`, `mbstring` y `fileinfo`, Apache 2.4 con PHP, y MariaDB 10.4+ o MySQL 8.0+. En XAMPP, inicia Apache y MySQL.
+2. Para inicializar una base desechable de desarrollo, importa primero `database/schema_v2.sql` y luego `database/datos_semilla_v2.sql`. El primer script elimina y recrea `talentmatch_db`.
+3. Ajusta `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASS` mediante variables de entorno o un `.env` local. El conector prioriza el entorno. Habilita las reglas de `.htaccess` de Apache y permite a PHP escribir en `storage/cv/`.
+4. Sirve el repositorio por Apache, por ejemplo desde `htdocs/talentmatch-ai`, y abre `http://localhost/talentmatch-ai/`.
 
-Copie `.env.example` como `.env` en la raíz del proyecto y ajuste `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASS` según su instalación. Las variables del entorno del servidor tienen prioridad sobre el archivo local.
+| Cuenta semilla | Correo | Contraseña de prueba |
+| --- | --- | --- |
+| Empresa | `empresa@talentmatch.com` | `Empresa2026*` |
+| Reclutador | `reclutador@talentmatch.com` | `Reclutador2026*` |
+| Postulante | `postulante@talentmatch.com` | `Postulante2026*` |
+| Administrador | `admin@talentmatch.com` | `Admin2026*` |
 
-### Paso 4: Iniciar Apache desde XAMPP
+Los registros de CV semilla carecen de archivo PDF. Carga un PDF desde el perfil para probar descargas o nuevas postulaciones.
 
-Sirva el proyecto desde Apache con `AllowOverride All` en el directorio del sitio para que se aplique el bloqueo de `.env`. Para usar los enlaces siguientes, coloque la carpeta `talentmatch-ai` dentro de `htdocs`.
+## Endpoints de Semana 11
 
-### Paso 5: Abrir la Aplicación
-Abra su navegador web e ingrese a:
-* [Página principal](http://localhost/talentmatch-ai/index.html)
-* [Diagnóstico de conexión para administradores](http://localhost/talentmatch-ai/api/db.php)
-* [Inicio de sesión](http://localhost/talentmatch-ai/auth/login.html)
+Cada grupo es relativo a `api/`. Los nombres de esta tabla llevan extensión `.php`.
 
----
+| Grupo | Endpoints |
+| --- | --- |
+| Públicos | `public/stats` GET, `db` GET |
+| Autenticación | `auth/login` POST, `auth/me` GET, `auth/logout` POST, `auth/registro-empresa` POST, `auth/registro-postulante` POST, `auth/activar-cuenta` POST |
+| Empresa | `empresa/dashboard` GET, `empresa/perfil` GET/PUT, `empresa/ofertas` GET/POST/PUT/PATCH, `empresa/reclutadores` GET/POST/PUT/PATCH |
+| Postulante | `postulante/dashboard` GET, `postulante/perfil` GET/POST/PUT/DELETE, `postulante/cv` GET/POST, `postulante/ofertas` GET, `postulante/favoritas` GET/POST/DELETE, `postulante/postulaciones` GET/POST/PATCH |
+| Reclutador | `reclutador/dashboard` GET, `reclutador/ofertas` GET, `reclutador/candidatos` GET, `reclutador/postulaciones` GET/PATCH, `reclutador/entrevistas` GET/POST/PATCH, `reclutador/mensajes` GET/POST, `reclutador/matching` GET/POST |
+| Administrador | `admin/dashboard` GET, `admin/empresas` GET/PATCH, `admin/cuentas` GET/PATCH, `admin/catalogos` GET/POST/PUT/PATCH/DELETE, `admin/parametros` GET/PUT/POST |
+| Compartidos | `catalogos/activos` GET, `cv/descargar` GET |
 
-## 4. Credenciales de Prueba (Cuentas Semilla)
+## Matriz de permisos
 
-El script `database/datos_semilla_v2.sql` incluye las siguientes cuentas de prueba con hash `bcrypt`:
+| Acción | Empresa | Reclutador | Postulante | Administrador |
+| --- | --- | --- | --- | --- |
+| Crear, publicar o editar ofertas | Propias. Publicación con empresa verificada | — | — | — |
+| Asignar e invitar reclutadores | Equipo propio | Activar invitación propia | — | — |
+| Gestionar perfil, CV y favoritos | Perfil de empresa | — | Propios | — |
+| Explorar ofertas y postular | — | Consultar ofertas asignadas | Explorar ofertas activas y vigentes, enviar y retirar postulaciones propias | — |
+| Comparar perfiles, calcular ranking y gestionar etapas | Consultar postulaciones de ofertas propias | Ofertas de su empresa asignadas a su cuenta | Ver seguimiento de sus postulaciones | — |
+| Descargar CV | CV asociado a una postulación en oferta propia | CV asociado a una postulación en oferta asignada | Versiones propias | — |
+| Entrevistas y mensajes | — | Gestionar en postulaciones de ofertas asignadas | Consultar los propios | — |
+| Verificación, soporte, catálogos, parámetros y auditoría | — | — | — | Gestionar empresas y cuentas de negocio. Roles y cuentas administrativas quedan fuera de soporte |
 
-| Perfil / Rol | Correo Electrónico | Contraseña | Panel Destino | Estado |
-| :--- | :--- | :--- | :--- | :--- |
-| **Empresa** | `empresa@talentmatch.com` | `Empresa2026*` | `empresa/dashboard.html` | Activo |
-| **Reclutador** | `reclutador@talentmatch.com` | `Reclutador2026*` | `reclutador/dashboard.html` | Activo |
-| **Postulante** | `postulante@talentmatch.com` | `Postulante2026*` | `postulante/dashboard.html` | Activo |
-| **Administrador** | `admin@talentmatch.com` | `Admin2026*` | `admin/dashboard.html` | Activo |
-| **Reclutador Invitado** | `maria.invitada@techcorp.com` | *(Por activar vía token)* | `auth/activar-cuenta.html` | Pendiente |
+## Matriz de trazabilidad para el Informe 4.1
 
----
+Los identificadores de la última columna coinciden con la salida de la suite. La numeración RF y RNF identifica esta matriz y puede vincularse con el catálogo de requisitos del informe.
 
-## 5. Endpoints de la API Backend (`/api/`)
+| RF/RNF | Caso de uso | Módulo | Tablas v2 | Caso de prueba |
+| --- | --- | --- | --- | --- |
+| RF-01 | Iniciar sesión por rol | Auth | usuario, rol, auditoria_evento | RF-01, RF-12 |
+| RF-02 | Crear y publicar convocatoria | Empresa | oferta_laboral, requisito_oferta, oferta_reclutador | RF-02 |
+| RF-03 | Actualizar perfil y consultar métricas | Postulante | usuario, postulante, experiencia, formacion, postulante_competencia, curriculum | RF-03 |
+| RF-04 | Guardar favorita y versionar CV | Postulante | oferta_guardada, curriculum | RF-04, RF-05 |
+| RF-05 | Postular, seguir y retirar postulación | Postulante | postulacion, historial_postulacion, curriculum | RF-05, RF-08, SEG-08 |
+| RF-06 | Evaluar y recalcular afinidad | Reclutador | parametro_sistema, coincidencia, evaluacion_ia, evaluacion_detalle | RF-05, RF-06, RF-11 |
+| RF-07 | Cambiar de etapa, agendar y enviar mensaje | Reclutador | postulacion, historial_postulacion, entrevista, mensaje_seleccion | RF-07, RF-08 |
+| RF-08 | Verificar y suspender empresas | Administración | empresa, usuario, auditoria_evento | RF-09 |
+| RF-09 | Aprobar y fusionar términos | Administración | catalogo_item, requisito_oferta, postulante_competencia | RF-10 |
+| RF-10 | Cambiar un parámetro con trazabilidad | Administración | parametro_sistema, parametro_historial, coincidencia, auditoria_evento | RF-11 |
+| RF-11 | Consultar indicadores de portada | Público | empresa, oferta_laboral, postulante, evaluacion_ia | RF-12 |
+| RNF-01 | Controlar sesión, rol y pertenencia | API | usuario, rol, oferta_reclutador | SEG-01, SEG-02, SEG-04 |
+| RNF-02 | Validar CSRF e invitaciones | API/Auth | usuario, auditoria_evento | SEG-03, SEG-10 |
+| RNF-03 | Tratar entradas como texto | Soporte y seguimiento | empresa, usuario, mensaje_seleccion | SEG-05, SEG-09 |
+| RNF-04 | Validar y proteger PDFs | CV | curriculum, postulacion, oferta_reclutador | SEG-06, SEG-07, RF-06 |
 
-La API RESTful responde en formato JSON estándar (`success`, `message`, `data`, `errors`):
+## Pruebas integrales CLI
 
-| Método | Endpoint | Descripción |
-| :--- | :--- | :--- |
-| `GET` | `/api/db.php` | Diagnóstico de salud y verificación de conexión a MySQL. |
-| `POST` | `/api/auth/login.php` | Autenticación real contra `usuario` con verificación `bcrypt`. |
-| `POST` | `/api/auth/activar-cuenta.php` | Registro de DNI, hash de contraseña y activación de cuenta. |
-| `GET` | `/api/auth/me.php` | Usuario, perfil y token CSRF de la sesión. |
-| `POST` | `/api/auth/logout.php` | Cierre de sesión y caducidad de la cookie. |
-| `POST` | `/api/auth/registro-empresa.php` | Alta de empresa pendiente de verificación. |
-| `POST` | `/api/auth/registro-postulante.php` | Alta de postulante con DNI. |
-| `GET` | `/api/empresa/reclutadores.php` | Listado de reclutadores de la empresa con ofertas asignadas. |
-| `POST` | `/api/empresa/reclutadores.php` | Registro de nuevo reclutador en estado pendiente y token temporal. |
-| `PATCH` | `/api/empresa/reclutadores.php` | Alternar estado del reclutador (activo / inactivo). |
-| `GET` | `/api/empresa/ofertas.php` | Listado de convocatorias laborales y conteo de postulaciones. |
-| `POST` | `/api/empresa/ofertas.php` | Publicación atómica de oferta y requisitos en transacción PDO. |
-| `GET` | `/api/reclutador/candidatos.php` | Consulta de postulantes con formación académica y experiencia. |
+Desde la raíz del repositorio:
 
----
-
-## 6. Estructura del Repositorio
-
-```text
-talentmatch-ai/
-├── index.html                      # Landing page principal del producto
-├── README.md                       # Documentación técnica y guía de despliegue
-├── database/
-│   ├── schema_v2.sql               # Creación de base de datos y 27 tablas
-│   └── datos_semilla_v2.sql        # Datos de prueba
-├── api/                            # Backend RESTful en PHP 8 / PDO
-│   ├── config/
-│   │   └── database.php            # Conector Singleton PDO con sentencias preparadas
-│   ├── helpers/
-│   │   └── response.php            # Respuestas JSON estándar y cabeceras CORS
-│   ├── db.php                      # Healthcheck y diagnóstico de base de datos
-│   ├── auth/
-│   │   ├── login.php               # Endpoint de inicio de sesión
-│   │   └── activar-cuenta.php      # Endpoint de activación de reclutadores
-│   ├── empresa/
-│   │   ├── reclutadores.php        # CRUD y ciclo de vida de reclutadores
-│   │   └── ofertas.php             # Publicación y listado de convocatorias
-│   └── reclutador/
-│       └── candidatos.php          # Consulta de candidatos desde la BD
-├── auth/                           # Pantallas de autenticación y activación
-│   ├── login.html
-│   ├── activar-cuenta.html
-│   ├── registro-empresa.html
-│   └── registro-postulante.html
-├── empresa/                        # Módulo corporativo
-│   ├── dashboard.html
-│   ├── ofertas.html
-│   ├── oferta-formulario.html
-│   ├── oferta-detalle.html
-│   ├── perfil.html
-│   ├── configuracion.html
-│   ├── reclutadores.html
-│   └── reclutador-detalle.html
-├── reclutador/                     # Módulo del equipo de atracción de talento
-│   ├── dashboard.html
-│   ├── ofertas.html
-│   ├── candidatos.html
-│   ├── matching.html
-│   └── candidato-detalle.html
-├── postulante/                     # Módulo del candidato
-│   ├── dashboard.html
-│   ├── perfil.html
-│   ├── ofertas-disponibles.html
-│   ├── oferta-detalle.html
-│   └── aplicaciones.html
-├── admin/                          # Módulo de administración global
-│   ├── dashboard.html
-│   ├── usuarios.html
-│   ├── catalogos.html
-│   └── parametros.html
-├── css/                            # Arquitectura de estilos CSS3 modular
-│   ├── variables.css
-│   ├── reset.css
-│   ├── layout.css
-│   ├── components.css
-│   ├── animations.css
-│   ├── responsive.css
-│   └── pages/
-└── js/                             # Lógica cliente y adaptadores
-    ├── auth.js
-    ├── auth/
-    └── services/
-        └── api-client.js           # Cliente HTTP asíncrono para la API PHP
+```powershell
+php tests/verify_integration.php
 ```
 
----
-
-## 7. Acceso desde el navegador
-
-Abra la aplicación desde Apache con PHP y la base v2 cargada. El acceso a los paneles requiere una cookie de sesión PHP. Los formularios envían JSON al servidor y las operaciones autenticadas de escritura incluyen el encabezado `X-CSRF-Token`.
+La suite requiere XAMPP para Windows, `curl` y `pdo_mysql` en PHP CLI y Node.js para comprobar el helper de escape utilizado en el seguimiento. Usa `C:/xampp` por defecto. Para otra instalación, configura `TM_XAMPP_ROOT`. Mantén iniciada la instancia local de MySQL o MariaDB con permisos de creación y eliminación de bases. La suite inicia su propio Apache en loopback, importa la semilla en una base con nombre aleatorio y elimina esa base y los archivos temporales al terminar. La salida incluye versiones, conteos iniciales, resultados, tiempos y un código de salida distinto de cero ante un fallo.
