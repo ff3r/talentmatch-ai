@@ -18,7 +18,7 @@
       if (label) label.textContent = name;
       if (avatar) avatar.textContent = name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
       if (menuName) menuName.textContent = name;
-      if (menuDetail && menuDetail.textContent.includes('@')) menuDetail.textContent = user.email;
+      if (menuDetail && (menuDetail.hasAttribute('data-session-email') || menuDetail.textContent.includes('@'))) menuDetail.textContent = user.email;
       root.hidden = false;
     } catch {
       location.replace('../auth/login.html?aviso=conexion');

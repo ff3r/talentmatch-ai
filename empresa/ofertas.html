@@ -84,15 +84,15 @@
       <div class="tm-navbar__right">
         <div class="tm-dropdown">
           <button class="tm-dropdown__toggle" id="profileDropdownBtn">
-            <span class="tm-avatar tm-avatar--sm">TC</span>
-            <span class="tm-navbar__username">TechCorp Internacional S.A.</span>
+            <span class="tm-avatar tm-avatar--sm"></span>
+            <span class="tm-navbar__username"></span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-neutral-500)"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
-              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);">TechCorp S.A.</p>
-              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);">empresa@talentmatch.com</p>
+              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);"></p>
+              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);" data-session-email></p>
             </div>
             <div style="padding: var(--space-2);">
               <a href="perfil.html" class="tm-dropdown__item">
@@ -116,18 +116,16 @@
     </header>
 
     <main class="tm-main tm-page-content">
+      <p id="empresaAviso" role="status" class="tm-text-body" hidden></p>
       <div class="tm-empresa-dashboard">
 
         <section class="tm-empresa-dashboard__section">
           <div class="tm-empresa-dashboard__section-header" style="flex-wrap: wrap; gap: var(--space-4);">
             <h2 class="tm-text-h2">Gestión de Ofertas</h2>
             <div style="display: flex; gap: var(--space-4); flex-wrap: wrap;">
-              <input type="text" class="tm-form__input" placeholder="Buscar oferta..." style="width: 250px;">
-              <select class="tm-form__input" style="width: 180px;">
+              <input type="text" class="tm-form__input" id="buscarOferta" aria-label="Buscar oferta" placeholder="Buscar oferta..." style="width: 250px;">
+              <select id="filtroOferta" aria-label="Estado de oferta" class="tm-form__input" style="width: 180px;">
                 <option value="">Todas las ofertas</option>
-                <option value="activas">Activas</option>
-                <option value="revision">En Revisión</option>
-                <option value="cerradas">Cerradas</option>
               </select>
               <button class="tm-btn tm-btn--primary" onclick="window.location.href='oferta-formulario.html'">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -139,131 +137,7 @@
             </div>
           </div>
           
-          <div class="tm-empresa-dashboard__ofertas" id="ofertasContainer">
-            <!-- Oferta 1 -->
-            <div class="tm-card tm-oferta-card">
-              <div class="tm-oferta-card__header">
-                <h3 class="tm-oferta-card__title">Desarrollador Full Stack Senior</h3>
-                <span class="tm-badge tm-badge--success">Activa</span>
-              </div>
-              <div class="tm-oferta-card__meta">
-                <span class="tm-oferta-card__area">Tecnología</span>
-                <span class="tm-oferta-card__modality">Remoto</span>
-                <span class="tm-oferta-card__location">Lima, Perú</span>
-              </div>
-              <div class="tm-oferta-card__stats">
-                <div class="tm-oferta-card__stat">
-                  <span class="tm-oferta-card__stat-value">15</span>
-                  <span class="tm-oferta-card__stat-label">Postulaciones</span>
-                </div>
-                <div class="tm-oferta-card__stat">
-                  <span class="tm-oferta-card__stat-value">8</span>
-                  <span class="tm-oferta-card__stat-label">En revisión</span>
-                </div>
-                <div class="tm-oferta-card__stat">
-                  <span class="tm-oferta-card__stat-value">3</span>
-                  <span class="tm-oferta-card__stat-label">Preseleccionados</span>
-                </div>
-              </div>
-              <div class="tm-oferta-card__footer">
-                <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Ver detalle</a>
-                <a href="oferta-formulario.html" class="tm-btn tm-btn--ghost tm-btn--sm">Editar</a>
-              </div>
-            </div>
-            
-            <!-- Oferta 2 -->
-            <div class="tm-card tm-oferta-card">
-              <div class="tm-oferta-card__header">
-                <h3 class="tm-oferta-card__title">Diseñador UX/UI</h3>
-                <span class="tm-badge tm-badge--success">Activa</span>
-              </div>
-              <div class="tm-oferta-card__meta">
-                <span class="tm-oferta-card__area">Diseño</span>
-                <span class="tm-oferta-card__modality">Híbrido</span>
-                <span class="tm-oferta-card__location">Bogotá, Colombia</span>
-              </div>
-              <div class="tm-oferta-card__stats">
-                <div class="tm-oferta-card__stat">
-                  <span class="tm-oferta-card__stat-value">12</span>
-                  <span class="tm-oferta-card__stat-label">Postulaciones</span>
-                </div>
-                <div class="tm-oferta-card__stat">
-                  <span class="tm-oferta-card__stat-value">5</span>
-                  <span class="tm-oferta-card__stat-label">En revisión</span>
-                </div>
-                <div class="tm-oferta-card__stat">
-                  <span class="tm-oferta-card__stat-value">2</span>
-                  <span class="tm-oferta-card__stat-label">Preseleccionados</span>
-                </div>
-              </div>
-              <div class="tm-oferta-card__footer">
-                <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Ver detalle</a>
-                <a href="oferta-formulario.html" class="tm-btn tm-btn--ghost tm-btn--sm">Editar</a>
-              </div>
-            </div>
-            
-            <!-- Oferta 3 -->
-            <div class="tm-card tm-oferta-card">
-              <div class="tm-oferta-card__header">
-                <h3 class="tm-oferta-card__title">Analista de Datos</h3>
-                <span class="tm-badge tm-badge--warning">En revisión</span>
-              </div>
-              <div class="tm-oferta-card__meta">
-                <span class="tm-oferta-card__area">Datos</span>
-                <span class="tm-oferta-card__modality">Presencial</span>
-                <span class="tm-oferta-card__location">Ciudad de México</span>
-              </div>
-              <div class="tm-oferta-card__stats">
-                <div class="tm-oferta-card__stat">
-                  <span class="tm-oferta-card__stat-value">0</span>
-                  <span class="tm-oferta-card__stat-label">Postulaciones</span>
-                </div>
-                <div class="tm-oferta-card__stat">
-                  <span class="tm-oferta-card__stat-value">0</span>
-                  <span class="tm-oferta-card__stat-label">En revisión</span>
-                </div>
-                <div class="tm-oferta-card__stat">
-                  <span class="tm-oferta-card__stat-value">0</span>
-                  <span class="tm-oferta-card__stat-label">Preseleccionados</span>
-                </div>
-              </div>
-              <div class="tm-oferta-card__footer">
-                <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Ver detalle</a>
-                <a href="oferta-formulario.html" class="tm-btn tm-btn--ghost tm-btn--sm">Editar</a>
-              </div>
-            </div>
-            
-            <!-- Oferta 4 -->
-            <div class="tm-card tm-oferta-card">
-              <div class="tm-oferta-card__header">
-                <h3 class="tm-oferta-card__title">Gerente de Marketing</h3>
-                <span class="tm-badge" style="background-color: var(--color-neutral-200); color: var(--color-neutral-700);">Cerrada</span>
-              </div>
-              <div class="tm-oferta-card__meta">
-                <span class="tm-oferta-card__area">Marketing</span>
-                <span class="tm-oferta-card__modality">Híbrido</span>
-                <span class="tm-oferta-card__location">Lima, Perú</span>
-              </div>
-              <div class="tm-oferta-card__stats">
-                <div class="tm-oferta-card__stat">
-                  <span class="tm-oferta-card__stat-value">45</span>
-                  <span class="tm-oferta-card__stat-label">Postulaciones</span>
-                </div>
-                <div class="tm-oferta-card__stat">
-                  <span class="tm-oferta-card__stat-value">12</span>
-                  <span class="tm-oferta-card__stat-label">Entrevistados</span>
-                </div>
-                <div class="tm-oferta-card__stat">
-                  <span class="tm-oferta-card__stat-value">1</span>
-                  <span class="tm-oferta-card__stat-label">Contratado</span>
-                </div>
-              </div>
-              <div class="tm-oferta-card__footer">
-                <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Ver Resultados</a>
-              </div>
-            </div>
-            
-          </div>
+          <div class="tm-empresa-dashboard__ofertas" id="ofertasContainer"></div>
         </section>
 
       </div>
@@ -271,89 +145,8 @@
 
   </div>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Toggle Sidebar
-      const toggleBtn = document.querySelector('.tm-navbar__toggle');
-      const layout = document.querySelector('.tm-dashboard-layout');
-      if (toggleBtn && layout) {
-        toggleBtn.addEventListener('click', () => {
-          layout.classList.toggle('tm-sidebar-collapsed');
-        });
-      }
+  <script src="../js/services/empresa.js" defer></script>
 
-      // Dropdown de perfil
-      const dropdownBtn = document.getElementById('profileDropdownBtn');
-      const dropdownMenu = document.getElementById('profileDropdownMenu');
-      if (dropdownBtn && dropdownMenu) {
-        dropdownBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          dropdownMenu.classList.toggle('is-active');
-        });
-        document.addEventListener('click', (e) => {
-          if (!dropdownMenu.contains(e.target)) {
-            dropdownMenu.classList.remove('is-active');
-          }
-        });
-      }
-
-      // Cargar ofertas reales desde MySQL mediante PDO
-      const cargarOfertasBD = async () => {
-        try {
-          if (typeof ApiClient !== 'undefined') {
-            const res = await ApiClient.getOfertas(1);
-            if (res && res.success && Array.isArray(res.data) && res.data.length > 0) {
-              const container = document.getElementById('ofertasContainer');
-              if (!container) return;
-
-              container.innerHTML = '';
-              res.data.forEach(of => {
-                const badgeClass = of.estado === 'activa' ? 'tm-badge--success' : (of.estado === 'pausada' ? 'tm-badge--warning' : 'tm-badge--neutral');
-                const badgeLabel = of.estado.charAt(0).toUpperCase() + of.estado.slice(1);
-
-                const card = document.createElement('div');
-                card.className = 'tm-card tm-oferta-card';
-                card.innerHTML = `
-                  <div class="tm-oferta-card__header">
-                    <h3 class="tm-oferta-card__title">${of.titulo_puesto}</h3>
-                    <span class="tm-badge ${badgeClass}">${badgeLabel}</span>
-                  </div>
-                  <div class="tm-oferta-card__meta">
-                    <span class="tm-oferta-card__area">${of.area_puesto || 'General'}</span>
-                    <span class="tm-oferta-card__modality">${of.modalidad}</span>
-                    <span class="tm-oferta-card__location">${of.ubicacion || 'Lima, Perú'}</span>
-                  </div>
-                  <div class="tm-oferta-card__stats">
-                    <div class="tm-oferta-card__stat">
-                      <span class="tm-oferta-card__stat-value">${of.total_postulantes || 0}</span>
-                      <span class="tm-oferta-card__stat-label">Postulaciones</span>
-                    </div>
-                    <div class="tm-oferta-card__stat">
-                      <span class="tm-oferta-card__stat-value">${of.anos_experiencia_minima || 0} años</span>
-                      <span class="tm-oferta-card__stat-label">Exp. mínima</span>
-                    </div>
-                    <div class="tm-oferta-card__stat">
-                      <span class="tm-oferta-card__stat-value" style="font-size: 11px; color: var(--color-neutral-600);">${of.codigo_oferta}</span>
-                      <span class="tm-oferta-card__stat-label">Código</span>
-                    </div>
-                  </div>
-                  <div class="tm-oferta-card__footer">
-                    <a href="oferta-detalle.html?id=${of.id_oferta_laboral}" class="tm-btn tm-btn--secondary tm-btn--sm">Ver detalle</a>
-                    <a href="oferta-formulario.html?id=${of.id_oferta_laboral}" class="tm-btn tm-btn--ghost tm-btn--sm">Editar</a>
-                  </div>
-                `;
-                container.appendChild(card);
-              });
-            }
-          }
-        } catch (err) {
-          console.warn('Backend offline, manteniendo ofertas locales:', err);
-        }
-      };
-
-      cargarOfertasBD();
-    });
-  </script>
 </body>
 
 </html>

@@ -84,15 +84,15 @@
       <div class="tm-navbar__right">
         <div class="tm-dropdown">
           <button class="tm-dropdown__toggle" id="profileDropdownBtn">
-            <span class="tm-avatar tm-avatar--sm">TC</span>
-            <span class="tm-navbar__username">TechCorp Internacional S.A.</span>
+            <span class="tm-avatar tm-avatar--sm"></span>
+            <span class="tm-navbar__username"></span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-neutral-500)"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
-              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);">TechCorp S.A.</p>
-              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);">empresa@talentmatch.com</p>
+              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);"></p>
+              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);" data-session-email></p>
             </div>
             <div style="padding: var(--space-2);">
               <a href="perfil.html" class="tm-dropdown__item">
@@ -116,10 +116,11 @@
     </header>
 
     <main class="tm-main tm-page-content">
+      <p id="empresaAviso" role="status" class="tm-text-body" hidden></p>
       <div class="tm-empresa-dashboard">
         
         <div class="tm-card" style="padding: var(--space-8); max-width: 900px; margin: 0 auto; width: 100%; border: 1px solid var(--color-neutral-300); box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
-          <form class="tm-modal__form" id="crearOfertaForm" style="padding: 0; overflow: visible;">
+          <form method="post" class="tm-modal__form" id="crearOfertaForm" style="padding: 0; overflow: visible;">
             
             <!-- Sección 1: Info General -->
             <div style="margin-bottom: var(--space-6);">
@@ -127,29 +128,20 @@
               <div class="tm-modal__grid">
                 <div class="tm-form__group">
                   <label for="puesto" class="tm-form__label">Nombre del puesto</label>
-                  <input type="text" id="puesto" name="puesto" class="tm-form__input" placeholder="Ej: Desarrollador Full Stack Senior" required>
+                  <input type="text" id="puesto" name="puesto" class="tm-form__input" placeholder="Ej: Desarrollador Full Stack Senior">
                 </div>
                 <div class="tm-form__group">
                   <label for="area" class="tm-form__label">Área</label>
-                  <select id="area" name="area" class="tm-form__input" required>
-                    <option value="">Seleccionar área</option>
-                    <option value="Desarrollo de Software">Desarrollo de Software</option>
-                    <option value="Datos e Inteligencia Artificial">Datos e Inteligencia Artificial</option>
-                    <option value="Diseño UX / UI">Diseño UX / UI</option>
-                    <option value="Marketing Digital">Marketing Digital</option>
-                    <option value="Finanzas y Contabilidad">Finanzas y Contabilidad</option>
-                    <option value="Recursos Humanos">Recursos Humanos</option>
-                    <option value="__otra__">Otra área (especificar)</option>
-                  </select>
+                  <select id="area" name="area" class="tm-form__input"><option value="">Seleccionar área</option></select>
                   <input type="text" id="otraAreaInput" class="tm-form__input" placeholder="Escribe el nombre de la nueva área..." style="display: none; margin-top: 8px;">
                 </div>
                 <div class="tm-form__group tm-form__group--full">
                   <label for="descripcion" class="tm-form__label">Descripción de la Oferta</label>
-                  <textarea id="descripcion" name="descripcion" class="tm-form__input" rows="4" placeholder="Describe brevemente el puesto, la empresa y el objetivo del rol..." required></textarea>
+                  <textarea id="descripcion" name="descripcion" class="tm-form__input" rows="4" placeholder="Describe brevemente el puesto, la empresa y el objetivo del rol..."></textarea>
                 </div>
                 <div class="tm-form__group tm-form__group--full">
                   <label for="funciones" class="tm-form__label">Funciones Principales</label>
-                  <textarea id="funciones" name="funciones" class="tm-form__input" rows="4" placeholder="Enumera las responsabilidades y tareas clave..." required></textarea>
+                  <textarea id="funciones" name="funciones" class="tm-form__input" rows="4" placeholder="Enumera las responsabilidades y tareas clave..."></textarea>
                 </div>
               </div>
             </div>
@@ -160,40 +152,27 @@
               <div class="tm-modal__grid">
                 <div class="tm-form__group">
                   <label for="formacion" class="tm-form__label">Nivel de Formación</label>
-                  <select id="formacion" name="formacion" class="tm-form__input" required>
-                    <option value="">Seleccionar formación</option>
-                    <option value="tecnico">Técnico</option>
-                    <option value="bachiller">Bachiller</option>
-                    <option value="licenciado">Licenciado</option>
-                    <option value="maestria">Maestría</option>
-                  </select>
+                  <select id="formacion" name="formacion" class="tm-form__input"><option value="">Seleccionar formación</option></select>
                 </div>
                 <div class="tm-form__group">
                   <label for="experiencia" class="tm-form__label">Años de Experiencia</label>
-                  <select id="experiencia" name="experiencia" class="tm-form__input" required>
-                    <option value="">Seleccionar experiencia</option>
-                    <option value="0-1">0 - 1 años</option>
-                    <option value="1-3">1 - 3 años</option>
-                    <option value="3-5">3 - 5 años</option>
-                    <option value="5-10">5 - 10 años</option>
-                    <option value="10+">Más de 10 años</option>
-                  </select>
+                  <input type="number" class="tm-form__input" id="experiencia" min="0" placeholder="Mínimo de años">
                 </div>
                 <div class="tm-form__group tm-form__group--full">
                   <label for="conocimientos" class="tm-form__label">Conocimientos Técnicos</label>
-                  <input type="text" id="conocimientos" name="conocimientos" class="tm-form__input" placeholder="Ej: React, Node.js, AWS, SQL...">
+                  <div id="conocimientos" data-requisitos="tecnologia"></div>
                 </div>
                 <div class="tm-form__group tm-form__group--full">
                   <label for="competencias" class="tm-form__label">Competencias Blandas (Soft Skills)</label>
-                  <input type="text" id="competencias" name="competencias" class="tm-form__input" placeholder="Ej: Liderazgo, Comunicación asertiva, Trabajo bajo presión...">
+                  <div id="competencias" data-requisitos="habilidad"></div>
                 </div>
                 <div class="tm-form__group">
                   <label for="idiomas" class="tm-form__label">Idiomas</label>
-                  <input type="text" id="idiomas" name="idiomas" class="tm-form__input" placeholder="Ej: Inglés Avanzado, Portugués Básico">
+                  <div id="idiomas" data-requisitos="idioma"></div>
                 </div>
                 <div class="tm-form__group">
                   <label for="certificaciones" class="tm-form__label">Certificaciones</label>
-                  <input type="text" id="certificaciones" name="certificaciones" class="tm-form__input" placeholder="Ej: Scrum Master, PMP, AWS Certified">
+                  <div id="certificaciones" data-requisitos="certificacion"></div>
                 </div>
               </div>
             </div>
@@ -204,28 +183,54 @@
               <div class="tm-modal__grid">
                 <div class="tm-form__group">
                   <label for="modalidad" class="tm-form__label">Modalidad</label>
-                  <select id="modalidad" name="modalidad" class="tm-form__input" required>
+                  <select id="modalidad" name="modalidad" class="tm-form__input">
                     <option value="">Seleccionar modalidad</option>
-                    <option value="presencial">Presencial</option>
-                    <option value="remoto">100% Remoto</option>
-                    <option value="hibrido">Híbrido</option>
+                    <option value="Presencial">Presencial</option>
+                    <option value="Remoto">100% Remoto</option>
+                    <option value="Hibrido">Híbrido</option>
                   </select>
                 </div>
                 <div class="tm-form__group">
                   <label for="ubicacion" class="tm-form__label">Ubicación</label>
-                  <input type="text" id="ubicacion" name="ubicacion" class="tm-form__input" placeholder="Ej: Lima, Perú" required>
+                  <input type="text" id="ubicacion" name="ubicacion" class="tm-form__input" placeholder="Ej: Lima, Perú">
                 </div>
-                <div class="tm-form__group tm-form__group--full">
-                  <label for="salario" class="tm-form__label">Rango Salarial (Opcional)</label>
-                  <input type="text" id="salario" name="salario" class="tm-form__input" placeholder="Ej: S/ 5,000 - S/ 7,000 Brutos">
+                <div class="tm-form__group"><label class="tm-form__label" for="salario_minimo">Salario mínimo</label><input class="tm-form__input" id="salario_minimo" name="salario_minimo" type="number" min="0" step="0.01"></div>
+                <div class="tm-form__group">
+                  <label class="tm-form__label" for="salario_maximo">Salario máximo</label>
+                  <input class="tm-form__input" id="salario_maximo" name="salario_maximo" type="number" min="0" step="0.01">
                 </div>
+                <div class="tm-form__group">
+                  <label class="tm-form__label" for="moneda_salario">Moneda salarial</label>
+                  <input class="tm-form__input" id="moneda_salario" name="moneda_salario" type="text" placeholder="PEN" maxlength="3" pattern="[A-Z]{3}">
+                </div>
+                <div class="tm-form__group">
+                  <label class="tm-form__label" for="salario_visible">Mostrar salario</label>
+                  <input class="tm-form__input" id="salario_visible" name="salario_visible" type="checkbox" >
+                </div>
+                <div class="tm-form__group">
+                  <label class="tm-form__label" for="experiencia_max">Máximo de años de experiencia</label>
+                  <input class="tm-form__input" id="experiencia_max" name="experiencia_max" type="number" min="0">
+                </div>
+                <div class="tm-form__group">
+                  <label class="tm-form__label" for="fecha_vencimiento">Vencimiento</label>
+                  <input class="tm-form__input" id="fecha_vencimiento" name="fecha_vencimiento" type="date" >
+                </div>
+                <div class="tm-form__group">
+                  <label class="tm-form__label" for="beneficios">Beneficios</label>
+                  <textarea class="tm-form__input" id="beneficios"></textarea>
+                </div>
+                <div class="tm-form__group">
+                  <label class="tm-form__label" for="asignados">Reclutadores asignados</label>
+                  <select id="asignados" class="tm-form__input" multiple size="4"></select>
+                </div>
+
               </div>
             </div>
 
             <div class="tm-modal__actions" style="border: none; padding: 0; padding-top: var(--space-4);">
-              <button type="button" class="tm-btn tm-btn--ghost" onclick="window.history.back()">Cancelar</button>
-              <button type="button" class="tm-btn tm-btn--secondary">Guardar Borrador</button>
-              <button type="submit" class="tm-btn tm-btn--primary">
+              <button type="button" class="tm-btn tm-btn--ghost" onclick="location.assign('ofertas.html')">Cancelar</button>
+              <button type="submit" id="borrador" formnovalidate class="tm-btn tm-btn--secondary">Guardar Borrador</button>
+              <button type="submit" id="publicar" class="tm-btn tm-btn--primary">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
                   <line x1="22" y1="2" x2="11" y2="13"></line>
                   <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
@@ -241,123 +246,8 @@
     </main>
   </div>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Toggle Sidebar
-      const toggleBtn = document.querySelector('.tm-navbar__toggle');
-      const layout = document.querySelector('.tm-dashboard-layout');
-      if (toggleBtn && layout) {
-        toggleBtn.addEventListener('click', () => {
-          layout.classList.toggle('tm-sidebar-collapsed');
-        });
-      }
+  <script src="../js/services/empresa.js" defer></script>
 
-      // Dropdown de perfil
-      const dropdownBtn = document.getElementById('profileDropdownBtn');
-      const dropdownMenu = document.getElementById('profileDropdownMenu');
-      if (dropdownBtn && dropdownMenu) {
-        dropdownBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          dropdownMenu.classList.toggle('is-active');
-        });
-        document.addEventListener('click', (e) => {
-          if (!dropdownMenu.contains(e.target)) {
-            dropdownMenu.classList.remove('is-active');
-          }
-        });
-      }
-
-      // cargar areas activas desde el catalogo oficial sin bloquear opciones nuevas
-      const areaSelectEl = document.getElementById('area');
-      const otraAreaInput = document.getElementById('otraAreaInput');
-      if (areaSelectEl && otraAreaInput) {
-        areaSelectEl.addEventListener('change', () => {
-          const esOtra = areaSelectEl.value === '__otra__';
-          otraAreaInput.style.display = esOtra ? 'block' : 'none';
-          otraAreaInput.required = esOtra;
-          if (esOtra) otraAreaInput.focus();
-        });
-
-        (async () => {
-          try {
-            if (typeof ApiClient !== 'undefined') {
-              const res = await ApiClient.getAdminCatalogos('area', true);
-              if (res && res.success && res.data && Array.isArray(res.data.items) && res.data.items.length > 0) {
-                areaSelectEl.innerHTML = '<option value="">Seleccionar área</option>'
-                  + res.data.items.map(i => `<option value="${i.nombre}">${i.nombre}</option>`).join('')
-                  + '<option value="__otra__">Otra área (especificar)</option>';
-              }
-            }
-          } catch (err) {
-            console.warn('catalogo offline, usando lista base de areas:', err);
-          }
-        })();
-      }
-
-      // conexion del formulario de oferta con api mysql
-      const formOferta = document.getElementById('crearOfertaForm');
-      if (formOferta) {
-        formOferta.addEventListener('submit', async (e) => {
-          e.preventDefault();
-
-          const btn = formOferta.querySelector('button[type="submit"]');
-          const textoOriginal = btn ? btn.innerHTML : '';
-          if (btn) {
-            btn.disabled = true;
-            btn.innerHTML = 'Publicando en base de datos...';
-          }
-
-          const puesto = document.getElementById('puesto').value.trim();
-          const areaSeleccionada = document.getElementById('area').value;
-          const area = areaSeleccionada === '__otra__'
-            ? (document.getElementById('otraAreaInput').value || '').trim()
-            : areaSeleccionada;
-          const descripcion = document.getElementById('descripcion').value.trim();
-          const modalidadSelect = document.getElementById('modalidad').value;
-          const ubicacion = document.getElementById('ubicacion').value.trim();
-          const expVal = document.getElementById('experiencia').value;
-          const anosExp = parseInt(expVal) || 0;
-
-          // mapear modalidad al enum de mysql
-          let modalidad = 'Presencial';
-          if (modalidadSelect === 'remoto') modalidad = 'Remoto';
-          if (modalidadSelect === 'hibrido') modalidad = 'Hibrido';
-
-          const conocimientos = (document.getElementById('conocimientos').value || '').split(',').map(s => s.trim()).filter(Boolean);
-          const competencias = (document.getElementById('competencias').value || '').split(',').map(s => s.trim()).filter(Boolean);
-          const requisitos = [
-            ...conocimientos.map(c => ({ descripcion: c, tipo: 'tecnico', nivel: 'Obligatorio' })),
-            ...competencias.map(c => ({ descripcion: c, tipo: 'blanda', nivel: 'Deseable' }))
-          ];
-
-          const payload = {
-            id_empresa: 1,
-            titulo_puesto: puesto,
-            area_puesto: area || 'General',
-            descripcion: descripcion,
-            modalidad: modalidad,
-            ubicacion: ubicacion,
-            anos_experiencia_minima: anosExp,
-            requisitos: requisitos
-          };
-
-          try {
-            if (typeof ApiClient !== 'undefined') {
-              const res = await ApiClient.crearOferta(payload);
-              if (res && res.success) {
-                window.location.href = 'ofertas.html';
-                return;
-              }
-            }
-          } catch (err) {
-            console.warn('Backend offline, procediendo a ofertas:', err);
-          }
-
-          window.location.href = 'ofertas.html';
-        });
-      }
-    });
-  </script>
 </body>
 
 </html>

@@ -118,15 +118,15 @@
       <div class="tm-navbar__right">
         <div class="tm-dropdown">
           <button class="tm-dropdown__toggle" id="profileDropdownBtn">
-            <span class="tm-avatar tm-avatar--sm">TC</span>
-            <span class="tm-navbar__username">TechCorp Internacional S.A.</span>
+            <span class="tm-avatar tm-avatar--sm"></span>
+            <span class="tm-navbar__username"></span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-neutral-500)"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
-              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);">TechCorp S.A.</p>
-              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);">empresa@talentmatch.com</p>
+              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);"></p>
+              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);" data-session-email></p>
             </div>
             <div style="padding: var(--space-2);">
               <a href="perfil.html" class="tm-dropdown__item">
@@ -150,6 +150,7 @@
     </header>
 
     <main class="tm-main tm-page-content">
+      <p id="empresaAviso" role="status" class="tm-text-body" hidden></p>
       <div class="tm-empresa-dashboard">
         
         <div class="tm-profile-grid">
@@ -157,11 +158,11 @@
           <!-- Columna Izquierda: Logo y Branding -->
           <div class="tm-card" style="align-self: start;">
             <div class="tm-profile-avatar-wrapper">
-              <div class="tm-profile-avatar">TC</div>
-              <h3 class="tm-text-h4" style="color: var(--color-neutral-900);">TechCorp S.A.</h3>
-              <p style="color: var(--color-neutral-600); margin-bottom: var(--space-6); font-size: var(--text-body-sm);">Tecnología y Software</p>
+              <div class="tm-profile-avatar"></div>
+              <h3 class="tm-text-h4" style="color: var(--color-neutral-900);"></h3>
+              <p style="color: var(--color-neutral-600); margin-bottom: var(--space-6); font-size: var(--text-body-sm);"></p>
               
-              <button class="tm-btn tm-btn--secondary" style="width: 100%; justify-content: center;">
+              <button disabled class="tm-btn tm-btn--secondary" style="width: 100%; justify-content: center;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
                 Actualizar Logo
               </button>
@@ -170,21 +171,21 @@
           
           <!-- Columna Derecha: Formulario de Información -->
           <div class="tm-card">
-            <h3 class="tm-text-h4" style="margin-bottom: var(--space-6); border-bottom: 1px solid var(--color-neutral-200); padding-bottom: var(--space-2); color: var(--color-primary-700);">Información Pública de la Empresa</h3>
+            <h3 class="tm-text-h4" style="margin-bottom: var(--space-6); border-bottom: 1px solid var(--color-neutral-200); padding-bottom: var(--space-2); color: var(--color-primary-700);">Información Pública de la Empresa</h3><p class="tm-text-body">Logo, tamaño, descripción y redes sociales todavía no están disponibles.</p>
             
-            <form class="tm-modal__form" style="padding: 0; overflow: visible;">
+            <form method="post" class="tm-modal__form" style="padding: 0; overflow: visible;">
               <div class="tm-modal__grid">
                 
                 <div class="tm-form__group tm-form__group--full">
                   <label class="tm-form__label">Razón Social</label>
-                  <input type="text" class="tm-form__input" value="TechCorp Internacional S.A." required>
+                  <input name="razon_social" type="text" class="tm-form__input" maxlength="150" required>
                 </div>
                 
                 <div class="tm-form__group">
                   <label class="tm-form__label">Sector / Industria</label>
-                  <select class="tm-form__input" required>
+                  <select name="sector_industrial" class="tm-form__input">
                     <option value="">Seleccionar sector</option>
-                    <option value="tecnologia" selected>Tecnología y Software</option>
+                    <option value="tecnologia">Tecnología y Software</option>
                     <option value="finanzas">Finanzas y Banca</option>
                     <option value="salud">Salud y Medicina</option>
                     <option value="educacion">Educación</option>
@@ -194,11 +195,11 @@
                 
                 <div class="tm-form__group">
                   <label class="tm-form__label">Tamaño de la Empresa</label>
-                  <select class="tm-form__input" required>
+                  <select class="tm-form__input" disabled>
                     <option value="">Seleccionar tamaño</option>
                     <option value="1-10">1 - 10 empleados</option>
                     <option value="11-50">11 - 50 empleados</option>
-                    <option value="51-200" selected>51 - 200 empleados</option>
+                    <option value="51-200">51 - 200 empleados</option>
                     <option value="201-500">201 - 500 empleados</option>
                     <option value="500+">Más de 500 empleados</option>
                   </select>
@@ -206,17 +207,18 @@
                 
                 <div class="tm-form__group">
                   <label class="tm-form__label">Sitio Web</label>
-                  <input type="url" class="tm-form__input" value="https://techcorp.example.com">
+                  <input name="sitio_web" type="url" class="tm-form__input" maxlength="255">
                 </div>
                 
                 <div class="tm-form__group">
                   <label class="tm-form__label">Ubicación de Sede Principal</label>
-                  <input type="text" class="tm-form__input" value="Lima, Perú">
+                  <input name="ubicacion_sede" type="text" class="tm-form__input" maxlength="150" required>
                 </div>
                 
+                <div class="tm-form__group"><label class="tm-form__label" for="telefono">Teléfono</label><input class="tm-form__input" id="telefono" name="telefono" type="tel" maxlength="30"></div>
                 <div class="tm-form__group tm-form__group--full">
                   <label class="tm-form__label">Descripción de la Empresa</label>
-                  <textarea class="tm-form__input" rows="5" required>TechCorp es una empresa líder en desarrollo de software y transformación digital. Nos enfocamos en crear soluciones innovadoras que impulsan el crecimiento de nuestros clientes a nivel global. Buscamos talento apasionado por la tecnología para unirse a nuestro equipo dinámico.</textarea>
+                  <textarea class="tm-form__input" rows="5" disabled></textarea>
                 </div>
                 
                 <div class="tm-form__group tm-form__group--full">
@@ -224,13 +226,13 @@
                   <div style="display: flex; flex-direction: column; gap: var(--space-3);">
                     
                     <div style="display: flex; gap: var(--space-2); align-items: center;">
-                      <input type="url" class="tm-form__input" value="https://linkedin.com/company/techcorp-intl" style="flex: 1;" placeholder="https://">
-                      <button type="button" class="tm-btn tm-btn--ghost" style="padding: var(--space-2); color: var(--color-error-500);" aria-label="Eliminar enlace">
+                      <input disabled type="url" class="tm-form__input" style="flex: 1;" placeholder="https://">
+                      <button disabled type="button" class="tm-btn tm-btn--ghost" style="padding: var(--space-2); color: var(--color-error-500);" aria-label="Eliminar enlace">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                       </button>
                     </div>
                     
-                    <button type="button" class="tm-btn tm-btn--secondary tm-btn--sm" style="align-self: flex-start;">
+                    <button disabled type="button" class="tm-btn tm-btn--secondary tm-btn--sm" style="align-self: flex-start;">
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                       Añadir otra red social
                     </button>
@@ -254,33 +256,8 @@
     </main>
   </div>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Toggle Sidebar
-      const toggleBtn = document.querySelector('.tm-navbar__toggle');
-      const layout = document.querySelector('.tm-dashboard-layout');
-      if (toggleBtn && layout) {
-        toggleBtn.addEventListener('click', () => {
-          layout.classList.toggle('tm-sidebar-collapsed');
-        });
-      }
+  <script src="../js/services/empresa.js" defer></script>
 
-      // Dropdown de perfil
-      const dropdownBtn = document.getElementById('profileDropdownBtn');
-      const dropdownMenu = document.getElementById('profileDropdownMenu');
-      if (dropdownBtn && dropdownMenu) {
-        dropdownBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          dropdownMenu.classList.toggle('is-active');
-        });
-        document.addEventListener('click', (e) => {
-          if (!dropdownMenu.contains(e.target)) {
-            dropdownMenu.classList.remove('is-active');
-          }
-        });
-      }
-    });
-  </script>
 </body>
 
 </html>

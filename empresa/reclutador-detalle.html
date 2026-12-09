@@ -92,15 +92,15 @@
       <div class="tm-navbar__right">
         <div class="tm-dropdown">
           <button class="tm-dropdown__toggle" id="profileDropdownBtn">
-            <span class="tm-avatar tm-avatar--sm">TC</span>
-            <span class="tm-navbar__username">TechCorp Internacional S.A.</span>
+            <span class="tm-avatar tm-avatar--sm"></span>
+            <span class="tm-navbar__username"></span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-neutral-500)"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
-              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);">TechCorp S.A.</p>
-              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);">empresa@talentmatch.com</p>
+              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);"></p>
+              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);" data-session-email></p>
             </div>
             <div style="padding: var(--space-2);">
               <a href="perfil.html" class="tm-dropdown__item">
@@ -124,6 +124,7 @@
     </header>
 
         <main class="tm-main">
+      <p id="empresaAviso" role="status" class="tm-text-body" hidden></p>
       <div class="tm-empresa-dashboard" style="max-width: 1200px; margin: 0 auto; width: 100%;">
         
         <div style="margin-bottom: var(--space-4);">
@@ -136,19 +137,19 @@
         <!-- Header del Reclutador -->
         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-6); background-color: white; padding: var(--space-6); border-radius: var(--radius-lg); border: 1px solid var(--color-neutral-200);">
           <div style="display: flex; gap: var(--space-5); align-items: center;">
-            <div class="tm-avatar tm-avatar--lg" style="width: 80px; height: 80px; font-size: 28px;">AP</div>
+            <div class="tm-avatar tm-avatar--lg" style="width: 80px; height: 80px; font-size: 28px;"></div>
             <div>
               <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2);">
-                <h1 class="tm-text-h2" style="margin: 0;">Ana Patricia Martinez</h1>
-                <span class="tm-badge tm-badge--success">Cuenta Activa</span>
+                <h1 class="tm-text-h2" style="margin: 0;"></h1>
+                <span class="tm-badge tm-badge--success"></span>
               </div>
-              <p class="tm-text-body" style="color: var(--color-neutral-600); margin-bottom: var(--space-1);">Reclutador Senior</p>
-              <p style="color: var(--color-neutral-500); font-size: var(--text-sm);">ana@techcorp.com · Último acceso: Hoy, 10:30 AM</p>
+              <p class="tm-text-body" style="color: var(--color-neutral-600); margin-bottom: var(--space-1);"></p>
+              <p style="color: var(--color-neutral-500); font-size: var(--text-sm);"></p>
             </div>
           </div>
           <div style="display: flex; gap: var(--space-3);">
-            <button class="tm-btn tm-btn--secondary">Editar Perfil</button>
-            <button class="tm-btn tm-btn--ghost" style="color: var(--color-danger-600);">Suspender</button>
+            <button id="editarRec" class="tm-btn tm-btn--secondary">Editar Perfil</button>
+            <button id="estadoRec" class="tm-btn tm-btn--ghost" style="color: var(--color-danger-600);">Suspender</button>
           </div>
         </div>
 
@@ -160,7 +161,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
               </div>
               <div class="tm-metric-card__content">
-                <p class="tm-metric-card__value">2</p>
+                <p class="tm-metric-card__value">—</p>
                 <p class="tm-metric-card__label">Ofertas Asignadas</p>
               </div>
             </div>
@@ -169,7 +170,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
               </div>
               <div class="tm-metric-card__content">
-                <p class="tm-metric-card__value">13</p>
+                <p class="tm-metric-card__value">—</p>
                 <p class="tm-metric-card__label">Candidatos Activos</p>
               </div>
             </div>
@@ -178,7 +179,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
               </div>
               <div class="tm-metric-card__content">
-                <p class="tm-metric-card__value">4</p>
+                <p class="tm-metric-card__value">—</p>
                 <p class="tm-metric-card__label">Entrevistas Agendadas</p>
               </div>
             </div>
@@ -188,71 +189,13 @@
         <!-- Ofertas Asignadas al Reclutador -->
         <section class="tm-empresa-dashboard__section">
           <div class="tm-empresa-dashboard__section-header">
-            <h2 class="tm-text-h2">Ofertas Gestionadas por Ana</h2>
-            <button class="tm-btn tm-btn--secondary tm-btn--sm">
+            <h2 class="tm-text-h2">Ofertas asignadas</h2>
+            <button id="asignarOferta" class="tm-btn tm-btn--secondary tm-btn--sm">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
               Asignar Oferta
             </button>
           </div>
-          <div class="tm-empresa-dashboard__ofertas" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--space-6);">
-            
-            <div class="tm-card tm-oferta-card" style="display: flex; flex-direction: column; height: 100%;">
-              <div class="tm-card__header" style="border-bottom: 1px solid var(--color-neutral-200); padding-bottom: var(--space-4); margin-bottom: var(--space-4);">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-2);">
-                  <span class="tm-badge" style="background-color: var(--color-success-100); color: var(--color-success-800);">Activa</span>
-                </div>
-                <h3 class="tm-text-h3" style="margin-bottom: var(--space-1);">Desarrollador Full Stack Senior</h3>
-              </div>
-              <div class="tm-oferta-card__body" style="flex: 1;">
-                <div style="display: flex; gap: var(--space-4); margin-bottom: var(--space-4); color: var(--color-neutral-600); font-size: var(--text-sm);">
-                  <span style="display: flex; align-items: center; gap: 4px;">Remoto</span>
-                  <span style="display: flex; align-items: center; gap: 4px;">Tiempo Completo</span>
-                </div>
-                <div style="background-color: var(--color-neutral-50); padding: var(--space-3); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
-                  <div>
-                    <p style="font-size: var(--text-sm); color: var(--color-neutral-600);">En proceso</p>
-                    <p style="font-size: var(--text-h4); font-weight: var(--font-weight-bold); color: var(--color-neutral-900);">8</p>
-                  </div>
-                  <div style="text-align: right;">
-                    <p style="font-size: var(--text-sm); color: var(--color-primary-600); font-weight: var(--font-weight-medium);">Preseleccionados</p>
-                    <p style="font-size: var(--text-h4); font-weight: var(--font-weight-bold); color: var(--color-primary-700);">3</p>
-                  </div>
-                </div>
-              </div>
-              <div class="tm-oferta-card__footer" style="margin-top: var(--space-4);">
-                <button class="tm-btn tm-btn--ghost tm-btn--sm" style="width: 100%; color: var(--color-danger-600);">Quitar asignación</button>
-              </div>
-            </div>
-
-            <div class="tm-card tm-oferta-card" style="display: flex; flex-direction: column; height: 100%;">
-              <div class="tm-card__header" style="border-bottom: 1px solid var(--color-neutral-200); padding-bottom: var(--space-4); margin-bottom: var(--space-4);">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-2);">
-                  <span class="tm-badge" style="background-color: var(--color-success-100); color: var(--color-success-800);">Activa</span>
-                </div>
-                <h3 class="tm-text-h3" style="margin-bottom: var(--space-1);">Diseñador UX/UI</h3>
-              </div>
-              <div class="tm-oferta-card__body" style="flex: 1;">
-                <div style="display: flex; gap: var(--space-4); margin-bottom: var(--space-4); color: var(--color-neutral-600); font-size: var(--text-sm);">
-                  <span style="display: flex; align-items: center; gap: 4px;">Híbrido</span>
-                  <span style="display: flex; align-items: center; gap: 4px;">Tiempo Completo</span>
-                </div>
-                <div style="background-color: var(--color-neutral-50); padding: var(--space-3); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
-                  <div>
-                    <p style="font-size: var(--text-sm); color: var(--color-neutral-600);">En proceso</p>
-                    <p style="font-size: var(--text-h4); font-weight: var(--font-weight-bold); color: var(--color-neutral-900);">5</p>
-                  </div>
-                  <div style="text-align: right;">
-                    <p style="font-size: var(--text-sm); color: var(--color-primary-600); font-weight: var(--font-weight-medium);">Preseleccionados</p>
-                    <p style="font-size: var(--text-h4); font-weight: var(--font-weight-bold); color: var(--color-primary-700);">2</p>
-                  </div>
-                </div>
-              </div>
-              <div class="tm-oferta-card__footer" style="margin-top: var(--space-4);">
-                <button class="tm-btn tm-btn--ghost tm-btn--sm" style="width: 100%; color: var(--color-danger-600);">Quitar asignación</button>
-              </div>
-            </div>
-
-          </div>
+          <div class="tm-empresa-dashboard__ofertas" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--space-6);" id="ofertasContainer"></div>
         </section>
 
       </div>
@@ -260,152 +203,8 @@
 
   </div>
 
-  <div class="tm-modal-overlay" id="nuevaOfertaModal">
-    <div class="tm-modal">
-      <div class="tm-modal__header">
-        <h2 class="tm-modal__title">Registrar Nueva Oferta Laboral</h2>
-        <button class="tm-modal__close" onclick="document.getElementById('nuevaOfertaModal').style.display='none'"
-          aria-label="Cerrar">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-      <form class="tm-modal__form" id="nuevaOfertaForm">
-        <div class="tm-modal__grid">
-          <div class="tm-form__group">
-            <label for="puesto" class="tm-form__label">Nombre del puesto</label>
-            <input type="text" id="puesto" name="puesto" class="tm-form__input"
-              placeholder="Ej: Desarrollador Full Stack" required>
-          </div>
-          <div class="tm-form__group">
-            <label for="area" class="tm-form__label">Área</label>
-            <select id="area" name="area" class="tm-form__input" required>
-              <option value="">Seleccionar área</option>
-              <option value="tecnologia">Tecnología</option>
-              <option value="diseno">Diseño</option>
-              <option value="marketing">Marketing</option>
-              <option value="ventas">Ventas</option>
-              <option value="finanzas">Finanzas</option>
-              <option value="rrhh">Recursos Humanos</option>
-              <option value="operaciones">Operaciones</option>
-              <option value="legal">Legal</option>
-            </select>
-          </div>
-          <div class="tm-form__group tm-form__group--full">
-            <label for="descripcion" class="tm-form__label">Descripción</label>
-            <textarea id="descripcion" name="descripcion" class="tm-form__input" rows="3"
-              placeholder="Describe el puesto y la empresa..." required></textarea>
-          </div>
-          <div class="tm-form__group tm-form__group--full">
-            <label for="funciones" class="tm-form__label">Funciones</label>
-            <textarea id="funciones" name="funciones" class="tm-form__input" rows="3"
-              placeholder="Describe las funciones principales del puesto..." required></textarea>
-          </div>
-          <div class="tm-form__group">
-            <label for="formacion" class="tm-form__label">Formación</label>
-            <select id="formacion" name="formacion" class="tm-form__input" required>
-              <option value="">Seleccionar formación</option>
-              <option value="tecnico">Técnico</option>
-              <option value="bachiller">Bachiller</option>
-              <option value="licenciado">Licenciado</option>
-              <option value="maestria">Maestría</option>
-              <option value="doctorado">Doctorado</option>
-            </select>
-          </div>
-          <div class="tm-form__group">
-            <label for="experiencia" class="tm-form__label">Años de experiencia</label>
-            <select id="experiencia" name="experiencia" class="tm-form__input" required>
-              <option value="">Seleccionar experiencia</option>
-              <option value="0-1">0 - 1 años</option>
-              <option value="1-3">1 - 3 años</option>
-              <option value="3-5">3 - 5 años</option>
-              <option value="5-10">5 - 10 años</option>
-              <option value="10+">10+ años</option>
-            </select>
-          </div>
-          <div class="tm-form__group tm-form__group--full">
-            <label for="conocimientos" class="tm-form__label">Conocimientos técnicos</label>
-            <input type="text" id="conocimientos" name="conocimientos" class="tm-form__input"
-              placeholder="Ej: JavaScript, React, Node.js, SQL">
-          </div>
-          <div class="tm-form__group tm-form__group--full">
-            <label for="competencias" class="tm-form__label">Competencias</label>
-            <input type="text" id="competencias" name="competencias" class="tm-form__input"
-              placeholder="Ej: Liderazgo, Trabajo en equipo, Comunicación">
-          </div>
-          <div class="tm-form__group tm-form__group--full">
-            <label for="herramientas" class="tm-form__label">Herramientas</label>
-            <input type="text" id="herramientas" name="herramientas" class="tm-form__input"
-              placeholder="Ej: Jira, Figma, Slack, Git">
-          </div>
-          <div class="tm-form__group tm-form__group--full">
-            <label for="certificaciones" class="tm-form__label">Certificaciones</label>
-            <input type="text" id="certificaciones" name="certificaciones" class="tm-form__input"
-              placeholder="Ej: AWS Certified, Scrum Master, PMP">
-          </div>
-          <div class="tm-form__group">
-            <label for="idiomas" class="tm-form__label">Idiomas</label>
-            <input type="text" id="idiomas" name="idiomas" class="tm-form__input"
-              placeholder="Ej: Español nativo, Inglés avanzado">
-          </div>
-          <div class="tm-form__group">
-            <label for="modalidad" class="tm-form__label">Modalidad de trabajo</label>
-            <select id="modalidad" name="modalidad" class="tm-form__input" required>
-              <option value="">Seleccionar modalidad</option>
-              <option value="presencial">Presencial</option>
-              <option value="remoto">Remoto</option>
-              <option value="hibrido">Híbrido</option>
-            </select>
-          </div>
-          <div class="tm-form__group">
-            <label for="ubicacion" class="tm-form__label">Ubicación</label>
-            <input type="text" id="ubicacion" name="ubicacion" class="tm-form__input" placeholder="Ej: Lima, Perú"
-              required>
-          </div>
-          <div class="tm-form__group">
-            <label for="salario" class="tm-form__label">Rango salarial</label>
-            <input type="text" id="salario" name="salario" class="tm-form__input" placeholder="Ej: S/ 5,000 - S/ 7,000">
-          </div>
-        </div>
-        <div class="tm-modal__actions">
-          <button type="button" class="tm-btn tm-btn--ghost"
-            onclick="document.getElementById('nuevaOfertaModal').style.display='none'">Cancelar</button>
-          <button type="submit" class="tm-btn tm-btn--primary">Publicar Oferta</button>
-        </div>
-      </form>
-    </div>
-  </div>
+  <script src="../js/services/empresa.js" defer></script>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Toggle Sidebar
-      const toggleBtn = document.querySelector('.tm-navbar__toggle');
-      const layout = document.querySelector('.tm-dashboard-layout');
-      if (toggleBtn && layout) {
-        toggleBtn.addEventListener('click', () => {
-          layout.classList.toggle('tm-sidebar-collapsed');
-        });
-      }
-
-      // Dropdown de perfil
-      const dropdownBtn = document.getElementById('profileDropdownBtn');
-      const dropdownMenu = document.getElementById('profileDropdownMenu');
-      if (dropdownBtn && dropdownMenu) {
-        dropdownBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          dropdownMenu.classList.toggle('is-active');
-        });
-        document.addEventListener('click', (e) => {
-          if (!dropdownMenu.contains(e.target)) {
-            dropdownMenu.classList.remove('is-active');
-          }
-        });
-      }
-    });
-  </script>
 </body>
 
 </html>

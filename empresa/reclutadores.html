@@ -98,8 +98,8 @@
       <div class="tm-navbar__right">
         <div class="tm-dropdown">
           <button class="tm-dropdown__toggle" id="profileDropdownBtn">
-            <span class="tm-avatar tm-avatar--sm">TC</span>
-            <span class="tm-navbar__username">TechCorp Internacional S.A.</span>
+            <span class="tm-avatar tm-avatar--sm"></span>
+            <span class="tm-navbar__username"></span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
               style="color: var(--color-neutral-500)">
@@ -109,8 +109,8 @@
           
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
-              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);">TechCorp Internacional S.A.</p>
-              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);">empresa@talentmatch.com</p>
+              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);"></p>
+              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);" data-session-email></p>
             </div>
             <div style="padding: var(--space-2);">
               <a href="perfil.html" class="tm-dropdown__item">
@@ -193,11 +193,15 @@
         <div style="display: flex; flex-direction: column; gap: var(--space-4);">
           <!-- Nombre Completo -->
           <div class="tm-form__group">
-            <label for="invNombre" class="tm-form__label">Nombre completo del profesional</label>
-            <input type="text" id="invNombre" class="tm-form__input" placeholder="Ej: Ana Patricia Mart&iacute;nez" required>
+            <label for="invNombre" class="tm-form__label">Nombres</label>
+            <input type="text" id="invNombre" class="tm-form__input" maxlength="100" required>
           </div>
 
           <!-- Correo Electrónico -->
+                <div class="tm-form__group">
+                  <label class="tm-form__label" for="invApellidos">Apellidos</label>
+                  <input class="tm-form__input" id="invApellidos" name="invApellidos" type="text" required maxlength="100">
+                </div>
           <div class="tm-form__group">
             <label for="invEmail" class="tm-form__label">Correo electr&oacute;nico</label>
             <input type="email" id="invEmail" class="tm-form__input" placeholder="ejemplo@techcorp.com" required>
@@ -346,6 +350,7 @@
             ${badgeHtml}
           </td>
           <td style="text-align: right;" class="col-acciones">
+            <a href="reclutador-detalle.html?id=${encodeURIComponent(item.idReclutador)}" class="tm-btn tm-btn--ghost tm-btn--sm">Ver detalle</a>
             ${botonAccionHtml}
           </td>
         `;
@@ -358,6 +363,7 @@
           if (!res.success) throw new Error(res.message);
           tbody.replaceChildren(...res.data.map(item => renderizarFila({
             id: item.id_usuario,
+            idReclutador: item.id_reclutador,
             nombre: item.nombre_completo,
             email: item.email,
             cargo: item.cargo_empresa,
@@ -383,7 +389,7 @@
         const boton = formInvitacion.querySelector('[type="submit"]');
         boton.disabled = true;
         try {
-          const res = await ApiClient.invitarReclutador(nombre, email);
+          const res = await ApiClient.invitarReclutador({ nombres: nombre, apellidos: document.getElementById('invApellidos').value.trim(), email });
           if (!res.success) throw new Error(res.message);
           const enlace = new URL('../' + res.data.link_activacion, location.href).href;
           cerrarInvitacion();

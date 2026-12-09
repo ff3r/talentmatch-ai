@@ -35,12 +35,20 @@ const ApiClient = window.ApiClient = {
   registrarPostulante(data) { return this.request('auth/registro-postulante.php', 'POST', data, false); },
   activarCuenta(data) { return this.request('auth/activar-cuenta.php', 'POST', data, false); },
 
-  async getReclutadores() {
-    return this.request('empresa/reclutadores.php');
+  catalogosActivos() { return this.request('catalogos/activos.php'); },
+  empresaDashboard() { return this.request('empresa/dashboard.php'); },
+  empresaPerfil() { return this.request('empresa/perfil.php'); },
+  guardarEmpresaPerfil(data) { return this.request('empresa/perfil.php', 'PUT', data); },
+  getReclutadores(id = null) {
+    return this.request('empresa/reclutadores.php' + (id ? '?id=' + encodeURIComponent(id) : ''));
   },
-
-  async invitarReclutador(nombre, email, cargo = 'Reclutador') {
-    return this.request('empresa/reclutadores.php', 'POST', { nombre, email, cargo });
+  guardarReclutador(id, data) {
+    return this.request('empresa/reclutadores.php?id=' + encodeURIComponent(id), 'PUT', data);
+  },
+  invitarReclutador(data) { return this.request('empresa/reclutadores.php', 'POST', data); },
+  oferta(id) { return this.request('empresa/ofertas.php?id=' + encodeURIComponent(id)); },
+  actualizarOferta(id, data) {
+    return this.request('empresa/ofertas.php?id=' + encodeURIComponent(id), 'PATCH', data);
   },
 
   async toggleEstadoReclutador(idUsuario, nuevoEstado) {
