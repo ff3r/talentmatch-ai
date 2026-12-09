@@ -55,24 +55,24 @@
       <div class="tm-navbar__right">
         <div class="tm-dropdown">
           <button class="tm-dropdown__toggle" id="profileDropdownBtn">
-            <span class="tm-avatar tm-avatar--sm">AM</span>
-            <span class="tm-navbar__username">Ana Patricia Martinez</span>
+            <span class="tm-avatar tm-avatar--sm"></span>
+            <span class="tm-navbar__username"></span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-neutral-500)"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
-              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);">Ana Patricia Martinez</p>
-              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);">Reclutador Senior</p>
+              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);"></p>
+              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);" data-session-email></p>
             </div>
             <div style="padding: var(--space-2);">
-              <a href="#" class="tm-dropdown__item">
+              <a href="ofertas.html" class="tm-dropdown__item">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                Mi Perfil
+                Mis ofertas
               </a>
-              <a href="#" class="tm-dropdown__item">
+              <a href="matching.html" class="tm-dropdown__item">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-                Configuración
+                Evaluar candidatos
               </a>
             </div>
             <div style="padding: var(--space-2); border-top: 1px solid var(--color-neutral-200);">
@@ -87,9 +87,9 @@
     </header>
 
         <main class="tm-main">
-      <div class="tm-candidato-detalle" style="max-width: 1200px; margin: 0 auto; width: 100%; padding-bottom: var(--space-8);">
-        
-        <!-- Back Navigation -->
+      <p id="aviso" class="tm-text-body" role="status" hidden></p>
+      <div class="tm-candidato-detalle" hidden style="max-width: 1200px; margin: 0 auto; width: 100%; padding-bottom: var(--space-8);">
+
         <div style="margin-bottom: var(--space-6);">
           <a href="candidatos.html" style="color: var(--color-neutral-500); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-sm); font-weight: var(--font-weight-medium);">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
@@ -97,180 +97,92 @@
           </a>
         </div>
 
-        <!-- Top Header Card -->
         <div class="tm-card" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-6); flex-wrap: wrap; gap: var(--space-4);">
           <div style="display: flex; gap: var(--space-5); align-items: center; flex-wrap: wrap;">
-            <div class="tm-avatar tm-avatar--lg" style="width: 100px; height: 100px; font-size: 32px;">CL</div>
+            <div class="tm-avatar tm-avatar--lg" style="width: 100px; height: 100px; font-size: 32px;"><span data-valor="iniciales"></span></div>
             <div>
               <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2);">
-                <h1 class="tm-text-h1" style="margin: 0; color: var(--color-neutral-900);">Carlos Eduardo Lopez</h1>
-                <span class="tm-badge tm-badge--success">Disponible</span>
+                <h1 class="tm-text-h1" style="margin: 0; color: var(--color-neutral-900);"><span data-valor="nombre_completo"></span></h1>
+                <span class="tm-badge tm-badge--success"><span data-valor="estado"></span></span>
               </div>
-              <p class="tm-text-body" style="color: var(--color-neutral-600); margin-bottom: var(--space-2); font-size: 1.125rem;">Desarrollador Full Stack Senior</p>
+              <p class="tm-text-body" style="color: var(--color-neutral-600); margin-bottom: var(--space-2); font-size: 1.125rem;"><span data-valor="titular_profesional"></span></p>
               <div style="display: flex; gap: var(--space-4); color: var(--color-neutral-500); font-size: var(--text-sm);">
                 <span style="display: flex; align-items: center; gap: 4px;">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                  Lima, Perú
+                  <span data-valor="ubicacion"></span>
                 </span>
                 <span style="display: flex; align-items: center; gap: 4px;">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                  5 años exp.
+                  <span data-valor="experiencia"></span>
                 </span>
                 <span style="display: flex; align-items: center; gap: 4px;">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-                  Pretensiones: ,500
+                  <span data-valor="salario"></span>
                 </span>
               </div>
             </div>
           </div>
           <div style="display: flex; align-items: center; gap: var(--space-6);">
             <div style="text-align: center;">
-              <div class="tm-match-score tm-match-score--high" data-score="95" style="width: 80px; height: 80px; margin: 0 auto var(--space-2);">
-                <svg class="tm-match-score__ring" viewBox="0 0 80 80" style="width: 100%; height: 100%;">
-                  <circle class="tm-match-score__ring-bg" cx="40" cy="40" r="34"/>
-                  <circle class="tm-match-score__ring-fill" cx="40" cy="40" r="34"/>
-                </svg>
-                <span class="tm-match-score__value" style="font-size: 1.5rem;">95%</span>
-              </div>
-              <p style="font-size: var(--text-sm); font-weight: var(--font-weight-bold); color: var(--color-success-600); text-transform: uppercase; letter-spacing: 0.5px;">Match IA</p>
+              <div id="puntaje"></div>
+              <p style="font-size: var(--text-sm); font-weight: var(--font-weight-bold); color: var(--color-success-600); text-transform: uppercase; letter-spacing: 0.5px;">Afinidad</p>
             </div>
             <div style="display: flex; flex-direction: column; gap: var(--space-2);">
-              <button class="tm-btn tm-btn--primary" onclick="openModal('modalAgendar')">Agendar Entrevista</button>
-              <button class="tm-btn tm-btn--secondary" onclick="openModal('modalMensaje')">Enviar Mensaje</button>
+              <button class="tm-btn tm-btn--primary" data-abrir="modalAgendar">Agendar Entrevista</button>
+              <button class="tm-btn tm-btn--secondary" data-abrir="modalMensaje">Enviar Mensaje</button>
             </div>
           </div>
         </div>
 
-        <!-- 2 Column Layout -->
         <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-6);">
-          
-          <!-- Left Column -->
+
           <div style="display: flex; flex-direction: column; gap: var(--space-6);">
             
             <section class="tm-card">
               <h2 class="tm-text-h3" style="margin-bottom: var(--space-4); display: flex; align-items: center; gap: 8px;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary-600)"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                Análisis de la IA
+                Evaluación del perfil
               </h2>
               <div style="background-color: var(--color-primary-50); padding: var(--space-4); border-radius: var(--radius-md); border-left: 4px solid var(--color-primary-600);">
-                <h4 style="font-weight: var(--font-weight-bold); color: var(--color-primary-800); margin-bottom: var(--space-2);">Por qué es un excelente perfil</h4>
-                <p style="color: var(--color-neutral-700); line-height: 1.6;">Carlos tiene sólida experiencia en el stack MERN y AWS, coincidiendo exactamente con los requerimientos técnicos de tu oferta "Desarrollador Full Stack Senior". Ha liderado la migración de arquitecturas monolíticas a microservicios en el sector fintech, lo que le da una ventaja estratégica para el rol.</p>
-                <div style="margin-top: var(--space-4);">
-                  <h4 style="font-weight: var(--font-weight-bold); color: var(--color-warning-700); margin-bottom: var(--space-2);">Puntos a considerar</h4>
-                  <p style="color: var(--color-neutral-700); line-height: 1.6;">Falta experiencia comprobable con GraphQL (Requerimiento deseable, no excluyente). Podría requerir una pequeña curva de aprendizaje en este aspecto.</p>
-                </div>
+                <p id="explicacion"></p><p class="tm-text-body-sm">El ranking apoya la decisión del reclutador. La contratación y el descarte requieren una decisión humana.</p>
               </div>
             </section>
 
             <section class="tm-card">
               <h2 class="tm-text-h3" style="margin-bottom: var(--space-6);">Experiencia Laboral</h2>
-              
-              <div style="position: relative; padding-left: 24px; border-left: 2px solid var(--color-neutral-200); display: flex; flex-direction: column; gap: var(--space-6);">
-                
-                <div style="position: relative;">
-                  <div style="position: absolute; left: -31px; top: 0; width: 14px; height: 14px; border-radius: 50%; background-color: var(--color-primary-600); border: 2px solid white;"></div>
-                  <h3 class="tm-text-h4" style="margin-bottom: 4px;">TechSolutions S.A.</h3>
-                  <p style="font-weight: var(--font-weight-medium); color: var(--color-neutral-800); margin-bottom: 4px;">Senior Full Stack Developer</p>
-                  <p style="color: var(--color-neutral-500); font-size: var(--text-sm); margin-bottom: var(--space-3);">Ene 2023 - Presente · 3 años 10 meses</p>
-                  <ul style="color: var(--color-neutral-700); font-size: var(--text-body-sm); padding-left: 20px; line-height: 1.6;">
-                    <li>Lideró la migración de la plataforma principal de un monolito PHP a microservicios con Node.js y React.</li>
-                    <li>Redujo el tiempo de carga de la aplicación en un 40% mediante la optimización de consultas SQL y cachés en Redis.</li>
-                    <li>Mentoring a desarrolladores junior y revisión de código constante.</li>
-                  </ul>
-                </div>
-                
-                <div style="position: relative;">
-                  <div style="position: absolute; left: -31px; top: 0; width: 14px; height: 14px; border-radius: 50%; background-color: var(--color-neutral-300); border: 2px solid white;"></div>
-                  <h3 class="tm-text-h4" style="margin-bottom: 4px;">FinTech Innova</h3>
-                  <p style="font-weight: var(--font-weight-medium); color: var(--color-neutral-800); margin-bottom: 4px;">Frontend Developer</p>
-                  <p style="color: var(--color-neutral-500); font-size: var(--text-sm); margin-bottom: var(--space-3);">Mar 2021 - Dic 2022 · 1 año 10 meses</p>
-                  <ul style="color: var(--color-neutral-700); font-size: var(--text-body-sm); padding-left: 20px; line-height: 1.6;">
-                    <li>Desarrollo de interfaces de usuario responsivas para aplicaciones financieras usando React.</li>
-                    <li>Integración con pasarelas de pago y APIs de terceros.</li>
-                  </ul>
-                </div>
-
-              </div>
+              <div id="experiencias" style="position: relative; padding-left: 24px; border-left: 2px solid var(--color-neutral-200); display: flex; flex-direction: column; gap: var(--space-6);"></div>
             </section>
             
             <section class="tm-card">
               <h2 class="tm-text-h3" style="margin-bottom: var(--space-6);">Formación Académica</h2>
-              <div style="position: relative; padding-left: 24px; border-left: 2px solid var(--color-neutral-200); display: flex; flex-direction: column; gap: var(--space-6);">
-                
-                <div style="position: relative;">
-                  <div style="position: absolute; left: -31px; top: 0; width: 14px; height: 14px; border-radius: 50%; background-color: var(--color-neutral-300); border: 2px solid white;"></div>
-                  <h3 class="tm-text-h4" style="margin-bottom: 4px;">Universidad Tecnológica</h3>
-                  <p style="font-weight: var(--font-weight-medium); color: var(--color-neutral-800); margin-bottom: 4px;">Ingeniería de Sistemas</p>
-                  <p style="color: var(--color-neutral-500); font-size: var(--text-sm);">2016 - 2021</p>
-                </div>
-                
-              </div>
+              <div id="estudios" style="position: relative; padding-left: 24px; border-left: 2px solid var(--color-neutral-200); display: flex; flex-direction: column; gap: var(--space-6);"></div>
+            </section>
+            <section class="tm-card"><h2 class="tm-text-h3">Certificaciones, cursos y proyectos</h2><div id="extras"></div></section>
+            <section class="tm-card" id="seguimiento" hidden>
+              <h2 class="tm-text-h3">Seguimiento de la postulación</h2>
+              <form id="etapaForm">
+                <label class="tm-form__group">Etapa<select class="tm-form__input" name="estado" required></select></label>
+                <label class="tm-form__group">Nota<textarea class="tm-form__input" name="nota" maxlength="5000"></textarea></label>
+                <label><input type="checkbox" name="visible_postulante" checked> Mostrar evento al postulante</label>
+                <button class="tm-btn tm-btn--primary">Guardar etapa</button>
+              </form>
+              <h3 class="tm-text-h4">Historial</h3><div id="eventos"></div>
+              <h3 class="tm-text-h4">Entrevistas</h3><div id="entrevistas"></div>
+              <h3 class="tm-text-h4">Mensajes</h3><div id="mensajes"></div>
             </section>
 
           </div>
 
-          <!-- Right Column -->
           <div style="display: flex; flex-direction: column; gap: var(--space-6);">
             
             <section class="tm-card">
               <h2 class="tm-text-h4" style="margin-bottom: var(--space-4);">Match por Categorías</h2>
-              <div style="display: flex; flex-direction: column; gap: var(--space-4);">
-                
-                <div>
-                  <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                    <span style="font-size: var(--text-sm); font-weight: var(--font-weight-medium); color: var(--color-neutral-700);">Habilidades Técnicas</span>
-                    <span style="font-size: var(--text-sm); font-weight: var(--font-weight-bold); color: var(--color-success-600);">98%</span>
-                  </div>
-                  <div style="width: 100%; height: 8px; background-color: var(--color-neutral-100); border-radius: 4px; overflow: hidden;">
-                    <div style="height: 100%; width: 98%; background-color: var(--color-success-500); border-radius: 4px;"></div>
-                  </div>
-                </div>
-                
-                <div>
-                  <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                    <span style="font-size: var(--text-sm); font-weight: var(--font-weight-medium); color: var(--color-neutral-700);">Experiencia y Nivel</span>
-                    <span style="font-size: var(--text-sm); font-weight: var(--font-weight-bold); color: var(--color-success-600);">90%</span>
-                  </div>
-                  <div style="width: 100%; height: 8px; background-color: var(--color-neutral-100); border-radius: 4px; overflow: hidden;">
-                    <div style="height: 100%; width: 90%; background-color: var(--color-success-500); border-radius: 4px;"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                    <span style="font-size: var(--text-sm); font-weight: var(--font-weight-medium); color: var(--color-neutral-700);">Habilidades Blandas</span>
-                    <span style="font-size: var(--text-sm); font-weight: var(--font-weight-bold); color: var(--color-primary-600);">85%</span>
-                  </div>
-                  <div style="width: 100%; height: 8px; background-color: var(--color-neutral-100); border-radius: 4px; overflow: hidden;">
-                    <div style="height: 100%; width: 85%; background-color: var(--color-primary-500); border-radius: 4px;"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                    <span style="font-size: var(--text-sm); font-weight: var(--font-weight-medium); color: var(--color-neutral-700);">Formación Académica</span>
-                    <span style="font-size: var(--text-sm); font-weight: var(--font-weight-bold); color: var(--color-success-600);">100%</span>
-                  </div>
-                  <div style="width: 100%; height: 8px; background-color: var(--color-neutral-100); border-radius: 4px; overflow: hidden;">
-                    <div style="height: 100%; width: 100%; background-color: var(--color-success-500); border-radius: 4px;"></div>
-                  </div>
-                </div>
-
-              </div>
+              <div id="barras" style="display: flex; flex-direction: column; gap: var(--space-4);"></div>
             </section>
 
             <section class="tm-card">
               <h2 class="tm-text-h4" style="margin-bottom: var(--space-4);">Habilidades Técnicas</h2>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                <span class="tm-badge tm-badge--outline">React</span>
-                <span class="tm-badge tm-badge--outline">Node.js</span>
-                <span class="tm-badge tm-badge--outline">TypeScript</span>
-                <span class="tm-badge tm-badge--outline">AWS</span>
-                <span class="tm-badge tm-badge--outline">Docker</span>
-                <span class="tm-badge tm-badge--outline">MongoDB</span>
-                <span class="tm-badge tm-badge--outline">PostgreSQL</span>
-                <span class="tm-badge tm-badge--outline">Redux</span>
-              </div>
+              <div id="habilidades" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
             </section>
 
             <section class="tm-card">
@@ -281,11 +193,11 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                   </div>
                   <div>
-                    <p style="font-weight: var(--font-weight-medium); color: var(--color-neutral-900); font-size: var(--text-sm);">CV_CarlosLopez_2026.pdf</p>
-                    <p style="color: var(--color-neutral-500); font-size: var(--text-xs);">PDF · 1.2 MB</p>
+                    <p style="font-weight: var(--font-weight-medium); color: var(--color-neutral-900); font-size: var(--text-sm);"><span data-valor="nombre_archivo"></span></p>
+                    <p style="color: var(--color-neutral-500); font-size: var(--text-xs);"><span data-valor="cvEstado"></span></p>
                   </div>
                 </div>
-                <button class="tm-btn tm-btn--ghost" aria-label="Descargar CV" style="color: var(--color-primary-600);">
+                <button class="tm-btn tm-btn--ghost" id="descargar" aria-label="Descargar CV" style="color: var(--color-primary-600);">
                   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                 </button>
               </div>
@@ -300,76 +212,6 @@
 
   </div>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Toggle Sidebar
-      const toggleBtn = document.querySelector('.tm-navbar__toggle');
-      const layout = document.querySelector('.tm-dashboard-layout');
-      if (toggleBtn && layout) {
-        toggleBtn.addEventListener('click', () => {
-          layout.classList.toggle('tm-sidebar-collapsed');
-        });
-      }
-
-      // Dropdown de perfil
-      const dropdownBtn = document.getElementById('profileDropdownBtn');
-      const dropdownMenu = document.getElementById('profileDropdownMenu');
-      if (dropdownBtn && dropdownMenu) {
-        dropdownBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          dropdownMenu.classList.toggle('is-active');
-        });
-        document.addEventListener('click', (e) => {
-          if (!dropdownMenu.contains(e.target)) {
-            dropdownMenu.classList.remove('is-active');
-          }
-        });
-      }
-
-      const panel = document.getElementById('candidatoPanel');
-      if (panel) {
-        panel.classList.remove('tm-panel-visible');
-      }
-
-      // Animar círculos de score
-      setTimeout(() => {
-        document.querySelectorAll('.tm-match-score').forEach(el => {
-          const score = parseInt(el.getAttribute('data-score')) || 0;
-          const circle = el.querySelector('.tm-match-score__ring-fill');
-          if (circle) {
-            // El círculo tiene circumference 213.6
-            const offset = 213.6 - (213.6 * (score / 100));
-            circle.style.strokeDashoffset = offset;
-          }
-        });
-      }, 100);
-    });
-
-    function showCandidato(id) {
-      const panels = document.querySelectorAll('.tm-panel');
-      panels.forEach(panel => panel.style.display = 'none');
-      const selectedPanel = document.getElementById('panel-' + id);
-      if (selectedPanel) {
-        selectedPanel.style.display = 'block';
-        const panelContainer = document.getElementById('candidatoPanel');
-        panelContainer.classList.add('tm-panel-visible');
-        
-        const contentGrid = document.querySelector('.tm-reclutador-dashboard__content');
-        if (contentGrid) contentGrid.classList.add('has-panel-open');
-      }
-    }
-
-    function closePanel() {
-      const panelContainer = document.getElementById('candidatoPanel');
-      panelContainer.classList.remove('tm-panel-visible');
-      const panels = document.querySelectorAll('.tm-panel');
-      panels.forEach(panel => panel.style.display = 'none');
-      
-      const contentGrid = document.querySelector('.tm-reclutador-dashboard__content');
-      if (contentGrid) contentGrid.classList.remove('has-panel-open');
-    }
-  </script>
-    <!-- Estilos de Modal -->
     <style>
       .tm-modal-overlay {
         position: fixed;
@@ -443,77 +285,69 @@
       }
     </style>
 
-    <!-- Modal Agendar Entrevista -->
     <div class="tm-modal-overlay" id="modalAgendar">
-      <div class="tm-modal">
+      <div class="tm-modal" role="dialog" aria-modal="true" aria-labelledby="tituloAgendar"><p class="tm-text-body" role="status"></p>
         <div class="tm-modal__header">
-          <h3 class="tm-text-h3" style="margin: 0;">Agendar Entrevista</h3>
-          <button class="tm-btn tm-btn--ghost" onclick="closeModal('modalAgendar')" style="padding: 4px; color: var(--color-neutral-500);">
+          <h3 id="tituloAgendar" class="tm-text-h3" style="margin: 0;">Agendar Entrevista</h3>
+          <button class="tm-btn tm-btn--ghost" data-cerrar="modalAgendar" aria-label="Cerrar" style="padding: 4px; color: var(--color-neutral-500);">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
         </div>
         <div class="tm-modal__body">
           <form style="display: flex; flex-direction: column; gap: var(--space-4);">
             <div class="tm-form__group" style="margin-bottom: 0;">
-              <label class="tm-form__label">Fecha</label>
-              <input type="date" class="tm-form__input">
+              <label class="tm-form__label" for="campo-fecha">Fecha</label>
+              <input id="campo-fecha" name="fecha" required type="date" class="tm-form__input">
             </div>
             <div class="tm-form__group" style="margin-bottom: 0;">
-              <label class="tm-form__label">Hora</label>
-              <input type="time" class="tm-form__input">
+              <label class="tm-form__label" for="campo-hora">Hora</label>
+              <input id="campo-hora" name="hora" required type="time" class="tm-form__input">
             </div>
             <div class="tm-form__group" style="margin-bottom: 0;">
-              <label class="tm-form__label">Enlace de Videollamada (Meet / Zoom)</label>
-              <input type="url" class="tm-form__input" placeholder="https://meet.google.com/...">
+              <label class="tm-form__label" for="campo-enlace">Enlace de Videollamada (Meet / Zoom)</label>
+              <input id="campo-enlace" name="enlace" type="url" class="tm-form__input" placeholder="https://meet.google.com/...">
             </div>
             <div class="tm-form__group" style="margin-bottom: 0;">
-              <label class="tm-form__label">Mensaje para el candidato</label>
-              <textarea class="tm-form__input" rows="3" placeholder="Hola Carlos, nos encantaría conversar contigo..."></textarea>
+              <label class="tm-form__label" for="campo-mensaje">Mensaje para el candidato</label>
+              <textarea id="campo-mensaje" name="mensaje" class="tm-form__input" rows="3" placeholder="Indicaciones para la entrevista"></textarea>
             </div>
             <div style="display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-4);">
-              <button type="button" class="tm-btn tm-btn--secondary" onclick="closeModal('modalAgendar')">Cancelar</button>
-              <button type="button" class="tm-btn tm-btn--primary" onclick="closeModal('modalAgendar'); alert('Entrevista Agendada con Carlos Lopez');">Agendar</button>
+              <button type="button" class="tm-btn tm-btn--secondary" data-cerrar="modalAgendar">Cancelar</button>
+              <button type="submit" class="tm-btn tm-btn--primary">Agendar</button>
             </div>
           </form>
         </div>
       </div>
     </div>
 
-    <!-- Modal Enviar Mensaje -->
     <div class="tm-modal-overlay" id="modalMensaje">
-      <div class="tm-modal">
+      <div class="tm-modal" role="dialog" aria-modal="true" aria-labelledby="tituloMensaje"><p class="tm-text-body" role="status"></p>
         <div class="tm-modal__header">
-          <h3 class="tm-text-h3" style="margin: 0;">Enviar Mensaje</h3>
-          <button class="tm-btn tm-btn--ghost" onclick="closeModal('modalMensaje')" style="padding: 4px; color: var(--color-neutral-500);">
+          <h3 id="tituloMensaje" class="tm-text-h3" style="margin: 0;">Enviar Mensaje</h3>
+          <button class="tm-btn tm-btn--ghost" data-cerrar="modalMensaje" aria-label="Cerrar" style="padding: 4px; color: var(--color-neutral-500);">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
         </div>
         <div class="tm-modal__body">
           <form style="display: flex; flex-direction: column; gap: var(--space-4);">
             <div class="tm-form__group" style="margin-bottom: 0;">
-              <label class="tm-form__label">Asunto</label>
-              <input type="text" class="tm-form__input" placeholder="Ej. Duda sobre tu experiencia en AWS">
+              <label class="tm-form__label" for="campo-asunto">Asunto</label>
+              <input id="campo-asunto" name="asunto" required maxlength="200" type="text" class="tm-form__input" placeholder="Ej. Duda sobre tu experiencia en AWS">
             </div>
             <div class="tm-form__group" style="margin-bottom: 0;">
-              <label class="tm-form__label">Mensaje</label>
-              <textarea class="tm-form__input" rows="5" placeholder="Escribe tu mensaje aquí..."></textarea>
+              <label class="tm-form__label" for="campo-contenido">Mensaje</label>
+              <textarea id="campo-contenido" name="contenido" required class="tm-form__input" rows="5" placeholder="Escribe tu mensaje aquí..."></textarea>
             </div>
             <div style="display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-4);">
-              <button type="button" class="tm-btn tm-btn--secondary" onclick="closeModal('modalMensaje')">Cancelar</button>
-              <button type="button" class="tm-btn tm-btn--primary" onclick="closeModal('modalMensaje'); alert('Mensaje enviado a Carlos Lopez');">Enviar Mensaje</button>
+              <button type="button" class="tm-btn tm-btn--secondary" data-cerrar="modalMensaje">Cancelar</button>
+              <button type="submit" class="tm-btn tm-btn--primary">Enviar Mensaje</button>
             </div>
           </form>
         </div>
       </div>
     </div>
 
-    <script>
-      function openModal(id) {
-        document.getElementById(id).classList.add('tm-modal-overlay--open');
-      }
-      function closeModal(id) {
-        document.getElementById(id).classList.remove('tm-modal-overlay--open');
-      }
-    </script>
+  <script src="../js/services/reclutador.js"></script>
+  <script src="../js/services/reclutador-perfil.js"></script>
 </body>
 </html>

@@ -77,8 +77,11 @@ const ApiClient = window.ApiClient = {
     return this.request('empresa/ofertas.php', 'POST', ofertaData);
   },
 
-  async getCandidatos() {
-    return this.request('reclutador/candidatos.php');
+  reclutador(resource, method = 'GET', fields = {}) {
+    const path = 'reclutador/' + resource + '.php';
+    if (method !== 'GET') return this.request(path, method, fields);
+    const query = new URLSearchParams(fields);
+    return this.request(path + (query.size ? '?' + query : ''));
   },
 
   // endpoints del modulo administrador
