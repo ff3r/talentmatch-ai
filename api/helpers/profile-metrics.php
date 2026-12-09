@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/cv.php';
+
 function getProfileMetrics(PDO $pdo, int $idPostulante): ?array
 {
     $stmt = $pdo->prepare("
@@ -25,12 +27,11 @@ function getProfileMetrics(PDO $pdo, int $idPostulante): ?array
                 WHERE pc.id_postulante = p.id_postulante
                     AND c.categoria IN ('habilidad', 'tecnologia', 'idioma')
             ) AS competencias,
-            EXISTS (
-                SELECT cv.id_curriculum
+            (
+                SELECT cv.ruta_archivo
                 FROM curriculum AS cv
-                WHERE cv.id_postulante = p.id_postulante
-                    AND cv.es_actual = 1
-            ) AS tiene_cv,
+                WHERE cv.id_postulante = p.id_postulante AND cv.es_actual = 1
+            ) AS ruta_cv,
             (
                 EXISTS (
                     SELECT cp.id_certificacion
@@ -76,18 +77,28 @@ function getProfileMetrics(PDO $pdo, int $idPostulante): ?array
     $expectativas = $tieneTexto($perfil['puesto_deseado']) && $tieneTexto($perfil['modalidad_preferida'])
         && $tieneTexto($perfil['disponibilidad']);
 
-    $completitud = 25 * (int) $datosBasicos
-        + 15 * (int) $expectativas
-        + 10 * (int) $perfil['tiene_formacion']
-        + 10 * (int) ($experiencias !== [])
-        + 15 * (int) ($perfil['competencias'] >= 3)
-        + 20 * (int) $perfil['tiene_cv']
-        + 5 * (int) $perfil['tiene_extras'];
+    $criterios = [
+        'datos' => $datosBasicos,
+        'expectativas' => $expectativas,
+        'formacion' => (bool) $perfil['tiene_formacion'],
+        'experiencia' => $experiencias !== [],
+        'competencias' => $perfil['competencias'] >= 3,
+        'cv' => $perfil['ruta_cv'] !== null && cvFile($perfil['ruta_cv']) !== null,
+        'extras' => (bool) $perfil['tiene_extras'],
+    ];
+    $completitud = 25 * (int) $criterios['datos']
+        + 15 * (int) $criterios['expectativas']
+        + 10 * (int) $criterios['formacion']
+        + 10 * (int) $criterios['experiencia']
+        + 15 * (int) $criterios['competencias']
+        + 20 * (int) $criterios['cv']
+        + 5 * (int) $criterios['extras'];
 
     return [
         'anos_experiencia' => round($meses / 12, 1),
         'meses_experiencia' => $meses,
         'porcentaje_completitud' => $completitud,
+        'criterios_completitud' => $criterios,
     ];
 }
 
