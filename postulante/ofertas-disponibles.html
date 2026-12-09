@@ -82,8 +82,8 @@
       <div class="tm-navbar__right">
         <div class="tm-dropdown">
           <button class="tm-dropdown__toggle" id="profileDropdownBtn">
-            <span class="tm-avatar tm-avatar--sm">CL</span>
-            <span class="tm-navbar__username">Carlos Eduardo Lopez</span>
+            <span class="tm-avatar tm-avatar--sm"></span>
+            <span class="tm-navbar__username"></span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-neutral-500)">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
@@ -91,8 +91,8 @@
           
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
-              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);">Carlos Eduardo Lopez</p>
-              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);">carlos.lopez@example.com</p>
+              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);"></p>
+              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);"></p>
               <span class="tm-badge tm-badge--info" style="margin-top: var(--space-2); display: inline-block;">Postulante</span>
             </div>
             <div style="padding: var(--space-2);">
@@ -118,13 +118,14 @@
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="tm-main tm-page-content">
+      <p id="postulanteAviso" class="tm-text-body" role="status" hidden></p>
       <div class="tm-postulante-dashboard" style="max-width: 1300px; margin: 0 auto;">
         
         <!-- Header de Sección -->
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
           <div>
             <h1 class="tm-text-h1" style="margin-bottom: var(--space-1);">Explora Oportunidades Laborales</h1>
-            <p style="color: var(--color-neutral-600); font-size: var(--text-body);">Vacantes evaluadas por Inteligencia Artificial y ordenadas por compatibilidad con tu experiencia.</p>
+            <p style="color: var(--color-neutral-600); font-size: var(--text-body);">Consulta las vacantes vigentes y guarda las que te interesan.</p>
           </div>
           <div style="display: flex; gap: var(--space-3); align-items: center;">
             <a href="perfil.html" class="tm-btn tm-btn--secondary" style="font-size: var(--text-body-sm);">
@@ -143,11 +144,11 @@
               </svg>
             </div>
             <div>
-              <strong>Compatibilidad destacada del 95%:</strong>
-              <span>Tu perfil cuenta con alta afinidad técnica en <em>Full Stack, Node.js y React</em>. Aplica con prioridad a las ofertas marcadas en verde.</span>
+              <strong>Afinidad con tu perfil</strong>
+              <span>Puedes filtrar por afinidad cuando una oferta tiene una evaluación vigente.</span>
             </div>
           </div>
-          <span class="tm-badge tm-badge--success" style="font-size: 11px; font-weight: 700; white-space: nowrap;">IA Calibrada</span>
+          <span class="tm-badge tm-badge--success" style="font-size: 11px; font-weight: 700; white-space: nowrap;">Evaluaciones vigentes</span>
         </div>
 
         <!-- Panel de Búsqueda y Filtros Dinámicos -->
@@ -159,37 +160,32 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input type="text" id="searchInput" class="tm-form__input" placeholder="Buscar por cargo, empresa o tecnología (ej. React, Node, AWS)...">
+              <input type="text" id="searchInput" class="tm-form__input" maxlength="150" placeholder="Buscar por cargo, empresa o tecnología...">
             </div>
 
             <!-- Filtro por Área -->
             <div>
-              <select id="filterArea" class="tm-form__input">
-                <option value="">Todas las Áreas</option>
-                <option value="tecnologia">Tecnología & Software</option>
-                <option value="datos">Datos & Inteligencia Artificial</option>
-                <option value="diseno">Diseño UI/UX & Producto</option>
-                <option value="cloud">Cloud & Ciberseguridad</option>
-              </select>
+              <select id="filterArea" class="tm-form__input"><option value="">Todas las Áreas</option></select>
             </div>
 
             <!-- Filtro por Modalidad -->
             <div>
               <select id="filterModalidad" class="tm-form__input">
                 <option value="">Todas las Modalidades</option>
-                <option value="remoto">Remoto</option>
-                <option value="hibrido">Híbrido</option>
-                <option value="presencial">Presencial</option>
+                <option value="Remoto">Remoto</option>
+                <option value="Hibrido">Híbrido</option>
+                <option value="Presencial">Presencial</option>
               </select>
             </div>
 
-            <!-- Filtro por Nivel Match IA -->
+            <!-- Filtro por Nivel Afinidad -->
             <div>
               <select id="filterMatch" class="tm-form__input">
-                <option value="">Cualquier Match IA</option>
-                <option value="90">Solo Match &gt; 90%</option>
-                <option value="85">Solo Match &gt; 85%</option>
-                <option value="80">Solo Match &gt; 80%</option>
+                <option value="">Cualquier Afinidad</option>
+                <option value="88" hidden>Solo Match ≥ 88%</option>
+                <option value="90">Solo Match ≥ 90%</option>
+                <option value="85">Solo Match ≥ 85%</option>
+                <option value="80">Solo Match ≥ 80%</option>
               </select>
             </div>
 
@@ -206,9 +202,10 @@
           <div class="tm-quick-pills">
             <span class="tm-quick-pills__label">Atajos:</span>
             <button class="tm-pill-btn tm-pill-btn--active" data-pill="all">Todas</button>
+            <button type="button" class="tm-pill-btn" data-pill="favoritas">Favoritas</button>
             <button class="tm-pill-btn" data-pill="match-high">
               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-1px; margin-right:4px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              Alto Match (>88%)
+              Alto Match (≥88%)
             </button>
             <button class="tm-pill-btn" data-pill="remoto">
               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-1px; margin-right:4px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -223,548 +220,22 @@
         <!-- Encabezado de Resultados -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-5); flex-wrap: wrap; gap: var(--space-3);">
           <div>
-            <span style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900); font-size: 1.05rem;" id="resultsCount">8</span>
+            <span style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900); font-size: 1.05rem;" id="resultsCount">0</span>
             <span style="color: var(--color-neutral-600); font-size: var(--text-body-sm);"> vacantes encontradas para tu perfil</span>
           </div>
 
           <div style="display: flex; align-items: center; gap: var(--space-2);">
             <label for="sortSelect" style="font-size: var(--text-body-sm); color: var(--color-neutral-600); white-space: nowrap;">Ordenar por:</label>
             <select id="sortSelect" class="tm-form__input" style="width: auto; padding: 6px 12px; font-size: var(--text-body-sm);">
-              <option value="match-desc">Mayor Compatibilidad IA</option>
-              <option value="date-desc">Más Recientes</option>
-              <option value="salary-desc">Mayor Salario</option>
+              <option value="match">Mayor afinidad</option>
+              <option value="fecha" selected>Más Recientes</option>
+              <option value="salario">Mayor Salario</option>
             </select>
           </div>
         </div>
 
         <!-- Grid de Ofertas Laborales -->
-        <div class="tm-jobs-grid" id="jobsGrid">
-
-          <!-- Oferta 1 (TechCorp - 95%) -->
-          <div class="tm-job-card tm-job-card--featured" 
-               data-id="1" 
-               data-area="tecnologia" 
-               data-modalidad="remoto" 
-               data-match="95" 
-               data-date="2026-10-02" 
-               data-salary="4800" 
-               data-skills="react node.js typescript docker aws sql postgresql" 
-               data-title="Desarrollador Full Stack Senior" 
-               data-company="TechCorp Internacional S.A.">
-            <div>
-              <div class="tm-job-card__header">
-                <div class="tm-job-card__company-box">
-                  <div class="tm-job-card__logo" style="background: linear-gradient(135deg, #1A1A2E, #2D2D44);">TC</div>
-                  <div>
-                    <p class="tm-job-card__company-name">TechCorp Internacional S.A.</p>
-                    <span class="tm-job-card__location">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                      Lima, Perú (Global)
-                    </span>
-                  </div>
-                </div>
-                <div class="tm-job-card__match-badge tm-job-card__match-badge--high">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  95% Match IA
-                </div>
-              </div>
-
-              <h2 class="tm-job-card__title">
-                <a href="oferta-detalle.html">Desarrollador Full Stack Senior</a>
-              </h2>
-
-              <div class="tm-job-card__badges">
-                <span class="tm-badge tm-badge--info">100% Remoto</span>
-                <span class="tm-badge tm-badge--neutral">Jornada Completa</span>
-                <span class="tm-badge tm-badge--neutral">Senior</span>
-              </div>
-
-              <p class="tm-job-card__desc">
-                Liderar la arquitectura e implementación de soluciones SaaS de alto rendimiento, diseñando microservicios escalables con Node.js y aplicaciones web reactivas con React.
-              </p>
-
-              <div class="tm-job-card__skills">
-                <span class="tm-job-card__skill tm-job-card__skill--matched">React</span>
-                <span class="tm-job-card__skill tm-job-card__skill--matched">Node.js</span>
-                <span class="tm-job-card__skill tm-job-card__skill--matched">TypeScript</span>
-                <span class="tm-job-card__skill tm-job-card__skill--matched">Docker</span>
-                <span class="tm-job-card__skill">AWS</span>
-              </div>
-            </div>
-
-            <div class="tm-job-card__footer">
-              <div class="tm-job-card__salary">
-                <span>$3,800 - $4,800 USD</span>
-                <span class="tm-job-card__salary-period">Publicada hace 2 horas</span>
-              </div>
-              <div class="tm-job-card__actions">
-                <button class="tm-btn-bookmark" onclick="toggleBookmark(this, 'Desarrollador Full Stack Senior')" title="Guardar oferta">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </button>
-                <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Detalle</a>
-                <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalPostulacion('Desarrollador Full Stack Senior', 'TechCorp Internacional S.A.', '95%', '$3,800 - $4,800 USD')">Aplicar</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Oferta 2 (Digital Innovations - 92%) -->
-          <div class="tm-job-card tm-job-card--featured" 
-               data-id="2" 
-               data-area="tecnologia" 
-               data-modalidad="remoto" 
-               data-match="92" 
-               data-date="2026-10-02" 
-               data-salary="4200" 
-               data-skills="node.js nestjs postgresql redis docker microservicios" 
-               data-title="Backend Engineer Node.js & Microservicios" 
-               data-company="Digital Innovations Lab">
-            <div>
-              <div class="tm-job-card__header">
-                <div class="tm-job-card__company-box">
-                  <div class="tm-job-card__logo" style="background: linear-gradient(135deg, #0D47A1, #1976D2);">DI</div>
-                  <div>
-                    <p class="tm-job-card__company-name">Digital Innovations Lab</p>
-                    <span class="tm-job-card__location">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                      Bogotá, Colombia
-                    </span>
-                  </div>
-                </div>
-                <div class="tm-job-card__match-badge tm-job-card__match-badge--high">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  92% Match IA
-                </div>
-              </div>
-
-              <h2 class="tm-job-card__title">
-                <a href="oferta-detalle.html">Backend Engineer Node.js & Microservicios</a>
-              </h2>
-
-              <div class="tm-job-card__badges">
-                <span class="tm-badge tm-badge--info">Remoto</span>
-                <span class="tm-badge tm-badge--neutral">Tiempo Completo</span>
-                <span class="tm-badge tm-badge--neutral">Semi-Senior / Senior</span>
-              </div>
-
-              <p class="tm-job-card__desc">
-                Desarrollo y optimización de APIs RESTful y eventos asíncronos con Kafka, bases de datos PostgreSQL optimizadas y arquitectura hexagonal limpia.
-              </p>
-
-              <div class="tm-job-card__skills">
-                <span class="tm-job-card__skill tm-job-card__skill--matched">Node.js</span>
-                <span class="tm-job-card__skill tm-job-card__skill--matched">PostgreSQL</span>
-                <span class="tm-job-card__skill tm-job-card__skill--matched">Docker</span>
-                <span class="tm-job-card__skill">NestJS</span>
-                <span class="tm-job-card__skill">Redis</span>
-              </div>
-            </div>
-
-            <div class="tm-job-card__footer">
-              <div class="tm-job-card__salary">
-                <span>$3,500 - $4,200 USD</span>
-                <span class="tm-job-card__salary-period">Publicada hoy</span>
-              </div>
-              <div class="tm-job-card__actions">
-                <button class="tm-btn-bookmark" onclick="toggleBookmark(this, 'Backend Engineer Node.js')" title="Guardar oferta">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </button>
-                <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Detalle</a>
-                <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalPostulacion('Backend Engineer Node.js & Microservicios', 'Digital Innovations Lab', '92%', '$3,500 - $4,200 USD')">Aplicar</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Oferta 3 (PixelCraft - 88%) -->
-          <div class="tm-job-card" 
-               data-id="3" 
-               data-area="tecnologia" 
-               data-modalidad="remoto" 
-               data-match="88" 
-               data-date="2026-09-30" 
-               data-salary="4000" 
-               data-skills="react next.js typescript tailwindcss jest redux" 
-               data-title="Frontend Lead Developer (React & Next.js)" 
-               data-company="PixelCraft Studios">
-            <div>
-              <div class="tm-job-card__header">
-                <div class="tm-job-card__company-box">
-                  <div class="tm-job-card__logo" style="background: linear-gradient(135deg, #4A148C, #7B1FA2);">PC</div>
-                  <div>
-                    <p class="tm-job-card__company-name">PixelCraft Studios</p>
-                    <span class="tm-job-card__location">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                      CDMX, México
-                    </span>
-                  </div>
-                </div>
-                <div class="tm-job-card__match-badge tm-job-card__match-badge--high">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  88% Match IA
-                </div>
-              </div>
-
-              <h2 class="tm-job-card__title">
-                <a href="oferta-detalle.html">Frontend Lead Developer (React & Next.js)</a>
-              </h2>
-
-              <div class="tm-job-card__badges">
-                <span class="tm-badge tm-badge--info">Remoto</span>
-                <span class="tm-badge tm-badge--neutral">Senior Lead</span>
-              </div>
-
-              <p class="tm-job-card__desc">
-                Construcción de interfaces de usuario vanguardistas con SSR, component library personalizada en TypeScript y optimización de métricas Core Web Vitals.
-              </p>
-
-              <div class="tm-job-card__skills">
-                <span class="tm-job-card__skill tm-job-card__skill--matched">React</span>
-                <span class="tm-job-card__skill tm-job-card__skill--matched">TypeScript</span>
-                <span class="tm-job-card__skill">Next.js</span>
-                <span class="tm-job-card__skill">TailwindCSS</span>
-              </div>
-            </div>
-
-            <div class="tm-job-card__footer">
-              <div class="tm-job-card__salary">
-                <span>$3,200 - $4,000 USD</span>
-                <span class="tm-job-card__salary-period">Publicada hace 2 días</span>
-              </div>
-              <div class="tm-job-card__actions">
-                <button class="tm-btn-bookmark" onclick="toggleBookmark(this, 'Frontend Lead Developer')" title="Guardar oferta">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </button>
-                <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Detalle</a>
-                <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalPostulacion('Frontend Lead Developer (React & Next.js)', 'PixelCraft Studios', '88%', '$3,200 - $4,000 USD')">Aplicar</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Oferta 4 (Nexus Cloud - 89%) -->
-          <div class="tm-job-card" 
-               data-id="4" 
-               data-area="cloud" 
-               data-modalidad="hibrido" 
-               data-match="89" 
-               data-date="2026-10-01" 
-               data-salary="5500" 
-               data-skills="aws terraform docker kubernetes ci/cd linux" 
-               data-title="Arquitecto de Soluciones Cloud & DevOps" 
-               data-company="Nexus Cloud Systems">
-            <div>
-              <div class="tm-job-card__header">
-                <div class="tm-job-card__company-box">
-                  <div class="tm-job-card__logo" style="background: linear-gradient(135deg, #E65100, #F57C00);">NC</div>
-                  <div>
-                    <p class="tm-job-card__company-name">Nexus Cloud Systems</p>
-                    <span class="tm-job-card__location">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                      Santiago, Chile
-                    </span>
-                  </div>
-                </div>
-                <div class="tm-job-card__match-badge tm-job-card__match-badge--high">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  89% Match IA
-                </div>
-              </div>
-
-              <h2 class="tm-job-card__title">
-                <a href="oferta-detalle.html">Arquitecto de Soluciones Cloud & DevOps</a>
-              </h2>
-
-              <div class="tm-job-card__badges">
-                <span class="tm-badge tm-badge--warning">Híbrido</span>
-                <span class="tm-badge tm-badge--neutral">Senior</span>
-              </div>
-
-              <p class="tm-job-card__desc">
-                Infraestructura como código (IaC), orquestación de clústeres Kubernetes en AWS y gobernanza de despliegues continuos seguros.
-              </p>
-
-              <div class="tm-job-card__skills">
-                <span class="tm-job-card__skill tm-job-card__skill--matched">Docker</span>
-                <span class="tm-job-card__skill tm-job-card__skill--matched">CI/CD</span>
-                <span class="tm-job-card__skill">AWS</span>
-                <span class="tm-job-card__skill">Kubernetes</span>
-              </div>
-            </div>
-
-            <div class="tm-job-card__footer">
-              <div class="tm-job-card__salary">
-                <span>$4,200 - $5,500 USD</span>
-                <span class="tm-job-card__salary-period">Publicada ayer</span>
-              </div>
-              <div class="tm-job-card__actions">
-                <button class="tm-btn-bookmark" onclick="toggleBookmark(this, 'Arquitecto Cloud & DevOps')" title="Guardar oferta">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </button>
-                <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Detalle</a>
-                <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalPostulacion('Arquitecto de Soluciones Cloud & DevOps', 'Nexus Cloud Systems', '89%', '$4,200 - $5,500 USD')">Aplicar</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Oferta 5 (DataSphere - 85%) -->
-          <div class="tm-job-card" 
-               data-id="5" 
-               data-area="datos" 
-               data-modalidad="hibrido" 
-               data-match="85" 
-               data-date="2026-09-29" 
-               data-salary="4500" 
-               data-skills="python sql airflow fastap spark bigquery" 
-               data-title="Data Engineer & AI Pipeline Specialist" 
-               data-company="DataSphere Analytics">
-            <div>
-              <div class="tm-job-card__header">
-                <div class="tm-job-card__company-box">
-                  <div class="tm-job-card__logo" style="background: linear-gradient(135deg, #004D40, #00796B);">DS</div>
-                  <div>
-                    <p class="tm-job-card__company-name">DataSphere Analytics</p>
-                    <span class="tm-job-card__location">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                      Buenos Aires, Argentina
-                    </span>
-                  </div>
-                </div>
-                <div class="tm-job-card__match-badge tm-job-card__match-badge--mid">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  85% Match IA
-                </div>
-              </div>
-
-              <h2 class="tm-job-card__title">
-                <a href="oferta-detalle.html">Data Engineer & AI Pipeline Specialist</a>
-              </h2>
-
-              <div class="tm-job-card__badges">
-                <span class="tm-badge tm-badge--warning">Híbrido</span>
-                <span class="tm-badge tm-badge--neutral">Mid-Senior</span>
-              </div>
-
-              <p class="tm-job-card__desc">
-                Desarrollo de pipelines ETL/ELT con Apache Airflow, ingestión de flujos de datos en tiempo real y preparación de datasets para modelos de machine learning.
-              </p>
-
-              <div class="tm-job-card__skills">
-                <span class="tm-job-card__skill tm-job-card__skill--matched">Python</span>
-                <span class="tm-job-card__skill tm-job-card__skill--matched">SQL</span>
-                <span class="tm-job-card__skill">Airflow</span>
-                <span class="tm-job-card__skill">FastAPI</span>
-              </div>
-            </div>
-
-            <div class="tm-job-card__footer">
-              <div class="tm-job-card__salary">
-                <span>$3,600 - $4,500 USD</span>
-                <span class="tm-job-card__salary-period">Publicada hace 3 días</span>
-              </div>
-              <div class="tm-job-card__actions">
-                <button class="tm-btn-bookmark" onclick="toggleBookmark(this, 'Data Engineer')" title="Guardar oferta">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </button>
-                <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Detalle</a>
-                <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalPostulacion('Data Engineer & AI Pipeline Specialist', 'DataSphere Analytics', '85%', '$3,600 - $4,500 USD')">Aplicar</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Oferta 6 (InnovaFintech - 82%) -->
-          <div class="tm-job-card" 
-               data-id="6" 
-               data-area="diseno" 
-               data-modalidad="remoto" 
-               data-match="82" 
-               data-date="2026-09-28" 
-               data-salary="3600" 
-               data-skills="figma ux research design systems prototyping mobile" 
-               data-title="Senior Product Designer UI/UX" 
-               data-company="InnovaFintech Corp">
-            <div>
-              <div class="tm-job-card__header">
-                <div class="tm-job-card__company-box">
-                  <div class="tm-job-card__logo" style="background: linear-gradient(135deg, #311B92, #512DA8);">IF</div>
-                  <div>
-                    <p class="tm-job-card__company-name">InnovaFintech Corp</p>
-                    <span class="tm-job-card__location">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                      Medellín, Colombia
-                    </span>
-                  </div>
-                </div>
-                <div class="tm-job-card__match-badge tm-job-card__match-badge--mid">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  82% Match IA
-                </div>
-              </div>
-
-              <h2 class="tm-job-card__title">
-                <a href="oferta-detalle.html">Senior Product Designer UI/UX</a>
-              </h2>
-
-              <div class="tm-job-card__badges">
-                <span class="tm-badge tm-badge--info">Remoto</span>
-                <span class="tm-badge tm-badge--neutral">Senior</span>
-              </div>
-
-              <p class="tm-job-card__desc">
-                Diseñar experiencias de usuario en banca digital y plataformas de pago, liderando flujos de usuario, investigación cualitativa y sistema de diseño en Figma.
-              </p>
-
-              <div class="tm-job-card__skills">
-                <span class="tm-job-card__skill">Figma</span>
-                <span class="tm-job-card__skill">Design Systems</span>
-                <span class="tm-job-card__skill">UX Research</span>
-                <span class="tm-job-card__skill">Prototyping</span>
-              </div>
-            </div>
-
-            <div class="tm-job-card__footer">
-              <div class="tm-job-card__salary">
-                <span>$2,800 - $3,600 USD</span>
-                <span class="tm-job-card__salary-period">Publicada hace 4 días</span>
-              </div>
-              <div class="tm-job-card__actions">
-                <button class="tm-btn-bookmark" onclick="toggleBookmark(this, 'Senior Product Designer')" title="Guardar oferta">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </button>
-                <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Detalle</a>
-                <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalPostulacion('Senior Product Designer UI/UX', 'InnovaFintech Corp', '82%', '$2,800 - $3,600 USD')">Aplicar</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Oferta 7 (Global QA - 79%) -->
-          <div class="tm-job-card" 
-               data-id="7" 
-               data-area="tecnologia" 
-               data-modalidad="presencial" 
-               data-match="79" 
-               data-date="2026-09-27" 
-               data-salary="3000" 
-               data-skills="cypress playwright typescript ci/cd automated-testing" 
-               data-title="QA Automation Engineer (Cypress / Playwright)" 
-               data-company="Global QA Solutions">
-            <div>
-              <div class="tm-job-card__header">
-                <div class="tm-job-card__company-box">
-                  <div class="tm-job-card__logo" style="background: linear-gradient(135deg, #37474F, #546E7A);">GQ</div>
-                  <div>
-                    <p class="tm-job-card__company-name">Global QA Solutions</p>
-                    <span class="tm-job-card__location">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                      Lima, Perú (San Isidro)
-                    </span>
-                  </div>
-                </div>
-                <div class="tm-job-card__match-badge tm-job-card__match-badge--mid">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  79% Match IA
-                </div>
-              </div>
-
-              <h2 class="tm-job-card__title">
-                <a href="oferta-detalle.html">QA Automation Engineer (Cypress / Playwright)</a>
-              </h2>
-
-              <div class="tm-job-card__badges">
-                <span class="tm-badge tm-badge--neutral">Presencial</span>
-                <span class="tm-badge tm-badge--neutral">Semi-Senior</span>
-              </div>
-
-              <p class="tm-job-card__desc">
-                Creación y mantenimiento de suites automatizadas de pruebas end-to-end e integración con pipelines de GitHub Actions.
-              </p>
-
-              <div class="tm-job-card__skills">
-                <span class="tm-job-card__skill tm-job-card__skill--matched">TypeScript</span>
-                <span class="tm-job-card__skill tm-job-card__skill--matched">CI/CD</span>
-                <span class="tm-job-card__skill">Cypress</span>
-                <span class="tm-job-card__skill">Playwright</span>
-              </div>
-            </div>
-
-            <div class="tm-job-card__footer">
-              <div class="tm-job-card__salary">
-                <span>$2,400 - $3,000 USD</span>
-                <span class="tm-job-card__salary-period">Publicada hace 5 días</span>
-              </div>
-              <div class="tm-job-card__actions">
-                <button class="tm-btn-bookmark" onclick="toggleBookmark(this, 'QA Automation Engineer')" title="Guardar oferta">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </button>
-                <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Detalle</a>
-                <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalPostulacion('QA Automation Engineer (Cypress / Playwright)', 'Global QA Solutions', '79%', '$2,400 - $3,000 USD')">Aplicar</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Oferta 8 (SecureNet - 75%) -->
-          <div class="tm-job-card" 
-               data-id="8" 
-               data-area="cloud" 
-               data-modalidad="hibrido" 
-               data-match="75" 
-               data-date="2026-09-25" 
-               data-salary="4300" 
-               data-skills="owasp pentesting docker devsecops linux api-security" 
-               data-title="Especialista en Seguridad de Aplicaciones (AppSec)" 
-               data-company="SecureNet Defense">
-            <div>
-              <div class="tm-job-card__header">
-                <div class="tm-job-card__company-box">
-                  <div class="tm-job-card__logo" style="background: linear-gradient(135deg, #212121, #424242);">SN</div>
-                  <div>
-                    <p class="tm-job-card__company-name">SecureNet Defense</p>
-                    <span class="tm-job-card__location">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                      San José, Costa Rica
-                    </span>
-                  </div>
-                </div>
-                <div class="tm-job-card__match-badge tm-job-card__match-badge--mid">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  75% Match IA
-                </div>
-              </div>
-
-              <h2 class="tm-job-card__title">
-                <a href="oferta-detalle.html">Especialista en Seguridad de Aplicaciones (AppSec)</a>
-              </h2>
-
-              <div class="tm-job-card__badges">
-                <span class="tm-badge tm-badge--warning">Híbrido</span>
-                <span class="tm-badge tm-badge--neutral">Senior</span>
-              </div>
-
-              <p class="tm-job-card__desc">
-                Análisis de código estático y dinámico (SAST/DAST), mitigación de vulnerabilidades OWASP Top 10 y auditoría de seguridad en microservicios.
-              </p>
-
-              <div class="tm-job-card__skills">
-                <span class="tm-job-card__skill tm-job-card__skill--matched">Docker</span>
-                <span class="tm-job-card__skill">OWASP</span>
-                <span class="tm-job-card__skill">DevSecOps</span>
-                <span class="tm-job-card__skill">Pentesting</span>
-              </div>
-            </div>
-
-            <div class="tm-job-card__footer">
-              <div class="tm-job-card__salary">
-                <span>$3,400 - $4,300 USD</span>
-                <span class="tm-job-card__salary-period">Publicada hace 1 semana</span>
-              </div>
-              <div class="tm-job-card__actions">
-                <button class="tm-btn-bookmark" onclick="toggleBookmark(this, 'Especialista AppSec')" title="Guardar oferta">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </button>
-                <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Detalle</a>
-                <button class="tm-btn tm-btn--primary tm-btn--sm" onclick="abrirModalPostulacion('Especialista en Seguridad de Aplicaciones (AppSec)', 'SecureNet Defense', '75%', '$3,400 - $4,300 USD')">Aplicar</button>
-              </div>
-            </div>
-          </div>
-
-        </div>
+        <div class="tm-jobs-grid" id="jobsGrid"></div>
 
         <!-- Estado Vacío (cuando los filtros no arrojan resultados) -->
         <div class="tm-empty-state" id="emptyState" style="display: none;">
@@ -791,20 +262,21 @@
       <div class="tm-modal__header">
         <div>
           <h2 class="tm-modal__title" style="margin-bottom: 2px;">Postular a la Vacante</h2>
-          <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);" id="modalOfertaSubtitle">TechCorp Internacional S.A.</p>
+          <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);" id="modalOfertaSubtitle"></p>
         </div>
         <button class="tm-modal__close" onclick="cerrarModalPostulacion()" aria-label="Cerrar modal">&times;</button>
       </div>
 
       <div class="tm-modal__body">
-        <form id="formPostulacionRapida" onsubmit="enviarPostulacion(event)">
+        <form method="post" id="formPostulacionRapida" onsubmit="enviarPostulacion(event)">
+          <p class="tm-text-body" data-modal-error role="status" hidden></p>
           <!-- Resumen de compatibilidad -->
           <div style="background: var(--color-neutral-50); border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); display: flex; align-items: center; justify-content: space-between;">
             <div>
               <p style="font-size: var(--text-caption); text-transform: uppercase; color: var(--color-neutral-500); font-weight: 700; margin: 0;">Puesto seleccionado</p>
-              <p style="font-weight: 700; color: var(--color-neutral-900); margin: 2px 0 0;" id="modalOfertaTitle">Desarrollador Full Stack Senior</p>
+              <p style="font-weight: 700; color: var(--color-neutral-900); margin: 2px 0 0;" id="modalOfertaTitle"></p>
             </div>
-            <span class="tm-badge tm-badge--success" id="modalOfertaMatch" style="font-weight: 700;">95% Match</span>
+            <span class="tm-badge tm-badge--success" id="modalOfertaMatch" style="font-weight: 700;"></span>
           </div>
 
           <!-- Selección de CV -->
@@ -815,8 +287,8 @@
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
               </svg>
               <div style="flex: 1;">
-                <p style="margin: 0; font-weight: 600; font-size: var(--text-body-sm); color: var(--color-primary-900);">CV_Carlos_Eduardo_Lopez_2026.pdf</p>
-                <p style="margin: 0; font-size: var(--text-caption); color: var(--color-primary-700);">Cargado en Mi Perfil (2.4 MB) • Verificado</p>
+                <p style="margin: 0; font-weight: 600; font-size: var(--text-body-sm); color: var(--color-primary-900);" id="modalCvNombre"></p>
+                <p style="margin: 0; font-size: var(--text-caption); color: var(--color-primary-700);" id="modalCvEstado"></p>
               </div>
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
@@ -824,13 +296,13 @@
 
           <!-- Pretensión Salarial -->
           <div class="tm-form__group">
-            <label class="tm-form__label" for="salarioPretension">Pretensión Salarial Mensual (USD) *</label>
-            <input type="text" id="salarioPretension" class="tm-form__input" value="$3,800 USD" required>
-            <span style="font-size: var(--text-caption); color: var(--color-neutral-500); margin-top: 4px; display: block;" id="modalRangoSalarial">
-              Rango de la oferta: $3,800 - $4,800 USD
-            </span>
+            <label class="tm-form__label" for="salarioPretension">Pretensión Salarial Mensual</label>
+            <input type="number" id="salarioPretension" class="tm-form__input" min="0" step="0.01">
+            <span style="font-size: var(--text-caption); color: var(--color-neutral-500); margin-top: 4px; display: block;" id="modalRangoSalarial"></span>
           </div>
 
+                          <div class="tm-form__group"><label class="tm-form__label" for="moneda_pretension">Moneda de la pretensión</label><input id="moneda_pretension" name="moneda_pretension" type="text" class="tm-form__input" maxlength="3" placeholder="PEN"></div>
+                <div class="tm-form__group"><label class="tm-form__label" for="disponibilidad">Disponibilidad</label><input id="disponibilidad" name="disponibilidad" type="text" class="tm-form__input" maxlength="100"></div>
           <!-- Mensaje / Carta breve -->
           <div class="tm-form__group">
             <label class="tm-form__label" for="mensajePostulacion">Nota o Mensaje para el Reclutador (Opcional)</label>
@@ -855,7 +327,7 @@
           </div>
           <h3 style="font-family: var(--font-family-heading); font-size: 1.35rem; color: var(--color-neutral-900); margin-bottom: var(--space-2);">¡Postulación Enviada con Éxito!</h3>
           <p style="color: var(--color-neutral-600); font-size: var(--text-body); max-width: 420px; margin: 0 auto var(--space-6);">
-            Tu perfil ha ingresado a la bandeja de selección prioritaria gracias a tu alta compatibilidad. Puedes dar seguimiento en la sección <strong>Mis Aplicaciones</strong>.
+            Tu postulación y el CV enviado están disponibles en Mis Aplicaciones.
           </p>
           <div style="display: flex; gap: var(--space-3); justify-content: center;">
             <button class="tm-btn tm-btn--secondary" onclick="cerrarModalPostulacion()">Seguir Explorando</button>
@@ -875,242 +347,8 @@
   </div>
 
   <!-- SCRIPT DE LÓGICA DE FILTRADO Y ACCIONES -->
-  <script>
-    // Toggle de Sidebar
-    const sidebarToggle = document.getElementById('sidebarToggle');
-    const sidebar = document.getElementById('tmSidebar');
-    if (sidebarToggle && sidebar) {
-      sidebarToggle.addEventListener('click', () => {
-        document.body.classList.toggle('tm-sidebar-collapsed');
-      });
-    }
 
-    // Dropdown de Perfil
-    const profileDropdownBtn = document.getElementById('profileDropdownBtn');
-    const profileDropdownMenu = document.getElementById('profileDropdownMenu');
-    if (profileDropdownBtn && profileDropdownMenu) {
-      profileDropdownBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        profileDropdownMenu.classList.toggle('is-active');
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!profileDropdownBtn.contains(e.target)) {
-          profileDropdownMenu.classList.remove('is-active');
-        }
-      });
-    }
-
-
-    // Notificaciones Toast con SVG
-    function showToast(message, type = 'success') {
-      const toast = document.getElementById('tmToast');
-      const toastMsg = document.getElementById('toastMessage');
-      const toastIcon = document.getElementById('toastIcon');
-      if (toast && toastMsg) {
-        toastMsg.textContent = message;
-        if (type === 'saved') {
-          toastIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
-        } else if (type === 'info') {
-          toastIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
-        } else {
-          toastIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
-        }
-        toast.style.transform = 'translateY(0)';
-        toast.style.opacity = '1';
-        setTimeout(() => {
-          toast.style.transform = 'translateY(100px)';
-          toast.style.opacity = '0';
-        }, 3200);
-      }
-    }
-
-    // Toggle Bookmark / Guardar Vacante
-    function toggleBookmark(btn, jobTitle) {
-      btn.classList.toggle('tm-btn-bookmark--active');
-      const svg = btn.querySelector('svg');
-      if (btn.classList.contains('tm-btn-bookmark--active')) {
-        svg.setAttribute('fill', 'currentColor');
-        showToast(`Oferta "${jobTitle}" guardada en tus favoritos`, 'saved');
-      } else {
-        svg.setAttribute('fill', 'none');
-        showToast(`Oferta removida de tus favoritos`, 'info');
-      }
-    }
-
-    // FILTRADO DINÁMICO EN TIEMPO REAL
-    const searchInput = document.getElementById('searchInput');
-    const filterArea = document.getElementById('filterArea');
-    const filterModalidad = document.getElementById('filterModalidad');
-    const filterMatch = document.getElementById('filterMatch');
-    const btnClearFilters = document.getElementById('btnClearFilters');
-    const quickPills = document.querySelectorAll('.tm-pill-btn');
-    const jobsGrid = document.getElementById('jobsGrid');
-    const resultsCount = document.getElementById('resultsCount');
-    const emptyState = document.getElementById('emptyState');
-    const sortSelect = document.getElementById('sortSelect');
-
-    let activePillFilter = 'all';
-
-    function aplicarFiltros() {
-      const query = searchInput.value.toLowerCase().trim();
-      const area = filterArea.value.toLowerCase();
-      const modalidad = filterModalidad.value.toLowerCase();
-      const matchMin = parseInt(filterMatch.value) || 0;
-
-      const cards = jobsGrid.querySelectorAll('.tm-job-card');
-      let visibles = 0;
-
-      cards.forEach(card => {
-        const title = card.getAttribute('data-title').toLowerCase();
-        const company = card.getAttribute('data-company').toLowerCase();
-        const cardArea = card.getAttribute('data-area').toLowerCase();
-        const cardModalidad = card.getAttribute('data-modalidad').toLowerCase();
-        const cardMatch = parseInt(card.getAttribute('data-match')) || 0;
-        const skills = (card.getAttribute('data-skills') || '').toLowerCase();
-
-        // Chequeo de búsqueda
-        const matchQuery = !query || 
-                           title.includes(query) || 
-                           company.includes(query) || 
-                           skills.includes(query);
-
-        // Chequeo de área
-        const matchArea = !area || cardArea === area;
-
-        // Chequeo de modalidad
-        const matchModalidad = !modalidad || cardModalidad === modalidad;
-
-        // Chequeo de match IA
-        const matchScore = cardMatch >= matchMin;
-
-        // Chequeo de pill activo
-        let matchPill = true;
-        if (activePillFilter === 'match-high') {
-          matchPill = cardMatch >= 88;
-        } else if (activePillFilter === 'remoto') {
-          matchPill = cardModalidad === 'remoto';
-        } else if (activePillFilter === 'hibrido') {
-          matchPill = cardModalidad === 'hibrido';
-        } else if (activePillFilter === 'stack-react') {
-          matchPill = skills.includes('react');
-        } else if (activePillFilter === 'stack-node') {
-          matchPill = skills.includes('node');
-        }
-
-        if (matchQuery && matchArea && matchModalidad && matchScore && matchPill) {
-          card.style.display = 'flex';
-          visibles++;
-        } else {
-          card.style.display = 'none';
-        }
-      });
-
-      resultsCount.textContent = visibles;
-      if (visibles === 0) {
-        emptyState.style.display = 'block';
-      } else {
-        emptyState.style.display = 'none';
-      }
-    }
-
-    // Ordenamiento dinámico
-    function ordenarOfertas() {
-      const sortType = sortSelect.value;
-      const cards = Array.from(jobsGrid.querySelectorAll('.tm-job-card'));
-
-      cards.sort((a, b) => {
-        if (sortType === 'match-desc') {
-          return parseInt(b.getAttribute('data-match')) - parseInt(a.getAttribute('data-match'));
-        } else if (sortType === 'date-desc') {
-          return new Date(b.getAttribute('data-date')) - new Date(a.getAttribute('data-date'));
-        } else if (sortType === 'salary-desc') {
-          return parseInt(b.getAttribute('data-salary')) - parseInt(a.getAttribute('data-salary'));
-        }
-        return 0;
-      });
-
-      cards.forEach(card => jobsGrid.appendChild(card));
-    }
-
-    // Listeners para filtros
-    searchInput.addEventListener('input', aplicarFiltros);
-    filterArea.addEventListener('change', aplicarFiltros);
-    filterModalidad.addEventListener('change', aplicarFiltros);
-    filterMatch.addEventListener('change', aplicarFiltros);
-    sortSelect.addEventListener('change', ordenarOfertas);
-
-    // Pills de atajo
-    quickPills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        quickPills.forEach(p => p.classList.remove('tm-pill-btn--active'));
-        pill.classList.add('tm-pill-btn--active');
-        activePillFilter = pill.getAttribute('data-pill');
-        aplicarFiltros();
-      });
-    });
-
-    // Limpiar todos los filtros
-    function resetAllFilters() {
-      searchInput.value = '';
-      filterArea.value = '';
-      filterModalidad.value = '';
-      filterMatch.value = '';
-      activePillFilter = 'all';
-      quickPills.forEach(p => p.classList.remove('tm-pill-btn--active'));
-      const allPill = document.querySelector('[data-pill="all"]');
-      if (allPill) allPill.classList.add('tm-pill-btn--active');
-      aplicarFiltros();
-    }
-
-    if (btnClearFilters) {
-      btnClearFilters.addEventListener('click', resetAllFilters);
-    }
-
-    // MODAL DE POSTULACIÓN RÁPIDA
-    const modalPostulacion = document.getElementById('modalPostulacion');
-    const modalOfertaTitle = document.getElementById('modalOfertaTitle');
-    const modalOfertaSubtitle = document.getElementById('modalOfertaSubtitle');
-    const modalOfertaMatch = document.getElementById('modalOfertaMatch');
-    const modalRangoSalarial = document.getElementById('modalRangoSalarial');
-    const formPostulacionRapida = document.getElementById('formPostulacionRapida');
-    const modalExitoState = document.getElementById('modalExitoState');
-
-    function abrirModalPostulacion(title, company, match, salary) {
-      modalOfertaTitle.textContent = title;
-      modalOfertaSubtitle.textContent = company;
-      modalOfertaMatch.textContent = match + ' Match';
-      modalRangoSalarial.textContent = 'Rango de la oferta: ' + salary;
-
-      formPostulacionRapida.style.display = 'block';
-      modalExitoState.style.display = 'none';
-
-      modalPostulacion.style.display = 'flex';
-      document.body.style.overflow = 'hidden';
-    }
-
-    function cerrarModalPostulacion() {
-      modalPostulacion.style.display = 'none';
-      document.body.style.overflow = '';
-    }
-
-    function enviarPostulacion(e) {
-      e.preventDefault();
-      const btn = document.getElementById('btnEnviarPostulacion');
-      btn.disabled = true;
-      btn.innerHTML = `
-        <svg class="tm-spin" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
-        Procesando postulación...
-      `;
-
-      setTimeout(() => {
-        btn.disabled = false;
-        btn.innerHTML = 'Enviar Postulación';
-        formPostulacionRapida.style.display = 'none';
-        modalExitoState.style.display = 'block';
-        showToast('¡Postulación enviada exitosamente!', 'success');
-      }, 750);
-    }
-  </script>
+  <script src="../js/services/postulante.js" defer></script>
+  <script src="../js/services/postulante-vistas.js" defer></script>
 </body>
 </html>

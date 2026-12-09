@@ -57,14 +57,14 @@
       <div class="tm-navbar__right">
         <div class="tm-dropdown">
           <button class="tm-dropdown__toggle" id="profileDropdownBtn">
-            <span class="tm-avatar tm-avatar--sm">CL</span>
-            <span class="tm-navbar__username">Carlos Eduardo Lopez</span>
+            <span class="tm-avatar tm-avatar--sm"></span>
+            <span class="tm-navbar__username"></span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-neutral-500)"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
-              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);">Carlos Eduardo Lopez</p>
+              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);"></p>
               <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);">Postulante</p>
             </div>
             <div style="padding: var(--space-2);">
@@ -72,9 +72,9 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                 Mi Perfil
               </a>
-              <a href="#" class="tm-dropdown__item">
+              <a href="perfil.html#tabCV" class="tm-dropdown__item">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-                Configuración
+                CV y preferencias
               </a>
             </div>
             <div style="padding: var(--space-2); border-top: 1px solid var(--color-neutral-200);">
@@ -90,6 +90,7 @@
 
     <!-- Contenido Principal -->
     <main class="tm-main">
+      <p id="postulanteAviso" class="tm-text-body" role="status" hidden></p>
       <div class="tm-perfil">
 
         <!-- Toast de Guardado -->
@@ -109,25 +110,25 @@
         <!-- Header Card de Perfil -->
         <div class="tm-perfil__header">
           <div class="tm-perfil__user-main">
-            <div class="tm-perfil__avatar">CL</div>
+            <div class="tm-perfil__avatar"></div>
             <div>
               <div style="display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap;">
-                <h2 class="tm-perfil__name">Carlos Eduardo Lopez</h2>
-                <span class="tm-badge tm-badge--success" style="font-weight: 700;">Activo en búsqueda</span>
+                <h2 class="tm-perfil__name"></h2>
+                <span class="tm-badge tm-badge--success" style="font-weight: 700;" id="perfilEstado"></span>
               </div>
-              <p class="tm-perfil__headline">Desarrollador Full Stack Senior</p>
+              <p class="tm-perfil__headline"></p>
               <div class="tm-perfil__meta">
                 <span style="display: flex; align-items: center; gap: 4px;">
                   <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                  Lima, Perú
+                  <span id="perfilUbicacion"></span>
                 </span>
                 <span style="display: flex; align-items: center; gap: 4px;">
                   <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                  5 años de experiencia
+                  <span id="perfilExperiencia"></span>
                 </span>
                 <span style="display: flex; align-items: center; gap: 4px;">
                   <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                  CV Verificado
+                  <span id="perfilCv"></span>
                 </span>
               </div>
             </div>
@@ -137,13 +138,13 @@
           <div class="tm-perfil__progress-box">
             <div class="tm-progress-bar__header">
               <span class="tm-progress-bar__label">Completitud del perfil</span>
-              <span class="tm-progress-bar__value">85%</span>
+              <span class="tm-progress-bar__value">—</span>
             </div>
             <div class="tm-progress-bar__track">
-              <div class="tm-progress-bar__fill" style="--progress-value: 85%; width: 85%;"></div>
+              <div class="tm-progress-bar__fill" style="--progress-value: 0%; width: 0%;"></div>
             </div>
             <p style="margin: var(--space-2) 0 0; font-size: var(--text-caption); color: var(--color-neutral-500);">
-              Perfil altamente competitivo para el motor de matching.
+              Avance calculado a partir de los datos de tu perfil.
             </p>
           </div>
         </div>
@@ -168,7 +169,7 @@
           </button>
         </nav>
 
-        <form id="formPerfil" onsubmit="guardarPerfil(event)" class="tm-perfil__form">
+        <form method="post" id="formPerfil" onsubmit="guardarPerfil(event)" class="tm-perfil__form">
 
           <!-- ==========================================
                PESTAÑA 1: INFORMACIÓN GENERAL
@@ -186,27 +187,35 @@
               <div class="tm-perfil__grid">
                 <div class="tm-form__group">
                   <label for="nombre" class="tm-form__label">Nombres</label>
-                  <input type="text" id="nombre" name="nombre" class="tm-form__input" value="Carlos Eduardo" required>
+                  <input type="text" id="nombre" name="nombres" class="tm-form__input" required>
                 </div>
                 <div class="tm-form__group">
                   <label for="apellidos" class="tm-form__label">Apellidos</label>
-                  <input type="text" id="apellidos" name="apellidos" class="tm-form__input" value="Lopez Mendoza" required>
+                  <input type="text" id="apellidos" name="apellidos" class="tm-form__input" required>
                 </div>
                 <div class="tm-form__group">
                   <label for="email" class="tm-form__label">Correo electrónico (solo lectura)</label>
-                  <input type="email" id="email" name="email" class="tm-form__input" value="postulante@talentmatch.com" readonly style="background-color: var(--color-neutral-100); color: var(--color-neutral-600); cursor: not-allowed;">
+                  <input type="email" id="email" name="email" class="tm-form__input" readonly style="background-color: var(--color-neutral-100); color: var(--color-neutral-600); cursor: not-allowed;">
                 </div>
                 <div class="tm-form__group">
                   <label for="telefono" class="tm-form__label">Teléfono / WhatsApp</label>
-                  <input type="tel" id="telefono" name="telefono" class="tm-form__input" value="+51 987 654 321" required>
+                  <input type="tel" id="telefono" name="telefono" class="tm-form__input" maxlength="30">
                 </div>
                 <div class="tm-form__group">
-                  <label for="ubicacion" class="tm-form__label">Ciudad y País de Residencia</label>
-                  <input type="text" id="ubicacion" name="ubicacion" class="tm-form__input" value="Lima, Perú" required>
+                  <label for="ubicacion" class="tm-form__label">Ciudad de residencia</label>
+                  <input type="text" id="ubicacion" name="ciudad" class="tm-form__input">
                 </div>
+
+              <div class="tm-form__group"><label class="tm-form__label" for="pais">País</label>
+                <input id="pais" name="pais" type="text" class="tm-form__input" maxlength="100">
+              </div>
+
+              <div class="tm-form__group"><label class="tm-form__label" for="titular_profesional">Titular profesional</label>
+                <input id="titular_profesional" name="titular_profesional" type="text" class="tm-form__input" maxlength="150">
+              </div>
                 <div class="tm-form__group">
                   <label for="linkedin" class="tm-form__label">Perfil de LinkedIn o Portafolio Web</label>
-                  <input type="url" id="linkedin" name="linkedin" class="tm-form__input" value="https://linkedin.com/in/carlos-lopez">
+                  <input type="url" id="linkedin" name="url_portafolio" class="tm-form__input">
                 </div>
               </div>
             </section>
@@ -221,7 +230,7 @@
               </div>
               <div class="tm-form__group">
                 <label for="resumen" class="tm-form__label">Biografía Profesional / Titular</label>
-                <textarea id="resumen" name="resumen" class="tm-form__input" rows="4" style="height: auto; padding: var(--space-3); line-height: 1.6;" placeholder="Describe brevemente tus fortalezas técnicas, proyectos clave y objetivos de carrera...">Ingeniero de Software y Desarrollador Full Stack con más de 5 años de trayectoria profesional enfocado en el desarrollo de arquitecturas web escalables y microservicios con Node.js, TypeScript y React. Sólida experiencia en modelado y optimización de bases de datos PostgreSQL, APIs REST y adopción de buenas prácticas como Clean Architecture y metodologías ágiles Scrum.</textarea>
+                <textarea id="resumen" name="resumen_biografico" class="tm-form__input" rows="4" style="height: auto; padding: var(--space-3); line-height: 1.6;" placeholder="Describe brevemente tus fortalezas técnicas, proyectos clave y objetivos de carrera..."></textarea>
               </div>
             </section>
 
@@ -246,54 +255,7 @@
               </div>
 
               <!-- Timeline de Experiencia -->
-              <div class="tm-timeline" id="timelineExperiencia">
-                
-                <div class="tm-timeline-item">
-                  <div class="tm-timeline-marker"></div>
-                  <div class="tm-timeline-header">
-                    <div>
-                      <h4 class="tm-timeline-title">Senior Full Stack Developer</h4>
-                      <p class="tm-timeline-subtitle">TechSolutions S.A.</p>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: var(--space-2);">
-                      <span class="tm-badge tm-badge--success">Trabajo actual</span>
-                      <button type="button" class="tm-btn tm-btn--ghost tm-btn--sm" onclick="eliminarTimelineItem(this)" aria-label="Eliminar puesto">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="tm-timeline-meta">
-                    <span>Enero 2023 - Presente · 3 años 10 meses</span>
-                    <span>·</span>
-                    <span>100% Remoto</span>
-                  </div>
-                  <div class="tm-timeline-body">
-                    Lideró la migración de la plataforma central hacia una arquitectura de microservicios con Node.js y React. Optimización de bases de datos PostgreSQL con una reducción del 40% en tiempos de respuesta de endpoints críticos.
-                  </div>
-                </div>
-
-                <div class="tm-timeline-item">
-                  <div class="tm-timeline-marker"></div>
-                  <div class="tm-timeline-header">
-                    <div>
-                      <h4 class="tm-timeline-title">Full Stack Developer</h4>
-                      <p class="tm-timeline-subtitle">InnovaTech Perú</p>
-                    </div>
-                    <button type="button" class="tm-btn tm-btn--ghost tm-btn--sm" onclick="eliminarTimelineItem(this)" aria-label="Eliminar puesto">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                    </button>
-                  </div>
-                  <div class="tm-timeline-meta">
-                    <span>Marzo 2021 - Diciembre 2022 · 1 año 10 meses</span>
-                    <span>·</span>
-                    <span>Híbrido · Lima, Perú</span>
-                  </div>
-                  <div class="tm-timeline-body">
-                    Desarrollo de módulos SaaS con TypeScript, Express y Vue.js. Integración de pasarelas de pago y automatización de despliegues mediante contenedores Docker.
-                  </div>
-                </div>
-
-              </div>
+              <div class="tm-timeline" id="timelineExperiencia"></div>
             </section>
 
             <!-- Formación Académica -->
@@ -310,53 +272,22 @@
               </div>
 
               <!-- Timeline de Educación -->
-              <div class="tm-timeline" id="timelineFormacion">
-
-                <div class="tm-timeline-item">
-                  <div class="tm-timeline-marker"></div>
-                  <div class="tm-timeline-header">
-                    <div>
-                      <h4 class="tm-timeline-title">Licenciatura en Ingeniería de Sistemas</h4>
-                      <p class="tm-timeline-subtitle">Universidad Nacional Mayor de San Marcos (UNMSM)</p>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: var(--space-2);">
-                      <span class="tm-badge tm-badge--success">Graduado</span>
-                      <button type="button" class="tm-btn tm-btn--ghost tm-btn--sm" onclick="eliminarTimelineItem(this)" aria-label="Eliminar formación">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="tm-timeline-meta">
-                    <span>2016 - 2021 · Lima, Perú</span>
-                  </div>
-                  <div class="tm-timeline-body">
-                    Especialización en Ingeniería de Software, Bases de Datos Distribuidas y Redes. Tesis orientada a microservicios aplicados al sector bancario.
-                  </div>
-                </div>
-
-                <div class="tm-timeline-item">
-                  <div class="tm-timeline-marker"></div>
-                  <div class="tm-timeline-header">
-                    <div>
-                      <h4 class="tm-timeline-title">Diplomado en Arquitectura Cloud & DevOps</h4>
-                      <p class="tm-timeline-subtitle">Tecsup</p>
-                    </div>
-                    <button type="button" class="tm-btn tm-btn--ghost tm-btn--sm" onclick="eliminarTimelineItem(this)" aria-label="Eliminar formación">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                    </button>
-                  </div>
-                  <div class="tm-timeline-meta">
-                    <span>2022 · 6 meses</span>
-                  </div>
-                  <div class="tm-timeline-body">
-                    Infraestructura como código (IaC), contenedores Docker, Kubernetes y gestión de nubes híbridas AWS.
-                  </div>
-                </div>
-
-              </div>
+              <div class="tm-timeline" id="timelineFormacion"></div>
             </section>
 
-          </div>
+          <section class="tm-perfil__section tm-card">
+              <div class="tm-perfil__section-header"><h3 class="tm-perfil__section-title">Cursos</h3>
+                <button type="button" class="tm-btn tm-btn--secondary tm-btn--sm" data-extra="curso">Añadir</button>
+              </div>
+              <div class="tm-timeline" id="cursoLista"></div>
+            </section>
+            <section class="tm-perfil__section tm-card">
+              <div class="tm-perfil__section-header"><h3 class="tm-perfil__section-title">Proyectos</h3>
+                <button type="button" class="tm-btn tm-btn--secondary tm-btn--sm" data-extra="proyecto">Añadir</button>
+              </div>
+              <div class="tm-timeline" id="proyectoLista"></div>
+            </section>
+            </div>
 
           <!-- ==========================================
                PESTAÑA 3: HABILIDADES E IDIOMAS
@@ -373,20 +304,13 @@
               </div>
 
               <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-3);">
-                <input type="text" id="inputCompetencia" class="tm-form__input" placeholder="Ej: Liderazgo técnico, Resolución de problemas, Scrum..." onkeydown="if(event.key==='Enter'){event.preventDefault(); agregarCompetencia();}">
+                <select id="inputCompetencia" aria-label="Elemento del catálogo" class="tm-form__input"></select>
                 <button type="button" class="tm-btn tm-btn--secondary" onclick="agregarCompetencia()" style="white-space: nowrap;">
                   Agregar
                 </button>
               </div>
 
-              <div class="tm-chips-container" id="chipsCompetencias">
-                <span class="tm-chip">Liderazgo Técnico <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">Trabajo en Equipo <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">Metodologías Ágiles (Scrum) <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">Resolución de Problemas <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">Comunicación Asertiva <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">Arquitectura Limpia <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-              </div>
+              <div class="tm-chips-container" id="chipsCompetencias"></div>
             </section>
 
             <!-- Tecnologías & Herramientas -->
@@ -399,24 +323,13 @@
               </div>
 
               <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-3);">
-                <input type="text" id="inputTecnologia" class="tm-form__input" placeholder="Ej: Node.js, React, TypeScript, Docker, AWS..." onkeydown="if(event.key==='Enter'){event.preventDefault(); agregarTecnologia();}">
+                <select id="inputTecnologia" aria-label="Elemento del catálogo" class="tm-form__input"></select>
                 <button type="button" class="tm-btn tm-btn--secondary" onclick="agregarTecnologia()" style="white-space: nowrap;">
                   Agregar
                 </button>
               </div>
 
-              <div class="tm-chips-container" id="chipsTecnologias">
-                <span class="tm-chip">Node.js <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">React.js <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">TypeScript <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">JavaScript (ES6+) <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">PostgreSQL <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">Docker <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">Git & GitHub <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">REST APIs <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">AWS (EC2, S3) <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-                <span class="tm-chip">Redis <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button></span>
-              </div>
+              <div class="tm-chips-container" id="chipsTecnologias"></div>
             </section>
 
             <!-- Idiomas -->
@@ -431,13 +344,7 @@
               <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--space-3); margin-bottom: var(--space-4); align-items: end;">
                 <div class="tm-form__group">
                   <label for="selectIdioma" class="tm-form__label">Idioma</label>
-                  <select id="selectIdioma" class="tm-form__input">
-                    <option value="Español">Español</option>
-                    <option value="Inglés">Inglés</option>
-                    <option value="Portugués">Portugués</option>
-                    <option value="Francés">Francés</option>
-                    <option value="Alemán">Alemán</option>
-                  </select>
+                  <select id="selectIdioma" aria-label="Elemento del catálogo" class="tm-form__input"></select>
                 </div>
                 <div class="tm-form__group">
                   <label for="selectNivelIdioma" class="tm-form__label">Nivel de Dominio</label>
@@ -453,26 +360,7 @@
                 </button>
               </div>
 
-              <div id="listaIdiomas" style="display: flex; flex-direction: column; gap: var(--space-2);">
-                <div class="tm-item-row">
-                  <div style="display: flex; align-items: center; gap: var(--space-3);">
-                    <strong style="color: var(--color-neutral-900);">Español</strong>
-                    <span class="tm-badge tm-badge--success">Nativo / Bilingüe</span>
-                  </div>
-                  <button type="button" class="tm-btn tm-btn--ghost tm-btn--sm" onclick="eliminarFila(this)" aria-label="Eliminar idioma" style="color: var(--color-neutral-500);">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                  </button>
-                </div>
-                <div class="tm-item-row">
-                  <div style="display: flex; align-items: center; gap: var(--space-3);">
-                    <strong style="color: var(--color-neutral-900);">Inglés</strong>
-                    <span class="tm-badge tm-badge--success">Avanzado (C1/C2 - Fluido profesional)</span>
-                  </div>
-                  <button type="button" class="tm-btn tm-btn--ghost tm-btn--sm" onclick="eliminarFila(this)" aria-label="Eliminar idioma" style="color: var(--color-neutral-500);">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                  </button>
-                </div>
-              </div>
+              <div id="listaIdiomas" style="display: flex; flex-direction: column; gap: var(--space-2);"></div>
             </section>
 
             <!-- Certificaciones -->
@@ -493,41 +381,17 @@
                   <label for="inputCertEmisor" class="tm-form__label">Emisor y Año</label>
                   <input type="text" id="inputCertEmisor" class="tm-form__input" placeholder="Ej: Amazon Web Services · 2024">
                 </div>
+              <div class="tm-form__group"><label class="tm-form__label" for="inputCertAnio">Año</label>
+                <input id="inputCertAnio" name="inputCertAnio" type="number" class="tm-form__input" min="1900">
+              </div>
+                <div class="tm-form__group"><label class="tm-form__label" for="inputCertCatalogo">Certificación del catálogo</label><select class="tm-form__input" id="inputCertCatalogo"></select></div>
+
                 <button type="button" class="tm-btn tm-btn--secondary" onclick="agregarCertificacion()" style="height: 48px;">
                   Agregar
                 </button>
               </div>
 
-              <div id="listaCertificaciones" style="display: flex; flex-direction: column; gap: var(--space-2);">
-                <div class="tm-item-row">
-                  <div style="display: flex; align-items: center; gap: var(--space-3);">
-                    <div style="width: 36px; height: 36px; border-radius: var(--radius-md); background-color: var(--color-primary-50); color: var(--color-primary-700); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-                    </div>
-                    <div>
-                      <strong style="display: block; color: var(--color-neutral-900);">AWS Certified Solutions Architect - Associate</strong>
-                      <span style="font-size: var(--text-caption); color: var(--color-neutral-600);">Amazon Web Services · 2024</span>
-                    </div>
-                  </div>
-                  <button type="button" class="tm-btn tm-btn--ghost tm-btn--sm" onclick="eliminarFila(this)" aria-label="Eliminar certificación" style="color: var(--color-neutral-500);">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                  </button>
-                </div>
-                <div class="tm-item-row">
-                  <div style="display: flex; align-items: center; gap: var(--space-3);">
-                    <div style="width: 36px; height: 36px; border-radius: var(--radius-md); background-color: var(--color-primary-50); color: var(--color-primary-700); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-                    </div>
-                    <div>
-                      <strong style="display: block; color: var(--color-neutral-900);">Meta Full-Stack Developer Professional Certificate</strong>
-                      <span style="font-size: var(--text-caption); color: var(--color-neutral-600);">Coursera & Meta · 2023</span>
-                    </div>
-                  </div>
-                  <button type="button" class="tm-btn tm-btn--ghost tm-btn--sm" onclick="eliminarFila(this)" aria-label="Eliminar certificación" style="color: var(--color-neutral-500);">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                  </button>
-                </div>
-              </div>
+              <div id="listaCertificaciones" style="display: flex; flex-direction: column; gap: var(--space-2);"></div>
             </section>
 
           </div>
@@ -548,26 +412,32 @@
               <div class="tm-perfil__grid">
                 <div class="tm-form__group">
                   <label for="puestoDeseado" class="tm-form__label">Puesto o Rol Deseado</label>
-                  <input type="text" id="puestoDeseado" name="puestoDeseado" class="tm-form__input" value="Desarrollador Full Stack Senior / Tech Lead" required>
+                  <input type="text" id="puestoDeseado" name="puesto_deseado" class="tm-form__input">
                 </div>
                 <div class="tm-form__group">
                   <label for="salarioMinimo" class="tm-form__label">Pretensión Salarial Mensual Mínima (S/ netos)</label>
-                  <input type="number" id="salarioMinimo" name="salarioMinimo" class="tm-form__input" value="9500" min="2000" max="30000" required>
+                  <input type="number" id="salarioMinimo" name="salario_minimo" class="tm-form__input" min="0" step="0.01">
                 </div>
+
+              <div class="tm-form__group"><label class="tm-form__label" for="moneda_salario">Moneda salarial</label>
+                <input id="moneda_salario" name="moneda_salario" type="text" class="tm-form__input" maxlength="3" placeholder="PEN">
+              </div>
                 <div class="tm-form__group">
                   <label for="modalidadPref" class="tm-form__label">Modalidad de Trabajo Preferida</label>
-                  <select id="modalidadPref" name="modalidadPref" class="tm-form__input">
-                    <option value="remoto" selected>100% Remoto</option>
-                    <option value="hibrido">Híbrido</option>
-                    <option value="presencial">Presencial</option>
+                  <select id="modalidadPref" name="modalidad_preferida" class="tm-form__input">
+                    <option value="">Seleccionar modalidad</option>
+                    <option value="Remoto">100% Remoto</option>
+                    <option value="Hibrido">Híbrido</option>
+                    <option value="Presencial">Presencial</option>
                   </select>
                 </div>
                 <div class="tm-form__group">
                   <label for="disponibilidadPref" class="tm-form__label">Disponibilidad de Incorporación</label>
-                  <select id="disponibilidadPref" name="disponibilidadPref" class="tm-form__input">
-                    <option value="inmediata" selected>Disponibilidad Inmediata</option>
-                    <option value="15dias">En 15 días (Preaviso estándar)</option>
-                    <option value="1mes">En 1 mes</option>
+                  <select id="disponibilidadPref" name="disponibilidad" class="tm-form__input">
+                    <option value="">Seleccionar disponibilidad</option>
+                    <option value="Inmediata">Disponibilidad Inmediata</option>
+                    <option value="En 15 días">En 15 días (Preaviso estándar)</option>
+                    <option value="En 1 mes">En 1 mes</option>
                   </select>
                 </div>
               </div>
@@ -578,7 +448,7 @@
               <div class="tm-perfil__section-header">
                 <div>
                   <h3 class="tm-perfil__section-title">Curriculum Vitae en PDF</h3>
-                  <p class="tm-perfil__section-desc">Archivo utilizado para tus aplicaciones automáticas y validación del reclutador</p>
+                  <p class="tm-perfil__section-desc">Cada postulación conserva una copia de la versión vigente al enviarla.</p>
                 </div>
               </div>
 
@@ -590,8 +460,8 @@
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                     </div>
                     <div>
-                      <p style="margin: 0; font-weight: 700; color: var(--color-neutral-900); font-size: 0.95rem;" id="cvNameDisplay">CV_Carlos_Eduardo_Lopez_2026.pdf</p>
-                      <p style="margin: 2px 0 0; font-size: var(--text-caption); color: var(--color-neutral-500);">1.8 MB · Actualizado hace 3 días · Estado: Activo</p>
+                      <p style="margin: 0; font-weight: 700; color: var(--color-neutral-900); font-size: 0.95rem;" id="cvNameDisplay"></p>
+                      <p style="margin: 2px 0 0; font-size: var(--text-caption); color: var(--color-neutral-500);" id="cvInfo"></p>
                     </div>
                   </div>
                   <div style="display: flex; align-items: center; gap: var(--space-2);">
@@ -604,15 +474,16 @@
               </div>
 
               <!-- Zona de Subida Alternativa -->
-              <div class="tm-upload-zone" onclick="document.getElementById('cvFileInput').click()" style="padding: var(--space-6);">
+              <div class="tm-upload-zone" role="button" tabindex="0" onclick="document.getElementById('cvFileInput').click()" style="padding: var(--space-6);">
                 <div class="tm-upload-zone__content">
                   <div class="tm-upload-zone__icon" style="width: 44px; height: 44px; margin-bottom: 0;">
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                   </div>
                   <p class="tm-upload-zone__text" style="font-size: 0.95rem;">O arrastra un nuevo archivo PDF aquí para reemplazarlo</p>
-                  <p class="tm-upload-zone__hint">Formato admitido: PDF (Máximo 5MB)</p>
+                  <p class="tm-upload-zone__hint">Formato admitido: PDF</p>
                 </div>
               </div>
+            <div id="cvVersiones"></div>
             </section>
 
           </div>
@@ -634,7 +505,7 @@
   </div>
 
   <!-- Modal Interactivo: Agregar Experiencia -->
-  <div class="tm-modal-overlay" id="modalExperiencia">
+  <div class="tm-modal-overlay" id="modalExperiencia" style="display: none;">
     <div class="tm-modal">
       <div class="tm-modal__header">
         <div>
@@ -649,7 +520,7 @@
       </div>
 
       <div class="tm-modal__body">
-        <form id="formNuevaExperiencia" onsubmit="guardarNuevaExperiencia(event)" style="display: flex; flex-direction: column; gap: var(--space-4);">
+        <form method="post" id="formNuevaExperiencia" onsubmit="guardarNuevaExperiencia(event)" style="display: flex; flex-direction: column; gap: var(--space-4);">
           <div class="tm-form__group">
             <label class="tm-form__label">Empresa / Organización *</label>
             <input type="text" id="expEmpresa" class="tm-form__input" placeholder="Ej: Mercado Libre, Banco de Crédito, Startup..." required>
@@ -690,7 +561,7 @@
   </div>
 
   <!-- Modal Interactivo: Agregar Formación -->
-  <div class="tm-modal-overlay" id="modalFormacion">
+  <div class="tm-modal-overlay" id="modalFormacion" style="display: none;">
     <div class="tm-modal">
       <div class="tm-modal__header">
         <div>
@@ -705,7 +576,7 @@
       </div>
 
       <div class="tm-modal__body">
-        <form id="formNuevaFormacion" onsubmit="guardarNuevaFormacion(event)" style="display: flex; flex-direction: column; gap: var(--space-4);">
+        <form method="post" id="formNuevaFormacion" onsubmit="guardarNuevaFormacion(event)" style="display: flex; flex-direction: column; gap: var(--space-4);">
           <div class="tm-form__group">
             <label class="tm-form__label">Institución o Universidad *</label>
             <input type="text" id="eduInstitucion" class="tm-form__input" placeholder="Ej: UNMSM, PUCP, Platzi, Coderhouse..." required>
@@ -728,7 +599,8 @@
             <input type="checkbox" id="eduActual" onchange="toggleEduActual(this)">
             <label for="eduActual" style="font-size: var(--text-body-sm); color: var(--color-neutral-700); cursor: pointer;">Actualmente cursando</label>
           </div>
-          <div class="tm-form__group">
+          <div class="tm-form__group"><label for="eduNivel" class="tm-form__label">Nivel de formación</label><select id="eduNivel" class="tm-form__input"></select></div>
+                <div class="tm-form__group">
             <label class="tm-form__label">Detalles o Mención (opcional)</label>
             <textarea id="eduDescripcion" class="tm-form__input" rows="2" style="height: auto; padding: var(--space-3);" placeholder="Área de estudio, logros académicos destacados..."></textarea>
           </div>
@@ -741,290 +613,8 @@
     </div>
   </div>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Toggle Sidebar
-      const toggleBtn = document.querySelector('.tm-navbar__toggle');
-      const layout = document.querySelector('.tm-dashboard-layout');
-      if (toggleBtn && layout) {
-        toggleBtn.addEventListener('click', () => {
-          layout.classList.toggle('tm-sidebar-collapsed');
-        });
-      }
 
-      // Dropdown de perfil
-      const dropdownBtn = document.getElementById('profileDropdownBtn');
-      const dropdownMenu = document.getElementById('profileDropdownMenu');
-      if (dropdownBtn && dropdownMenu) {
-        dropdownBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          dropdownMenu.classList.toggle('is-active');
-        });
-        document.addEventListener('click', (e) => {
-          if (!dropdownMenu.contains(e.target)) {
-            dropdownMenu.classList.remove('is-active');
-          }
-        });
-      }
-
-      // Cerrar modales con clic fuera
-      window.addEventListener('click', function(e) {
-        const modalExp = document.getElementById('modalExperiencia');
-        const modalEdu = document.getElementById('modalFormacion');
-        if (e.target === modalExp) cerrarModal('modalExperiencia');
-        if (e.target === modalEdu) cerrarModal('modalFormacion');
-      });
-    });
-
-    // Control de Pestañas (Tabs)
-    function cambiarTab(btn, paneId) {
-      document.querySelectorAll('.tm-tab-btn').forEach(b => b.classList.remove('tm-tab-btn--active'));
-      document.querySelectorAll('.tm-tab-pane').forEach(p => p.classList.remove('tm-tab-pane--active'));
-
-      btn.classList.add('tm-tab-btn--active');
-      const targetPane = document.getElementById(paneId);
-      if (targetPane) {
-        targetPane.classList.add('tm-tab-pane--active');
-      }
-    }
-
-    // Control de Modales
-    function abrirModal(id) {
-      const modal = document.getElementById(id);
-      if (modal) modal.classList.add('tm-modal-overlay--open');
-    }
-
-    function cerrarModal(id) {
-      const modal = document.getElementById(id);
-      if (modal) modal.classList.remove('tm-modal-overlay--open');
-    }
-
-    function abrirModalExperiencia() { abrirModal('modalExperiencia'); }
-    function abrirModalFormacion() { abrirModal('modalFormacion'); }
-
-    // Checkbox de Trabajo Actual
-    function toggleExpActual(cb) {
-      const fin = document.getElementById('expFin');
-      if (cb.checked) {
-        fin.disabled = true;
-        fin.value = '';
-      } else {
-        fin.disabled = false;
-      }
-    }
-
-    // Checkbox de Educación Actual
-    function toggleEduActual(cb) {
-      const fin = document.getElementById('eduFin');
-      if (cb.checked) {
-        fin.disabled = true;
-        fin.value = '';
-      } else {
-        fin.disabled = false;
-      }
-    }
-
-    // Guardar Nueva Experiencia
-    function guardarNuevaExperiencia(e) {
-      e.preventDefault();
-      const empresa = document.getElementById('expEmpresa').value;
-      const cargo = document.getElementById('expCargo').value;
-      const inicio = document.getElementById('expInicio').value;
-      const fin = document.getElementById('expFin').value;
-      const actual = document.getElementById('expActual').checked;
-      const ubicacion = document.getElementById('expUbicacion').value || 'Remoto';
-      const desc = document.getElementById('expDescripcion').value;
-
-      const fechas = actual ? `${inicio} - Presente` : `${inicio} - ${fin}`;
-
-      const timeline = document.getElementById('timelineExperiencia');
-      const item = document.createElement('div');
-      item.className = 'tm-timeline-item';
-      item.innerHTML = `
-        <div class="tm-timeline-marker"></div>
-        <div class="tm-timeline-header">
-          <div>
-            <h4 class="tm-timeline-title">${cargo}</h4>
-            <p class="tm-timeline-subtitle">${empresa}</p>
-          </div>
-          <div style="display: flex; align-items: center; gap: var(--space-2);">
-            ${actual ? '<span class="tm-badge tm-badge--success">Trabajo actual</span>' : ''}
-            <button type="button" class="tm-btn tm-btn--ghost tm-btn--sm" onclick="eliminarTimelineItem(this)" aria-label="Eliminar puesto">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-          </div>
-        </div>
-        <div class="tm-timeline-meta">
-          <span>${fechas}</span>
-          <span>·</span>
-          <span>${ubicacion}</span>
-        </div>
-        ${desc ? `<div class="tm-timeline-body">${desc}</div>` : ''}
-      `;
-      timeline.prepend(item);
-
-      document.getElementById('formNuevaExperiencia').reset();
-      document.getElementById('expFin').disabled = false;
-      cerrarModal('modalExperiencia');
-    }
-
-    // Guardar Nueva Formación
-    function guardarNuevaFormacion(e) {
-      e.preventDefault();
-      const inst = document.getElementById('eduInstitucion').value;
-      const titulo = document.getElementById('eduTitulo').value;
-      const inicio = document.getElementById('eduInicio').value;
-      const fin = document.getElementById('eduFin').value;
-      const actual = document.getElementById('eduActual').checked;
-      const desc = document.getElementById('eduDescripcion').value;
-
-      const fechas = actual ? `${inicio} - En curso` : `${inicio} - ${fin}`;
-
-      const timeline = document.getElementById('timelineFormacion');
-      const item = document.createElement('div');
-      item.className = 'tm-timeline-item';
-      item.innerHTML = `
-        <div class="tm-timeline-marker"></div>
-        <div class="tm-timeline-header">
-          <div>
-            <h4 class="tm-timeline-title">${titulo}</h4>
-            <p class="tm-timeline-subtitle">${inst}</p>
-          </div>
-          <div style="display: flex; align-items: center; gap: var(--space-2);">
-            ${actual ? '<span class="tm-badge tm-badge--warning">En curso</span>' : '<span class="tm-badge tm-badge--success">Completado</span>'}
-            <button type="button" class="tm-btn tm-btn--ghost tm-btn--sm" onclick="eliminarTimelineItem(this)" aria-label="Eliminar formación">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-          </div>
-        </div>
-        <div class="tm-timeline-meta">
-          <span>${fechas}</span>
-        </div>
-        ${desc ? `<div class="tm-timeline-body">${desc}</div>` : ''}
-      `;
-      timeline.prepend(item);
-
-      document.getElementById('formNuevaFormacion').reset();
-      document.getElementById('eduFin').disabled = false;
-      cerrarModal('modalFormacion');
-    }
-
-    function eliminarTimelineItem(btn) {
-      const item = btn.closest('.tm-timeline-item');
-      if (item) item.remove();
-    }
-
-    // Agregar Competencia
-    function agregarCompetencia() {
-      const input = document.getElementById('inputCompetencia');
-      const contenedor = document.getElementById('chipsCompetencias');
-      const valor = input.value.trim();
-      if (valor) {
-        const chip = document.createElement('span');
-        chip.className = 'tm-chip';
-        chip.innerHTML = `${valor} <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button>`;
-        contenedor.appendChild(chip);
-        input.value = '';
-      }
-    }
-
-    // Agregar Tecnología
-    function agregarTecnologia() {
-      const input = document.getElementById('inputTecnologia');
-      const contenedor = document.getElementById('chipsTecnologias');
-      const valor = input.value.trim();
-      if (valor) {
-        const chip = document.createElement('span');
-        chip.className = 'tm-chip';
-        chip.innerHTML = `${valor} <button type="button" class="tm-chip__delete" onclick="eliminarChip(this)">×</button>`;
-        contenedor.appendChild(chip);
-        input.value = '';
-      }
-    }
-
-    // Eliminar Chip
-    function eliminarChip(btn) {
-      const chip = btn.closest('.tm-chip');
-      if (chip) chip.remove();
-    }
-
-    // Agregar Idioma
-    function agregarIdioma() {
-      const idiomaSelect = document.getElementById('selectIdioma');
-      const nivelSelect = document.getElementById('selectNivelIdioma');
-      const lista = document.getElementById('listaIdiomas');
-
-      const fila = document.createElement('div');
-      fila.className = 'tm-item-row';
-      fila.innerHTML = `
-        <div style="display: flex; align-items: center; gap: var(--space-3);">
-          <strong style="color: var(--color-neutral-900);">${idiomaSelect.value}</strong>
-          <span class="tm-badge tm-badge--success">${nivelSelect.value}</span>
-        </div>
-        <button type="button" class="tm-btn tm-btn--ghost tm-btn--sm" onclick="eliminarFila(this)" aria-label="Eliminar idioma" style="color: var(--color-neutral-500);">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      `;
-      lista.appendChild(fila);
-    }
-
-    // Agregar Certificación
-    function agregarCertificacion() {
-      const nombreInput = document.getElementById('inputCertNombre');
-      const emisorInput = document.getElementById('inputCertEmisor');
-      const lista = document.getElementById('listaCertificaciones');
-
-      if (nombreInput.value.trim() && emisorInput.value.trim()) {
-        const fila = document.createElement('div');
-        fila.className = 'tm-item-row';
-        fila.innerHTML = `
-          <div style="display: flex; align-items: center; gap: var(--space-3);">
-            <div style="width: 36px; height: 36px; border-radius: var(--radius-md); background-color: var(--color-primary-50); color: var(--color-primary-700); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-            </div>
-            <div>
-              <strong style="display: block; color: var(--color-neutral-900);">${nombreInput.value.trim()}</strong>
-              <span style="font-size: var(--text-caption); color: var(--color-neutral-600);">${emisorInput.value.trim()}</span>
-            </div>
-          </div>
-          <button type="button" class="tm-btn tm-btn--ghost tm-btn--sm" onclick="eliminarFila(this)" aria-label="Eliminar certificación" style="color: var(--color-neutral-500);">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          </button>
-        `;
-        lista.appendChild(fila);
-        nombreInput.value = '';
-        emisorInput.value = '';
-      }
-    }
-
-    function eliminarFila(btn) {
-      const row = btn.closest('.tm-item-row');
-      if (row) row.remove();
-    }
-
-    function actualizarCVArchivo(input) {
-      if (input.files && input.files[0]) {
-        document.getElementById('cvNameDisplay').textContent = input.files[0].name;
-      }
-    }
-
-    function guardarPerfil(event) {
-      event.preventDefault();
-      const btn = document.getElementById('btnGuardarPerfil');
-      btn.disabled = true;
-      btn.innerHTML = 'Guardando cambios...';
-
-      setTimeout(() => {
-        btn.disabled = false;
-        btn.innerHTML = `
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-          Guardar Cambios del Perfil
-        `;
-        const toast = document.getElementById('perfilToast');
-        toast.style.display = 'flex';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 500);
-    }
-  </script>
+  <script src="../js/services/postulante.js" defer></script>
+  <script src="../js/services/postulante-perfil.js" defer></script>
 </body>
 </html>

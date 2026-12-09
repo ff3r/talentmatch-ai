@@ -9,7 +9,7 @@ window.escapeHtml = function (value) {
 const ApiClient = window.ApiClient = {
   async request(path, method = 'GET', data = null, authenticated = true) {
     const headers = { Accept: 'application/json' };
-    if (data !== null) headers['Content-Type'] = 'application/json';
+    if (data !== null && !(data instanceof FormData)) headers['Content-Type'] = 'application/json';
     if (authenticated && method !== 'GET') {
       if (!csrfToken) {
         const session = await this.me();
@@ -19,13 +19,27 @@ const ApiClient = window.ApiClient = {
     }
     const response = await fetch(new URL(path, apiBase), {
       method, headers, credentials: 'same-origin', cache: 'no-store',
-      body: data === null ? null : JSON.stringify(data)
+      body: data === null || data instanceof FormData ? data : JSON.stringify(data)
     });
     const result = await response.json();
     if (result.data?.csrf_token) csrfToken = result.data.csrf_token;
     if (response.status === 401 || (path === 'auth/logout.php' && result.success)) csrfToken = '';
     return { ...result, status: response.status };
   },
+
+  postulanteGet(resource, filters = {}) {
+    const params = new URLSearchParams(filters);
+    return this.request('postulante/' + resource + '.php' + (params.size ? '?' + params : ''));
+  },
+  postulanteSave(resource, method, data) {
+    return this.request('postulante/' + resource + '.php', method, data);
+  },
+  subirCv(file) {
+    const form = new FormData();
+    form.append('cv', file);
+    return this.postulanteSave('cv', 'POST', form);
+  },
+  cvUrl(id) { return new URL('cv/descargar.php?id=' + encodeURIComponent(id), apiBase).href; },
 
   checkHealth() { return this.request('db.php'); },
   me() { return this.request('auth/me.php'); },

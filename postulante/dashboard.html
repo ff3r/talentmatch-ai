@@ -83,8 +83,8 @@
       <div class="tm-navbar__right">
         <div class="tm-dropdown">
           <button class="tm-dropdown__toggle" id="profileDropdownBtn">
-            <span class="tm-avatar tm-avatar--sm">CL</span>
-            <span class="tm-navbar__username">Carlos Eduardo Lopez</span>
+            <span class="tm-avatar tm-avatar--sm"></span>
+            <span class="tm-navbar__username"></span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-neutral-500)">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
@@ -92,8 +92,8 @@
           
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
-              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);">Carlos Eduardo Lopez</p>
-              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);">carlos.lopez@example.com</p>
+              <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);"></p>
+              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);"></p>
               <span class="tm-badge tm-badge--info" style="margin-top: var(--space-2); display: inline-block;">Postulante</span>
             </div>
             <div style="padding: var(--space-2);">
@@ -119,13 +119,14 @@
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="tm-main tm-page-content">
+      <p id="postulanteAviso" class="tm-text-body" role="status" hidden></p>
       <div class="tm-postulante-dashboard" style="max-width: 1300px; margin: 0 auto;">
 
         <!-- Bienvenida y Resumen Superior -->
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
           <div>
-            <h1 class="tm-text-h1" style="margin-bottom: var(--space-1);">¡Hola, Carlos Eduardo!</h1>
-            <p style="color: var(--color-neutral-600); font-size: var(--text-body);">Tu perfil cuenta con un <strong>95% de afinidad</strong> con las principales ofertas del ecosistema tech.</p>
+            <h1 class="tm-text-h1" style="margin-bottom: var(--space-1);" id="dashboardSaludo"></h1>
+            <p style="color: var(--color-neutral-600); font-size: var(--text-body);" id="dashboardExperiencia"></p>
           </div>
           <div style="display: flex; gap: var(--space-3); align-items: center;">
             <a href="ofertas-disponibles.html" class="tm-btn tm-btn--primary">
@@ -141,7 +142,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4);">
               <div>
                 <h2 class="tm-card__title" style="margin-bottom: 2px;">Nivel de Completitud del Perfil</h2>
-                <p class="tm-card__subtitle">Un perfil completo multiplica por 3 las invitaciones a entrevistas técnicas directas.</p>
+                <p class="tm-card__subtitle">Completa tus datos para que tu perfil refleje tu experiencia.</p>
               </div>
               <a href="perfil.html" class="tm-btn tm-btn--secondary tm-btn--sm">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
@@ -152,10 +153,10 @@
             <div class="tm-progress-bar" style="margin-bottom: var(--space-4);">
               <div class="tm-progress-bar__header">
                 <span class="tm-progress-bar__label">Progreso Actual</span>
-                <span class="tm-progress-bar__value" style="font-weight: 800; color: var(--color-primary-700);">85%</span>
+                <span class="tm-progress-bar__value" style="font-weight: 800; color: var(--color-primary-700);">—</span>
               </div>
               <div class="tm-progress-bar__track" style="height: 10px; border-radius: var(--radius-full);">
-                <div class="tm-progress-bar__fill" style="width: 85%; background: linear-gradient(90deg, var(--color-primary-700), #ff7961); border-radius: var(--radius-full);"></div>
+                <div class="tm-progress-bar__fill" style="width: 0%; background: linear-gradient(90deg, var(--color-primary-700), #ff7961); border-radius: var(--radius-full);"></div>
               </div>
             </div>
 
@@ -174,11 +175,11 @@
               </div>
               <div class="tm-completeness-item tm-completeness-item--complete">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>CV en PDF verificado</span>
+                <span>CV en PDF</span>
               </div>
               <div class="tm-completeness-item" style="color: var(--color-neutral-500);">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <a href="perfil.html#tab-habilidades" style="color: inherit; text-decoration: underline;">Agregar Certificaciones (+15%)</a>
+                <a href="perfil.html#tabHabilidades" style="color: inherit; text-decoration: underline;">Certificaciones, cursos y proyectos</a>
               </div>
             </div>
           </div>
@@ -192,8 +193,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               </div>
               <div class="tm-metric-card__content">
-                <p class="tm-metric-card__value">7</p>
-                <p class="tm-metric-card__label">Aplicaciones Enviadas</p>
+                <p class="tm-metric-card__value">—</p>
+                <p class="tm-metric-card__label">Postulaciones Activas</p>
               </div>
             </a>
 
@@ -202,8 +203,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </div>
               <div class="tm-metric-card__content">
-                <p class="tm-metric-card__value">3</p>
-                <p class="tm-metric-card__label">En Revisión Inicial</p>
+                <p class="tm-metric-card__value">—</p>
+                <p class="tm-metric-card__label">En Revisión</p>
               </div>
             </a>
 
@@ -212,18 +213,18 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               </div>
               <div class="tm-metric-card__content">
-                <p class="tm-metric-card__value">1</p>
-                <p class="tm-metric-card__label">Entrevistas Agendadas</p>
+                <p class="tm-metric-card__value">—</p>
+                <p class="tm-metric-card__label">Entrevistas Próximas</p>
               </div>
             </a>
 
-            <a href="ofertas-disponibles.html" class="tm-metric-card" style="text-decoration: none; color: inherit;">
+            <a href="ofertas-disponibles.html?lista=favoritas" class="tm-metric-card" style="text-decoration: none; color: inherit;">
               <div class="tm-metric-card__icon" style="background-color: rgba(229, 9, 20, 0.08); color: var(--color-primary-700);">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
               </div>
               <div class="tm-metric-card__content">
-                <p class="tm-metric-card__value">12</p>
-                <p class="tm-metric-card__label">Ofertas con Alto Match</p>
+                <p class="tm-metric-card__value">—</p>
+                <p class="tm-metric-card__label">Ofertas Favoritas</p>
               </div>
             </a>
           </div>
@@ -234,7 +235,7 @@
           <div class="tm-postulante-dashboard__section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-5);">
             <div>
               <h2 class="tm-text-h2" style="margin-bottom: 2px;">Ofertas Sugeridas para Ti</h2>
-              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600); margin: 0;">Vacantes clasificadas por el motor de compatibilidad IA según tus habilidades validadas.</p>
+              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600); margin: 0;">Ordenadas por afinidad disponible y fecha de publicación.</p>
             </div>
             <a href="ofertas-disponibles.html" class="tm-btn tm-btn--secondary tm-btn--sm" style="display: inline-flex; align-items: center; gap: 6px;">
               Ver Todas las Ofertas (12)
@@ -242,179 +243,7 @@
             </a>
           </div>
 
-          <div class="tm-jobs-grid" style="margin-bottom: 0;">
-
-            <!-- Oferta 1: TechCorp (95% Match) -->
-            <div class="tm-job-card tm-job-card--featured">
-              <div>
-                <div class="tm-job-card__header">
-                  <div class="tm-job-card__company-box">
-                    <div class="tm-job-card__logo" style="background: linear-gradient(135deg, #1A1A2E, #2D2D44);">TC</div>
-                    <div>
-                      <p class="tm-job-card__company-name">TechCorp Internacional S.A.</p>
-                      <span class="tm-job-card__location">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        Lima, Perú (Global)
-                      </span>
-                    </div>
-                  </div>
-                  <div class="tm-job-card__match-badge tm-job-card__match-badge--high">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    95% Match IA
-                  </div>
-                </div>
-
-                <h3 class="tm-job-card__title">
-                  <a href="oferta-detalle.html">Desarrollador Full Stack Senior</a>
-                </h3>
-
-                <div class="tm-job-card__badges">
-                  <span class="tm-badge tm-badge--info">100% Remoto</span>
-                  <span class="tm-badge tm-badge--neutral">Jornada Completa</span>
-                  <span class="tm-badge tm-badge--neutral">Senior</span>
-                </div>
-
-                <p class="tm-job-card__desc">
-                  Liderar la arquitectura e implementación de soluciones SaaS de alto rendimiento con microservicios escalables en Node.js y React.
-                </p>
-
-                <div class="tm-job-card__skills">
-                  <span class="tm-job-card__skill tm-job-card__skill--matched">React</span>
-                  <span class="tm-job-card__skill tm-job-card__skill--matched">Node.js</span>
-                  <span class="tm-job-card__skill tm-job-card__skill--matched">TypeScript</span>
-                  <span class="tm-job-card__skill tm-job-card__skill--matched">Docker</span>
-                  <span class="tm-job-card__skill">AWS</span>
-                </div>
-              </div>
-
-              <div class="tm-job-card__footer">
-                <div class="tm-job-card__salary">
-                  <span>$3,800 - $4,800 USD</span>
-                  <span class="tm-job-card__salary-period">Publicada hace 2 horas</span>
-                </div>
-                <div class="tm-job-card__actions">
-                  <button class="tm-btn-bookmark" onclick="toggleBookmark(this, 'Desarrollador Full Stack Senior')" title="Guardar oferta">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                  </button>
-                  <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Ver Detalle</a>
-                  <a href="oferta-detalle.html?aplicar=true" class="tm-btn tm-btn--primary tm-btn--sm">Aplicar Ahora</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Oferta 2: Digital Innovations (92% Match) -->
-            <div class="tm-job-card tm-job-card--featured">
-              <div>
-                <div class="tm-job-card__header">
-                  <div class="tm-job-card__company-box">
-                    <div class="tm-job-card__logo" style="background: linear-gradient(135deg, #0D47A1, #1976D2);">DI</div>
-                    <div>
-                      <p class="tm-job-card__company-name">Digital Innovations Lab</p>
-                      <span class="tm-job-card__location">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        Bogotá, Colombia
-                      </span>
-                    </div>
-                  </div>
-                  <div class="tm-job-card__match-badge tm-job-card__match-badge--high">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    92% Match IA
-                  </div>
-                </div>
-
-                <h3 class="tm-job-card__title">
-                  <a href="oferta-detalle.html">Backend Engineer Node.js & Microservicios</a>
-                </h3>
-
-                <div class="tm-job-card__badges">
-                  <span class="tm-badge tm-badge--info">Remoto</span>
-                  <span class="tm-badge tm-badge--neutral">Tiempo Completo</span>
-                </div>
-
-                <p class="tm-job-card__desc">
-                  Desarrollo de microservicios con NestJS, bases de datos PostgreSQL optimizadas y eventos asíncronos en Redis.
-                </p>
-
-                <div class="tm-job-card__skills">
-                  <span class="tm-job-card__skill tm-job-card__skill--matched">Node.js</span>
-                  <span class="tm-job-card__skill tm-job-card__skill--matched">PostgreSQL</span>
-                  <span class="tm-job-card__skill tm-job-card__skill--matched">Docker</span>
-                  <span class="tm-job-card__skill">NestJS</span>
-                </div>
-              </div>
-
-              <div class="tm-job-card__footer">
-                <div class="tm-job-card__salary">
-                  <span>$3,500 - $4,200 USD</span>
-                  <span class="tm-job-card__salary-period">Publicada hoy</span>
-                </div>
-                <div class="tm-job-card__actions">
-                  <button class="tm-btn-bookmark" onclick="toggleBookmark(this, 'Backend Engineer Node.js')" title="Guardar oferta">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                  </button>
-                  <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Ver Detalle</a>
-                  <a href="oferta-detalle.html?aplicar=true" class="tm-btn tm-btn--primary tm-btn--sm">Aplicar Ahora</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Oferta 3: PixelCraft Studios (88% Match) -->
-            <div class="tm-job-card">
-              <div>
-                <div class="tm-job-card__header">
-                  <div class="tm-job-card__company-box">
-                    <div class="tm-job-card__logo" style="background: linear-gradient(135deg, #4A148C, #7B1FA2);">PC</div>
-                    <div>
-                      <p class="tm-job-card__company-name">PixelCraft Studios</p>
-                      <span class="tm-job-card__location">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        CDMX, México
-                      </span>
-                    </div>
-                  </div>
-                  <div class="tm-job-card__match-badge tm-job-card__match-badge--high">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    88% Match IA
-                  </div>
-                </div>
-
-                <h3 class="tm-job-card__title">
-                  <a href="oferta-detalle.html">Frontend Lead Developer (React & Next.js)</a>
-                </h3>
-
-                <div class="tm-job-card__badges">
-                  <span class="tm-badge tm-badge--info">Remoto</span>
-                  <span class="tm-badge tm-badge--neutral">Senior Lead</span>
-                </div>
-
-                <p class="tm-job-card__desc">
-                  Arquitectura frontend con Next.js, sistema de diseño en TypeScript y optimización de métricas Core Web Vitals.
-                </p>
-
-                <div class="tm-job-card__skills">
-                  <span class="tm-job-card__skill tm-job-card__skill--matched">React</span>
-                  <span class="tm-job-card__skill tm-job-card__skill--matched">TypeScript</span>
-                  <span class="tm-job-card__skill">Next.js</span>
-                  <span class="tm-job-card__skill">Redux</span>
-                </div>
-              </div>
-
-              <div class="tm-job-card__footer">
-                <div class="tm-job-card__salary">
-                  <span>$3,200 - $4,000 USD</span>
-                  <span class="tm-job-card__salary-period">Publicada hace 2 días</span>
-                </div>
-                <div class="tm-job-card__actions">
-                  <button class="tm-btn-bookmark" onclick="toggleBookmark(this, 'Frontend Lead Developer')" title="Guardar oferta">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                  </button>
-                  <a href="oferta-detalle.html" class="tm-btn tm-btn--secondary tm-btn--sm">Ver Detalle</a>
-                  <a href="oferta-detalle.html?aplicar=true" class="tm-btn tm-btn--primary tm-btn--sm">Aplicar Ahora</a>
-                </div>
-              </div>
-            </div>
-
-          </div>
+          <div class="tm-jobs-grid" style="margin-bottom: 0;" id="jobsGrid"></div>
         </section>
 
         <!-- Sección: Mis Últimas Postulaciones -->
@@ -437,87 +266,12 @@
                   <tr>
                     <th>Puesto y Empresa</th>
                     <th>Fecha</th>
-                    <th>Match IA</th>
+                    <th>Afinidad</th>
                     <th>Estado del Proceso</th>
                     <th style="text-align: right;">Acción</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      <div class="tm-app-role-cell">
-                        <div class="tm-app-logo" style="background: linear-gradient(135deg, #1A1A2E, #2D2D44);">TC</div>
-                        <div>
-                          <a href="oferta-detalle.html" class="tm-app-role-title">Desarrollador Full Stack Senior</a>
-                          <p class="tm-app-company-name">TechCorp Internacional S.A. • Remoto</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td>02 Oct 2026</td>
-                    <td>
-                      <span class="tm-badge tm-badge--success" style="font-weight: 700; font-size: 11px;">95% Match</span>
-                    </td>
-                    <td>
-                      <span class="tm-badge tm-app-badge--entrevista" style="font-weight: 700;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-1px; margin-right:4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                        Entrevista Agendada
-                      </span>
-                    </td>
-                    <td style="text-align: right;">
-                      <a href="aplicaciones.html" class="tm-btn tm-btn--secondary tm-btn--sm">Ver Proceso</a>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td>
-                      <div class="tm-app-role-cell">
-                        <div class="tm-app-logo" style="background: linear-gradient(135deg, #0D47A1, #1976D2);">DI</div>
-                        <div>
-                          <a href="oferta-detalle.html" class="tm-app-role-title">Backend Engineer Node.js & Microservicios</a>
-                          <p class="tm-app-company-name">Digital Innovations Lab • Remoto</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td>01 Oct 2026</td>
-                    <td>
-                      <span class="tm-badge tm-badge--success" style="font-weight: 700; font-size: 11px;">92% Match</span>
-                    </td>
-                    <td>
-                      <span class="tm-badge tm-app-badge--preseleccionado" style="font-weight: 700;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-1px; margin-right:4px;"><polyline points="20 6 9 17 4 12"/></svg>
-                        Preseleccionado
-                      </span>
-                    </td>
-                    <td style="text-align: right;">
-                      <a href="aplicaciones.html" class="tm-btn tm-btn--secondary tm-btn--sm">Ver Proceso</a>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td>
-                      <div class="tm-app-role-cell">
-                        <div class="tm-app-logo" style="background: linear-gradient(135deg, #4A148C, #7B1FA2);">PC</div>
-                        <div>
-                          <a href="oferta-detalle.html" class="tm-app-role-title">Frontend Lead Developer (React & Next.js)</a>
-                          <p class="tm-app-company-name">PixelCraft Studios • Remoto</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td>29 Sep 2026</td>
-                    <td>
-                      <span class="tm-badge tm-badge--success" style="font-weight: 700; font-size: 11px;">88% Match</span>
-                    </td>
-                    <td>
-                      <span class="tm-badge tm-app-badge--preseleccionado" style="font-weight: 700;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-1px; margin-right:4px;"><polyline points="20 6 9 17 4 12"/></svg>
-                        Preseleccionado
-                      </span>
-                    </td>
-                    <td style="text-align: right;">
-                      <a href="aplicaciones.html" class="tm-btn tm-btn--secondary tm-btn--sm">Ver Proceso</a>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody id="appsRows"></tbody>
               </table>
             </div>
           </div>
@@ -539,70 +293,8 @@
   </div>
 
   <!-- SCRIPT DE INTERACCIÓN -->
-  <script>
-    // Toggle de Sidebar
-    const sidebarToggle = document.getElementById('sidebarToggle');
-    const sidebar = document.getElementById('tmSidebar');
-    if (sidebarToggle && sidebar) {
-      sidebarToggle.addEventListener('click', () => {
-        document.body.classList.toggle('tm-sidebar-collapsed');
-      });
-    }
 
-    // Dropdown de Perfil
-    const profileDropdownBtn = document.getElementById('profileDropdownBtn');
-    const profileDropdownMenu = document.getElementById('profileDropdownMenu');
-    if (profileDropdownBtn && profileDropdownMenu) {
-      profileDropdownBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        profileDropdownMenu.classList.toggle('is-active');
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!profileDropdownBtn.contains(e.target)) {
-          profileDropdownMenu.classList.remove('is-active');
-        }
-      });
-    }
-
-
-    // Toast Notificaciones
-    function showToast(message, type = 'success') {
-      const toast = document.getElementById('tmToast');
-      const toastMsg = document.getElementById('toastMessage');
-      const toastIcon = document.getElementById('toastIcon');
-      if (toast && toastMsg) {
-        toastMsg.textContent = message;
-        if (type === 'saved') {
-          toastIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
-        } else if (type === 'info') {
-          toastIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
-        } else {
-          toastIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
-        }
-        toast.style.transform = 'translateY(0)';
-        toast.style.opacity = '1';
-        setTimeout(() => {
-          toast.style.transform = 'translateY(100px)';
-          toast.style.opacity = '0';
-        }, 3200);
-      }
-    }
-
-    // Toggle Bookmark
-    function toggleBookmark(btn, jobTitle) {
-      btn.classList.toggle('tm-btn-bookmark--active');
-      const svg = btn.querySelector('svg');
-      if (btn.classList.contains('tm-btn-bookmark--active')) {
-        svg.setAttribute('fill', 'currentColor');
-        showToast(`Oferta "${jobTitle}" guardada en tus favoritos`, 'saved');
-      } else {
-        svg.setAttribute('fill', 'none');
-        showToast(`Oferta removida de tus favoritos`, 'info');
-      }
-    }
-
-
-  </script>
+  <script src="../js/services/postulante.js" defer></script>
+  <script src="../js/services/postulante-vistas.js" defer></script>
 </body>
 </html>
