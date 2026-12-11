@@ -92,7 +92,7 @@
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
               <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);"></p>
-              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);"></p>
+              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);" data-session-email></p>
               <span class="tm-badge tm-badge--info" style="margin-top: var(--space-2); display: inline-block;">Postulante</span>
             </div>
             <div style="padding: var(--space-2);">
@@ -255,10 +255,9 @@
     </main>
   </div>
 
-  <!-- MODAL DE POSTULACIÓN RÁPIDA -->
-  <div class="tm-modal" id="modalPostulacion" style="display: none;" role="dialog" aria-modal="true">
-    <div class="tm-modal__overlay" onclick="cerrarModalPostulacion()"></div>
-    <div class="tm-modal__dialog" style="max-width: 580px;">
+  <!-- modal de postulacion rapida -->
+  <div class="tm-modal-overlay" id="modalPostulacion" role="dialog" aria-modal="true" aria-hidden="true" onclick="if (event.target === this) cerrarModalPostulacion()">
+    <div class="tm-modal" style="max-width: 580px;">
       <div class="tm-modal__header">
         <div>
           <h2 class="tm-modal__title" style="margin-bottom: 2px;">Postular a la Vacante</h2>

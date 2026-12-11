@@ -92,7 +92,7 @@
           <div class="tm-dropdown__menu" id="profileDropdownMenu">
             <div style="padding: var(--space-4); border-bottom: 1px solid var(--color-neutral-200);">
               <p style="font-weight: var(--font-weight-bold); color: var(--color-neutral-900);"></p>
-              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);"></p>
+              <p style="font-size: var(--text-body-sm); color: var(--color-neutral-600);" data-session-email></p>
               <span class="tm-badge tm-badge--info" style="margin-top: var(--space-2); display: inline-block;">Postulante</span>
             </div>
             <div style="padding: var(--space-2);">
@@ -219,10 +219,9 @@
     </main>
   </div>
 
-  <!-- MODAL DE PIPELINE Y DETALLE DE POSTULACIÓN -->
-  <div class="tm-modal" id="modalPipeline" style="display: none;" role="dialog" aria-modal="true">
-    <div class="tm-modal__overlay" onclick="cerrarPipelineModal()"></div>
-    <div class="tm-modal__dialog" style="max-width: 640px;">
+  <!-- modal de pipeline y detalle de postulacion -->
+  <div class="tm-modal-overlay" id="modalPipeline" role="dialog" aria-modal="true" aria-hidden="true" onclick="if (event.target === this) cerrarPipelineModal()">
+    <div class="tm-modal" style="max-width: 640px;">
       <div class="tm-modal__header">
         <div>
           <h2 class="tm-modal__title" id="pipelineJobTitle"></h2>
