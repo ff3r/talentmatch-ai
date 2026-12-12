@@ -1,4 +1,4 @@
-# TalentMatch AI · Semana 11
+# TalentMatch AI
 
 Portal de reclutamiento y selección. La empresa publica ofertas y asigna reclutadores. El postulante registra su perfil, carga su CV y sigue sus postulaciones. El reclutador compara perfiles con los requisitos de la oferta, gestiona etapas y agenda entrevistas. Administración supervisa empresas, cuentas, catálogos, parámetros y auditoría.
 
@@ -47,7 +47,7 @@ sequenceDiagram
 
 Los registros de CV semilla carecen de archivo PDF. Carga un PDF desde el perfil para probar descargas o nuevas postulaciones.
 
-## Endpoints de Semana 11
+## Endpoints de la API
 
 Cada grupo es relativo a `api/`. Los nombres de esta tabla llevan extensión `.php`.
 
@@ -73,28 +73,6 @@ Cada grupo es relativo a `api/`. Los nombres de esta tabla llevan extensión `.p
 | Descargar CV | CV asociado a una postulación en oferta propia | CV asociado a una postulación en oferta asignada | Versiones propias | — |
 | Entrevistas y mensajes | — | Gestionar en postulaciones de ofertas asignadas | Consultar los propios | — |
 | Verificación, soporte, catálogos, parámetros y auditoría | — | — | — | Gestionar empresas y cuentas de negocio. Roles y cuentas administrativas quedan fuera de soporte |
-
-## Matriz de trazabilidad para el Informe 4.1
-
-Los identificadores de la última columna coinciden con la salida de la suite. La numeración RF y RNF identifica esta matriz y puede vincularse con el catálogo de requisitos del informe.
-
-| RF/RNF | Caso de uso | Módulo | Tablas v2 | Caso de prueba |
-| --- | --- | --- | --- | --- |
-| RF-01 | Iniciar sesión por rol | Auth | usuario, rol, auditoria_evento | RF-01, RF-12 |
-| RF-02 | Crear y publicar convocatoria | Empresa | oferta_laboral, requisito_oferta, oferta_reclutador | RF-02 |
-| RF-03 | Actualizar perfil y consultar métricas | Postulante | usuario, postulante, experiencia, formacion, postulante_competencia, curriculum | RF-03 |
-| RF-04 | Guardar favorita y versionar CV | Postulante | oferta_guardada, curriculum | RF-04, RF-05 |
-| RF-05 | Postular, seguir y retirar postulación | Postulante | postulacion, historial_postulacion, curriculum | RF-05, RF-08, SEG-08 |
-| RF-06 | Evaluar y recalcular afinidad | Reclutador | parametro_sistema, coincidencia, evaluacion_ia, evaluacion_detalle | RF-05, RF-06, RF-11 |
-| RF-07 | Cambiar de etapa, agendar y enviar mensaje | Reclutador | postulacion, historial_postulacion, entrevista, mensaje_seleccion | RF-07, RF-08 |
-| RF-08 | Verificar y suspender empresas | Administración | empresa, usuario, auditoria_evento | RF-09 |
-| RF-09 | Aprobar y fusionar términos | Administración | catalogo_item, requisito_oferta, postulante_competencia | RF-10 |
-| RF-10 | Cambiar un parámetro con trazabilidad | Administración | parametro_sistema, parametro_historial, coincidencia, auditoria_evento | RF-11 |
-| RF-11 | Consultar indicadores de portada | Público | empresa, oferta_laboral, postulante, evaluacion_ia | RF-12 |
-| RNF-01 | Controlar sesión, rol y pertenencia | API | usuario, rol, oferta_reclutador | SEG-01, SEG-02, SEG-04 |
-| RNF-02 | Validar CSRF e invitaciones | API/Auth | usuario, auditoria_evento | SEG-03, SEG-10 |
-| RNF-03 | Tratar entradas como texto | Soporte y seguimiento | empresa, usuario, mensaje_seleccion | SEG-05, SEG-09 |
-| RNF-04 | Validar y proteger PDFs | CV | curriculum, postulacion, oferta_reclutador | SEG-06, SEG-07, RF-06 |
 
 ## Pruebas integrales CLI
 
