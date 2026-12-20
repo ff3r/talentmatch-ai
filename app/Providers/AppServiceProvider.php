@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\Curriculum;
 use App\Models\OfertaLaboral;
 use App\Models\Reclutador;
+use App\Policies\CurriculumPolicy;
 use App\Policies\OfertaPolicy;
 use App\Policies\ReclutadorPolicy;
 use Illuminate\Support\Facades\Gate;
@@ -20,5 +22,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(OfertaLaboral::class, OfertaPolicy::class);
         Gate::policy(Reclutador::class, ReclutadorPolicy::class);
+        Gate::policy(Curriculum::class, CurriculumPolicy::class);
     }
 }

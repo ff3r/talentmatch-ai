@@ -67,9 +67,25 @@
     text('#perfilCv', cv() ? 'CV vigente' : 'Sin CV disponible');
     text('#perfilEstado', current.disponibilidad ? 'Disponibilidad registrada' : 'Disponibilidad pendiente');
     text('#cvNameDisplay', cv()?.nombre_archivo || 'Sin CV actual disponible');
-    text('#cvInfo', cv() ? 'Cargado el ' + fecha(cv().fecha_carga) : 'Sube un PDF para postular.');
+    const extractionLabel = {
+      procesado: 'PDF procesado y listo para análisis IA',
+      sin_texto: 'Sin capa de texto seleccionable',
+      error: 'Error al leer el PDF',
+      pendiente: 'Pendiente de lectura'
+    };
+    const extractionBadge = item => {
+      const estado = item.estado_extraccion || 'pendiente';
+      const variant = estado === 'procesado' ? 'success' : (estado === 'error' ? 'warning' : 'neutral');
+      const label = extractionLabel[estado] || 'Pendiente de lectura';
+      return `<span class="tm-badge tm-badge--${variant}">${esc(label)}</span>`;
+    };
+    if (cv()) {
+      $('#cvInfo').innerHTML = `Cargado el ${esc(fecha(cv().fecha_carga))} · ${extractionBadge(cv())}`;
+    } else {
+      text('#cvInfo', 'Sube un PDF para postular.');
+    }
     $('#cvVersiones').innerHTML = current.curriculos.map(item => `<div class="tm-form__group">
-      <span>${esc(item.nombre_archivo)} · ${esc(fecha(item.fecha_carga))} · ${item.disponible ? (item.es_actual ? 'Actual' : 'Anterior') : 'Archivo no disponible'}</span>
+      <span>${esc(item.nombre_archivo)} · ${esc(fecha(item.fecha_carga))} · ${item.disponible ? (item.es_actual ? 'Actual' : 'Anterior') : 'Archivo no disponible'} ${item.disponible ? extractionBadge(item) : ''}</span>
       ${item.disponible ? `<a class="tm-btn tm-btn--secondary tm-btn--sm" href="${esc(ApiClient.cvUrl(item.id_curriculum))}">Descargar CV</a>` : ''}
     </div>`).join('');
     for (const [section, cfg] of Object.entries(details)) {
@@ -215,10 +231,15 @@
     if (!file || uploading) return;
     uploading = true;
     await action(async () => {
-      await data(ApiClient.subirCv(file));
+      const uploaded = await data(ApiClient.subirCv(file));
       current = await data(ApiClient.postulanteGet('perfil'));
       render();
-      notice('CV cargado.');
+      const statusMsg = uploaded.estado_extraccion === 'procesado'
+        ? 'CV cargado. PDF procesado y listo para análisis IA.'
+        : (uploaded.estado_extraccion === 'sin_texto'
+          ? 'CV cargado, pero el PDF no contiene texto seleccionable.'
+          : 'CV cargado.');
+      notice(statusMsg);
     });
     uploading = false;
   }
