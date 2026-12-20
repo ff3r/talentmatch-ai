@@ -24,8 +24,6 @@ class ExperimentoMetrica extends Model
         'recall_at_5',
         'ndcg_at_5',
         'mrr',
-        'spearman_rho',
-        'kendall_tau',
         'accuracy_binaria',
         'f1_score',
         'latencia_media_ms',
@@ -33,7 +31,6 @@ class ExperimentoMetrica extends Model
         'tokens_totales',
         'costo_total_usd',
         'tasa_fallback',
-        'diferencia_media_sesgo',
     ];
 
     protected function casts(): array
@@ -46,8 +43,6 @@ class ExperimentoMetrica extends Model
             'recall_at_5' => 'decimal:4',
             'ndcg_at_5' => 'decimal:4',
             'mrr' => 'decimal:4',
-            'spearman_rho' => 'decimal:4',
-            'kendall_tau' => 'decimal:4',
             'accuracy_binaria' => 'decimal:4',
             'f1_score' => 'decimal:4',
             'latencia_media_ms' => 'decimal:2',
@@ -55,7 +50,6 @@ class ExperimentoMetrica extends Model
             'tokens_totales' => 'integer',
             'costo_total_usd' => 'decimal:6',
             'tasa_fallback' => 'decimal:4',
-            'diferencia_media_sesgo' => 'decimal:2',
             'created_at' => 'datetime',
         ];
     }

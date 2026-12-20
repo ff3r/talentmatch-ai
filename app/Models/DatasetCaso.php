@@ -22,8 +22,6 @@ class DatasetCaso extends Model
         'id_curriculum',
         'relevancia_esperada',
         'etiqueta_escenario',
-        'es_control_sesgo',
-        'grupo_control',
         'justificacion_experta',
     ];
 
@@ -31,7 +29,6 @@ class DatasetCaso extends Model
     {
         return [
             'relevancia_esperada' => 'integer',
-            'es_control_sesgo' => 'boolean',
         ];
     }
 
