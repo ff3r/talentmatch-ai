@@ -1,5 +1,10 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\CatalogoController as AdminCatalogoController;
+use App\Http\Controllers\Api\V1\Admin\CuentaController as AdminCuentaController;
+use App\Http\Controllers\Api\V1\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Api\V1\Admin\EmpresaController as AdminEmpresaController;
+use App\Http\Controllers\Api\V1\Admin\ParametroController as AdminParametroController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CatalogoController;
 use App\Http\Controllers\Api\V1\CurriculumDownloadController;
@@ -14,6 +19,7 @@ use App\Http\Controllers\Api\V1\Postulante\FavoritaController as PostulanteFavor
 use App\Http\Controllers\Api\V1\Postulante\OfertaController as PostulanteOfertaController;
 use App\Http\Controllers\Api\V1\Postulante\PerfilController as PostulantePerfilController;
 use App\Http\Controllers\Api\V1\Postulante\PostulacionController as PostulantePostulacionController;
+use App\Http\Controllers\Api\V1\PublicStatsController;
 use App\Http\Controllers\Api\V1\Reclutador\CandidatoController as ReclutadorCandidatoController;
 use App\Http\Controllers\Api\V1\Reclutador\DashboardController as ReclutadorDashboardController;
 use App\Http\Controllers\Api\V1\Reclutador\EntrevistaController as ReclutadorEntrevistaController;
@@ -26,6 +32,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->group(function () {
     Route::get('/health', HealthController::class);
     Route::get('/catalogos/activos', [CatalogoController::class, 'activos']);
+    Route::get('/public/stats', PublicStatsController::class);
 
     Route::prefix('auth')->group(function () {
         Route::post('/login', [AuthController::class, 'login']);
@@ -120,9 +127,25 @@ Route::prefix('v1')->group(function () {
             Route::post('/matching/evaluar', [ReclutadorMatchingController::class, 'evaluar']);
         });
 
+    // modulo administrador con gobierno de empresas, cuentas, catalogos y parametros ia
     Route::prefix('admin')
         ->middleware(['auth:sanctum', 'active.account', 'role:administrador'])
         ->group(function () {
             Route::get('/acceso', [AuthController::class, 'verificarAcceso']);
+            Route::get('/dashboard', AdminDashboardController::class);
+
+            Route::get('/empresas', [AdminEmpresaController::class, 'index']);
+            Route::patch('/empresas', [AdminEmpresaController::class, 'update']);
+
+            Route::get('/cuentas', [AdminCuentaController::class, 'index']);
+            Route::patch('/cuentas', [AdminCuentaController::class, 'update']);
+
+            Route::get('/catalogos', [AdminCatalogoController::class, 'index']);
+            Route::post('/catalogos', [AdminCatalogoController::class, 'store']);
+            Route::match(['patch', 'put'], '/catalogos', [AdminCatalogoController::class, 'update']);
+            Route::delete('/catalogos', [AdminCatalogoController::class, 'destroy']);
+
+            Route::get('/parametros', [AdminParametroController::class, 'index']);
+            Route::match(['put', 'post'], '/parametros', [AdminParametroController::class, 'update']);
         });
 });

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Postulante\UploadCvRequest;
 use App\Models\Coincidencia;
 use App\Models\Curriculum;
+use App\Models\ParametroSistema;
 use App\Models\Postulante;
 use App\Services\CvPdfExtractorService;
 use App\Services\CvStorageService;
@@ -46,7 +47,15 @@ class CurriculumController extends Controller
             $stored = $this->cvStorage->storePrivatePdf($request->file('cv'));
             $savedPath = $stored['absolute_path'];
 
-            $extraction = $this->pdfExtractor->extractFromFile($savedPath);
+            $parserActivo = (string) (ParametroSistema::query()->where('clave', 'ocr_parser_cv')->value('valor') ?? '1') === '1';
+            $extraction = $parserActivo
+                ? $this->pdfExtractor->extractFromFile($savedPath)
+                : [
+                    'texto_extraido' => null,
+                    'estado_extraccion' => 'pendiente',
+                    'extraccion_error' => 'Extracción automática de CV pausada por parámetro del sistema.',
+                    'fecha_extraccion' => null,
+                ];
 
             $result = DB::transaction(function () use ($idPostulante, $meta, $stored, $extraction) {
                 Postulante::query()->where('id_postulante', $idPostulante)->lockForUpdate()->firstOrFail();
