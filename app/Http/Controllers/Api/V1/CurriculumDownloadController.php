@@ -9,6 +9,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Gate;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
+/**
+ * @group Curriculums (CV)
+ */
 class CurriculumDownloadController extends Controller
 {
     public function __construct(

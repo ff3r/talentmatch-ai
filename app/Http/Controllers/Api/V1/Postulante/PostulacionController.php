@@ -16,6 +16,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
+/**
+ * @group Postulante
+ */
 class PostulacionController extends Controller
 {
     public function __construct(

@@ -8,6 +8,9 @@ use App\Models\CatalogoItem;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * @group Sistema y Catalogos Publicos
+ */
 class CatalogoController extends Controller
 {
     private const CATEGORIAS_VALIDAS = [
@@ -19,6 +22,11 @@ class CatalogoController extends Controller
         'certificacion',
     ];
 
+    /**
+     * lista los elementos activos del catalogo
+     * @unauthenticated
+     * @queryParam categoria string opcional: area, habilidad, tecnologia, idioma, formacion o certificacion. Example: tecnologia
+     */
     public function activos(Request $request): JsonResponse
     {
         $categoria = trim((string) $request->query('categoria', ''));

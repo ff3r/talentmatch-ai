@@ -11,6 +11,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * @group Administrador
+ */
 class CatalogoController extends Controller
 {
     private const CATEGORIAS_VALIDAS = ['area', 'habilidad', 'tecnologia', 'idioma', 'formacion', 'certificacion'];

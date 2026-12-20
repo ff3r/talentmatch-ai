@@ -14,6 +14,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
+/**
+ * @group Postulante
+ */
 class PerfilController extends Controller
 {
     private const SECCIONES = [

@@ -8,8 +8,15 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
+/**
+ * @group Sistema y Catalogos Publicos
+ */
 class HealthController extends Controller
 {
+    /**
+     * estado general del sistema y conexion mysql
+     * @unauthenticated
+     */
     public function __invoke(): JsonResponse
     {
         try {

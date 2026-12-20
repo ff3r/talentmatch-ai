@@ -9,6 +9,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
+/**
+ * @group Postulante
+ */
 class OfertaController extends Controller
 {
     public function __construct(

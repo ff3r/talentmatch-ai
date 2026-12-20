@@ -6,8 +6,15 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * @group Sistema y Catalogos Publicos
+ */
 class PublicStatsController extends Controller
 {
+    /**
+     * indicadores reales de la plataforma para la landing publica
+     * @unauthenticated
+     */
     public function __invoke(): JsonResponse
     {
         // indicadores calculados directamente sobre mysql sin cifras estaticas

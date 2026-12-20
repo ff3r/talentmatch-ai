@@ -14,6 +14,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use RuntimeException;
 
+/**
+ * @group Reclutador y Matching IA
+ */
 class EntrevistaController extends Controller
 {
     public function __construct(

@@ -15,6 +15,7 @@
 !/storage/app/private/cv/.gitkeep
 /storage/app/exports/*
 !/storage/app/exports/.gitkeep
+/.scribe/
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml

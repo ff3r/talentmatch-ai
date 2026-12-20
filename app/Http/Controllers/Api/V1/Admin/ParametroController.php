@@ -9,6 +9,9 @@ use App\Services\AuditService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * @group Administrador
+ */
 class ParametroController extends Controller
 {
     private const PESOS = [

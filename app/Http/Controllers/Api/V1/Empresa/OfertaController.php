@@ -18,6 +18,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use RuntimeException;
 
+/**
+ * @group Empresa
+ */
 class OfertaController extends Controller
 {
     private const TRANSICIONES = [

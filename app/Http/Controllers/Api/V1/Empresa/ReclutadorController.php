@@ -16,6 +16,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 
+/**
+ * @group Empresa
+ */
 class ReclutadorController extends Controller
 {
     public function index(Request $request): JsonResponse

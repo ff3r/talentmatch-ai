@@ -17,6 +17,9 @@ use Illuminate\Support\Facades\DB;
 use RuntimeException;
 use Throwable;
 
+/**
+ * @group Postulante
+ */
 class CurriculumController extends Controller
 {
     public function __construct(

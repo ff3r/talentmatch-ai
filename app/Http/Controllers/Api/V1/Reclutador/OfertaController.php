@@ -9,6 +9,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
+/**
+ * @group Reclutador y Matching IA
+ */
 class OfertaController extends Controller
 {
     public function index(Request $request): JsonResponse

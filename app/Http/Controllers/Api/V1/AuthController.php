@@ -23,6 +23,9 @@ use Illuminate\Support\Facades\Log;
 use Laravel\Sanctum\PersonalAccessToken;
 use Throwable;
 
+/**
+ * @group Autenticacion
+ */
 class AuthController extends Controller
 {
     private const DUMMY_HASH = '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';
@@ -32,6 +35,10 @@ class AuthController extends Controller
         private readonly AuditService $auditService
     ) {}
 
+    /**
+     * inicio de sesion con cookie sanctum o token bearer
+     * @unauthenticated
+     */
     public function login(LoginRequest $request): JsonResponse
     {
         $email = $request->validated('email');
@@ -210,6 +217,10 @@ class AuthController extends Controller
         return $this->success(null, 'Sesión cerrada.');
     }
 
+    /**
+     * registro de nueva cuenta de empresa
+     * @unauthenticated
+     */
     public function registrarEmpresa(RegisterEmpresaRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -257,6 +268,10 @@ class AuthController extends Controller
         }
     }
 
+    /**
+     * registro de nueva cuenta de postulante
+     * @unauthenticated
+     */
     public function registrarPostulante(RegisterPostulanteRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -305,6 +320,10 @@ class AuthController extends Controller
         }
     }
 
+    /**
+     * activacion de reclutador invitado mediante token
+     * @unauthenticated
+     */
     public function activarCuenta(ActivateAccountRequest $request): JsonResponse
     {
         $data = $request->validated();

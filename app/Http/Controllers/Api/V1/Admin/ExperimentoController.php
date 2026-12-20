@@ -14,6 +14,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * @group Evaluacion Comparativa IA
+ */
 class ExperimentoController extends Controller
 {
     public function __construct(

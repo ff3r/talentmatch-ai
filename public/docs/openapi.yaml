@@ -1,0 +1,2149 @@
+openapi: 3.0.3
+info:
+  title: 'TalentMatch AI API v1'
+  description: 'API REST de TalentMatch AI (Unidad III) sobre Laravel 11 MVC, Sanctum, extraccion real de CVs PDF y motor de matching con Gemini.'
+  version: 3.0.0
+servers:
+  -
+    url: 'http://127.0.0.1:8000'
+tags:
+  -
+    name: 'Sistema y Catalogos Publicos'
+    description: ''
+  -
+    name: Autenticacion
+    description: ''
+  -
+    name: Empresa
+    description: ''
+  -
+    name: Postulante
+    description: ''
+  -
+    name: 'Curriculums (CV)'
+    description: ''
+  -
+    name: 'Reclutador y Matching IA'
+    description: ''
+  -
+    name: Administrador
+    description: ''
+  -
+    name: 'Evaluacion Comparativa IA'
+    description: ''
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: 'Puedes autenticarte con cookie de sesion Sanctum + CSRF desde navegador, o solicitando un token Bearer en `POST /api/v1/auth/login` enviando `"issue_token": true`.'
+security:
+  -
+    default: []
+paths:
+  /api/v1/health:
+    get:
+      summary: 'estado general del sistema y conexion mysql'
+      operationId: estadoGeneralDelSistemaYConexionMysql
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Servicio operativo'
+                  data:
+                    status: ok
+                    app: 'TalentMatch AI'
+                    environment: local
+                    laravel_version: 11.57.2
+                    php_version: 8.2.12
+                    database: talentmatch_u3
+                    bd_conectada: true
+                    tablas_operativas: 38
+                    estrategia_matching_default: hybrid_llm
+                  timestamp: '2026-12-20T20:42:25+00:00'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Servicio operativo'
+                  data:
+                    type: object
+                    properties:
+                      status:
+                        type: string
+                        example: ok
+                      app:
+                        type: string
+                        example: 'TalentMatch AI'
+                      environment:
+                        type: string
+                        example: local
+                      laravel_version:
+                        type: string
+                        example: 11.57.2
+                      php_version:
+                        type: string
+                        example: 8.2.12
+                      database:
+                        type: string
+                        example: talentmatch_u3
+                      bd_conectada:
+                        type: boolean
+                        example: true
+                      tablas_operativas:
+                        type: integer
+                        example: 38
+                      estrategia_matching_default:
+                        type: string
+                        example: hybrid_llm
+                  timestamp:
+                    type: string
+                    example: '2026-12-20T20:42:25+00:00'
+      tags:
+        - 'Sistema y Catalogos Publicos'
+      security: []
+  /api/v1/catalogos/activos:
+    get:
+      summary: 'lista los elementos activos del catalogo'
+      operationId: listaLosElementosActivosDelCatalogo
+      description: ''
+      parameters:
+        -
+          in: query
+          name: categoria
+          description: 'opcional: area, habilidad, tecnologia, idioma, formacion o certificacion.'
+          example: tecnologia
+          required: false
+          schema:
+            type: string
+            description: 'opcional: area, habilidad, tecnologia, idioma, formacion o certificacion.'
+            example: tecnologia
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Operación exitosa'
+                  data:
+                    -
+                      id_catalogo_item: 12
+                      categoria: tecnologia
+                      codigo: FIG
+                      nombre: Figma
+                      descripcion: null
+                    -
+                      id_catalogo_item: 9
+                      categoria: tecnologia
+                      codigo: JS
+                      nombre: JavaScript
+                      descripcion: null
+                    -
+                      id_catalogo_item: 18
+                      categoria: tecnologia
+                      codigo: LAR
+                      nombre: Laravel
+                      descripcion: 'Framework backend PHP moderno'
+                    -
+                      id_catalogo_item: 8
+                      categoria: tecnologia
+                      codigo: SQL
+                      nombre: MySQL
+                      descripcion: null
+                    -
+                      id_catalogo_item: 7
+                      categoria: tecnologia
+                      codigo: PHP
+                      nombre: PHP
+                      descripcion: null
+                    -
+                      id_catalogo_item: 19
+                      categoria: tecnologia
+                      codigo: PBI
+                      nombre: 'Power BI'
+                      descripcion: 'Inteligencia de negocios y visualizacion de datos'
+                    -
+                      id_catalogo_item: 10
+                      categoria: tecnologia
+                      codigo: PY
+                      nombre: Python
+                      descripcion: null
+                    -
+                      id_catalogo_item: 11
+                      categoria: tecnologia
+                      codigo: REA
+                      nombre: React
+                      descripcion: null
+                  timestamp: '2026-12-20T20:42:26+00:00'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Operación exitosa'
+                  data:
+                    type: array
+                    example:
+                      -
+                        id_catalogo_item: 12
+                        categoria: tecnologia
+                        codigo: FIG
+                        nombre: Figma
+                        descripcion: null
+                      -
+                        id_catalogo_item: 9
+                        categoria: tecnologia
+                        codigo: JS
+                        nombre: JavaScript
+                        descripcion: null
+                      -
+                        id_catalogo_item: 18
+                        categoria: tecnologia
+                        codigo: LAR
+                        nombre: Laravel
+                        descripcion: 'Framework backend PHP moderno'
+                      -
+                        id_catalogo_item: 8
+                        categoria: tecnologia
+                        codigo: SQL
+                        nombre: MySQL
+                        descripcion: null
+                      -
+                        id_catalogo_item: 7
+                        categoria: tecnologia
+                        codigo: PHP
+                        nombre: PHP
+                        descripcion: null
+                      -
+                        id_catalogo_item: 19
+                        categoria: tecnologia
+                        codigo: PBI
+                        nombre: 'Power BI'
+                        descripcion: 'Inteligencia de negocios y visualizacion de datos'
+                      -
+                        id_catalogo_item: 10
+                        categoria: tecnologia
+                        codigo: PY
+                        nombre: Python
+                        descripcion: null
+                      -
+                        id_catalogo_item: 11
+                        categoria: tecnologia
+                        codigo: REA
+                        nombre: React
+                        descripcion: null
+                    items:
+                      type: object
+                      properties:
+                        id_catalogo_item:
+                          type: integer
+                          example: 12
+                        categoria:
+                          type: string
+                          example: tecnologia
+                        codigo:
+                          type: string
+                          example: FIG
+                        nombre:
+                          type: string
+                          example: Figma
+                        descripcion:
+                          type: string
+                          example: null
+                          nullable: true
+                  timestamp:
+                    type: string
+                    example: '2026-12-20T20:42:26+00:00'
+      tags:
+        - 'Sistema y Catalogos Publicos'
+      security: []
+  /api/v1/public/stats:
+    get:
+      summary: 'indicadores reales de la plataforma para la landing publica'
+      operationId: indicadoresRealesDeLaPlataformaParaLaLandingPublica
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Operación exitosa'
+                  data:
+                    empresas_verificadas: 3
+                    ofertas_activas: 15
+                    postulantes_registrados: 38
+                    evaluaciones_registradas: 25
+                  timestamp: '2026-12-20T20:42:26+00:00'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Operación exitosa'
+                  data:
+                    type: object
+                    properties:
+                      empresas_verificadas:
+                        type: integer
+                        example: 3
+                      ofertas_activas:
+                        type: integer
+                        example: 15
+                      postulantes_registrados:
+                        type: integer
+                        example: 38
+                      evaluaciones_registradas:
+                        type: integer
+                        example: 25
+                  timestamp:
+                    type: string
+                    example: '2026-12-20T20:42:26+00:00'
+      tags:
+        - 'Sistema y Catalogos Publicos'
+      security: []
+  /api/v1/auth/login:
+    post:
+      summary: 'inicio de sesion con cookie sanctum o token bearer'
+      operationId: inicioDeSesionConCookieSanctumOTokenBearer
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Autenticacion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'validation.email validation.max.'
+                  example: qkunze@example.com
+                password:
+                  type: string
+                  description: ''
+                  example: 'O[2UZ5ij-e/dl4m{o,'
+                emitir_token:
+                  type: boolean
+                  description: ''
+                  example: true
+                device_name:
+                  type: string
+                  description: validation.max.
+                  example: dqamniihfqcoynlazghdt
+                  nullable: true
+              required:
+                - email
+                - password
+      security: []
+  /api/v1/auth/registro-empresa:
+    post:
+      summary: 'registro de nueva cuenta de empresa'
+      operationId: registroDeNuevaCuentaDeEmpresa
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Autenticacion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'validation.email validation.max.'
+                  example: qkunze@example.com
+                password:
+                  type: string
+                  description: ''
+                  example: 'O[2UZ5ij-e/dl4m{o,'
+                razon_social:
+                  type: string
+                  description: validation.max.
+                  example: dqamniihfqcoynlazghdt
+                ubicacion_sede:
+                  type: string
+                  description: validation.max.
+                  example: qtqxbajwbpilpmufinllw
+                sector_industrial:
+                  type: string
+                  description: validation.max.
+                  example: loauydlsmsjuryvojcybz
+                  nullable: true
+                ruc:
+                  type: string
+                  description: 'Must match the regex /^[0-9]{11}$/D.'
+                  example: 15627717177$/D
+              required:
+                - email
+                - password
+                - razon_social
+                - ubicacion_sede
+                - ruc
+      security: []
+  /api/v1/auth/registro-postulante:
+    post:
+      summary: 'registro de nueva cuenta de postulante'
+      operationId: registroDeNuevaCuentaDePostulante
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Autenticacion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'validation.email validation.max.'
+                  example: qkunze@example.com
+                password:
+                  type: string
+                  description: ''
+                  example: 'O[2UZ5ij-e/dl4m{o,'
+                numero_documento:
+                  type: string
+                  description: 'Must match the regex /^[0-9]{8}$/D.'
+                  example: 15627717$/D
+                nombres:
+                  type: string
+                  description: validation.max.
+                  example: dsufvyvddqamniihfqcoy
+                apellidos:
+                  type: string
+                  description: validation.max.
+                  example: nlazghdtqtqxbajwbpilp
+                puesto_deseado:
+                  type: string
+                  description: validation.max.
+                  example: mufinllwloauydlsmsjur
+                  nullable: true
+              required:
+                - email
+                - password
+                - numero_documento
+                - nombres
+                - apellidos
+      security: []
+  /api/v1/auth/activar-cuenta:
+    post:
+      summary: 'activacion de reclutador invitado mediante token'
+      operationId: activacionDeReclutadorInvitadoMedianteToken
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Autenticacion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'validation.email validation.max.'
+                  example: qkunze@example.com
+                token:
+                  type: string
+                  description: validation.max.
+                  example: opfuudtdsufvyvddqamni
+                consultar:
+                  type: boolean
+                  description: ''
+                  example: false
+                numero_documento:
+                  type: string
+                  description: 'Must match the regex /^[0-9]{8}$/D.'
+                  example: 15627717$/D
+                password:
+                  type: string
+                  description: ''
+                  example: 'O[2UZ5ij-e/dl4m{o,'
+              required:
+                - email
+                - token
+                - numero_documento
+                - password
+      security: []
+  /api/v1/auth/me:
+    get:
+      summary: ''
+      operationId: getApiV1AuthMe
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Autenticacion
+  /api/v1/auth/logout:
+    post:
+      summary: ''
+      operationId: postApiV1AuthLogout
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Autenticacion
+  /api/v1/empresa/acceso:
+    get:
+      summary: ''
+      operationId: getApiV1EmpresaAcceso
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Autenticacion
+  /api/v1/postulante/acceso:
+    get:
+      summary: ''
+      operationId: getApiV1PostulanteAcceso
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Autenticacion
+  /api/v1/reclutador/acceso:
+    get:
+      summary: ''
+      operationId: getApiV1ReclutadorAcceso
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Autenticacion
+  /api/v1/admin/acceso:
+    get:
+      summary: ''
+      operationId: getApiV1AdminAcceso
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Autenticacion
+  /api/v1/empresa/dashboard:
+    get:
+      summary: ''
+      operationId: getApiV1EmpresaDashboard
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Empresa
+  /api/v1/empresa/perfil:
+    get:
+      summary: ''
+      operationId: getApiV1EmpresaPerfil
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Empresa
+    put:
+      summary: ''
+      operationId: putApiV1EmpresaPerfil
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Empresa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                razon_social:
+                  type: string
+                  description: validation.max.
+                  example: vmqeopfuudtdsufvyvddq
+                ubicacion_sede:
+                  type: string
+                  description: validation.max.
+                  example: amniihfqcoynlazghdtqt
+                sector_industrial:
+                  type: string
+                  description: validation.max.
+                  example: qxbajwbpilpmufinllwlo
+                  nullable: true
+                sitio_web:
+                  type: string
+                  description: validation.max.
+                  example: auydlsmsjuryvojcybzvr
+                  nullable: true
+                telefono:
+                  type: string
+                  description: validation.max.
+                  example: byickznkygloigmkwxphl
+                  nullable: true
+              required:
+                - razon_social
+                - ubicacion_sede
+  /api/v1/empresa/ofertas:
+    get:
+      summary: ''
+      operationId: getApiV1EmpresaOfertas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Empresa
+    post:
+      summary: ''
+      operationId: postApiV1EmpresaOfertas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Empresa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo_puesto:
+                  type: string
+                  description: validation.max.
+                  example: vmqeopfuudtdsufvyvddq
+                descripcion:
+                  type: string
+                  description: validation.max.
+                  example: amniihfqcoynlazghdtqt
+                  nullable: true
+                funciones:
+                  type: string
+                  description: validation.max.
+                  example: qxbajwbpilpmufinllwlo
+                  nullable: true
+                ubicacion:
+                  type: string
+                  description: validation.max.
+                  example: auydlsmsjuryvojcybzvr
+                  nullable: true
+                beneficios:
+                  type: string
+                  description: validation.max.
+                  example: byickznkygloigmkwxphl
+                  nullable: true
+                modalidad:
+                  type: string
+                  description: ''
+                  example: Hibrido
+                  enum:
+                    - Remoto
+                    - Presencial
+                    - Hibrido
+                  nullable: true
+                moneda_salario:
+                  type: string
+                  description: 'Must match the regex /^[A-Z]{3}$/D.'
+                  example: EOP$/D
+                  nullable: true
+                fecha_vencimiento:
+                  type: string
+                  description: validation.max.
+                  example: fuudtdsufvyvddqa
+                  nullable: true
+                anos_experiencia_minima:
+                  type: integer
+                  description: validation.min.
+                  example: 45
+                  nullable: true
+                anos_experiencia_maxima:
+                  type: integer
+                  description: validation.min.
+                  example: 46
+                  nullable: true
+                salario_minimo:
+                  type: string
+                  description: 'Must match the regex /^\d{1,10}(\.\d{1,2})?$/D.'
+                  example: 27.71$/D
+                  nullable: true
+                salario_maximo:
+                  type: string
+                  description: 'Must match the regex /^\d{1,10}(\.\d{1,2})?$/D.'
+                  example: 27.71$/D
+                  nullable: true
+                salario_visible:
+                  type: string
+                  description: ''
+                  example: '1'
+                  enum:
+                    - '0'
+                    - '1'
+                    - 'true'
+                    - 'false'
+                estado:
+                  type: string
+                  description: ''
+                  example: pausada
+                  enum:
+                    - borrador
+                    - en_revision
+                    - activa
+                    - pausada
+                    - cerrada
+                id_area:
+                  type: string
+                  description: ''
+                  example: null
+                  nullable: true
+                id_nivel_formacion:
+                  type: string
+                  description: ''
+                  example: null
+                  nullable: true
+                requisitos:
+                  type: array
+                  description: validation.max.
+                  example: null
+                  items:
+                    type: object
+                    properties:
+                      id_catalogo_item:
+                        type: string
+                        description: ''
+                        example: consequatur
+                      obligatorio:
+                        type: string
+                        description: ''
+                        example: '1'
+                        enum:
+                          - '0'
+                          - '1'
+                          - 'true'
+                          - 'false'
+                      nivel_requerido:
+                        type: string
+                        description: validation.max.
+                        example: mqeopfuudtdsufvyvddqa
+                        nullable: true
+                    required:
+                      - id_catalogo_item
+                reclutadores:
+                  type: object
+                  description: ''
+                  example: null
+                  properties: {  }
+                asignacion:
+                  type: object
+                  description: ''
+                  example: null
+                  properties:
+                    id_reclutador:
+                      type: integer
+                      description: 'This field is required when <code>asignacion</code> is present. validation.min.'
+                      example: 66
+                    agregar:
+                      type: boolean
+                      description: 'This field is required when <code>asignacion</code> is present.'
+                      example: true
+              required:
+                - titulo_puesto
+  '/api/v1/empresa/ofertas/{id}':
+    get:
+      summary: ''
+      operationId: getApiV1EmpresaOfertasId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Empresa
+    put:
+      summary: ''
+      operationId: putApiV1EmpresaOfertasId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Empresa
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo_puesto:
+                  type: string
+                  description: validation.max.
+                  example: vmqeopfuudtdsufvyvddq
+                descripcion:
+                  type: string
+                  description: validation.max.
+                  example: amniihfqcoynlazghdtqt
+                  nullable: true
+                funciones:
+                  type: string
+                  description: validation.max.
+                  example: qxbajwbpilpmufinllwlo
+                  nullable: true
+                ubicacion:
+                  type: string
+                  description: validation.max.
+                  example: auydlsmsjuryvojcybzvr
+                  nullable: true
+                beneficios:
+                  type: string
+                  description: validation.max.
+                  example: byickznkygloigmkwxphl
+                  nullable: true
+                modalidad:
+                  type: string
+                  description: ''
+                  example: Hibrido
+                  enum:
+                    - Remoto
+                    - Presencial
+                    - Hibrido
+                  nullable: true
+                moneda_salario:
+                  type: string
+                  description: 'Must match the regex /^[A-Z]{3}$/D.'
+                  example: EOP$/D
+                  nullable: true
+                fecha_vencimiento:
+                  type: string
+                  description: validation.max.
+                  example: fuudtdsufvyvddqa
+                  nullable: true
+                anos_experiencia_minima:
+                  type: integer
+                  description: validation.min.
+                  example: 45
+                  nullable: true
+                anos_experiencia_maxima:
+                  type: integer
+                  description: validation.min.
+                  example: 46
+                  nullable: true
+                salario_minimo:
+                  type: string
+                  description: 'Must match the regex /^\d{1,10}(\.\d{1,2})?$/D.'
+                  example: 27.71$/D
+                  nullable: true
+                salario_maximo:
+                  type: string
+                  description: 'Must match the regex /^\d{1,10}(\.\d{1,2})?$/D.'
+                  example: 27.71$/D
+                  nullable: true
+                salario_visible:
+                  type: string
+                  description: ''
+                  example: 'true'
+                  enum:
+                    - '0'
+                    - '1'
+                    - 'true'
+                    - 'false'
+                estado:
+                  type: string
+                  description: ''
+                  example: cerrada
+                  enum:
+                    - borrador
+                    - en_revision
+                    - activa
+                    - pausada
+                    - cerrada
+                id_area:
+                  type: string
+                  description: ''
+                  example: null
+                  nullable: true
+                id_nivel_formacion:
+                  type: string
+                  description: ''
+                  example: null
+                  nullable: true
+                requisitos:
+                  type: array
+                  description: validation.max.
+                  example: null
+                  items:
+                    type: object
+                    properties:
+                      id_catalogo_item:
+                        type: string
+                        description: ''
+                        example: consequatur
+                      obligatorio:
+                        type: string
+                        description: ''
+                        example: '0'
+                        enum:
+                          - '0'
+                          - '1'
+                          - 'true'
+                          - 'false'
+                      nivel_requerido:
+                        type: string
+                        description: validation.max.
+                        example: mqeopfuudtdsufvyvddqa
+                        nullable: true
+                    required:
+                      - id_catalogo_item
+                reclutadores:
+                  type: object
+                  description: ''
+                  example: null
+                  properties: {  }
+                asignacion:
+                  type: object
+                  description: ''
+                  example: null
+                  properties:
+                    id_reclutador:
+                      type: integer
+                      description: 'This field is required when <code>asignacion</code> is present. validation.min.'
+                      example: 66
+                    agregar:
+                      type: boolean
+                      description: 'This field is required when <code>asignacion</code> is present.'
+                      example: true
+    patch:
+      summary: ''
+      operationId: patchApiV1EmpresaOfertasId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Empresa
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo_puesto:
+                  type: string
+                  description: validation.max.
+                  example: vmqeopfuudtdsufvyvddq
+                descripcion:
+                  type: string
+                  description: validation.max.
+                  example: amniihfqcoynlazghdtqt
+                  nullable: true
+                funciones:
+                  type: string
+                  description: validation.max.
+                  example: qxbajwbpilpmufinllwlo
+                  nullable: true
+                ubicacion:
+                  type: string
+                  description: validation.max.
+                  example: auydlsmsjuryvojcybzvr
+                  nullable: true
+                beneficios:
+                  type: string
+                  description: validation.max.
+                  example: byickznkygloigmkwxphl
+                  nullable: true
+                modalidad:
+                  type: string
+                  description: ''
+                  example: Presencial
+                  enum:
+                    - Remoto
+                    - Presencial
+                    - Hibrido
+                  nullable: true
+                moneda_salario:
+                  type: string
+                  description: 'Must match the regex /^[A-Z]{3}$/D.'
+                  example: EOP$/D
+                  nullable: true
+                fecha_vencimiento:
+                  type: string
+                  description: validation.max.
+                  example: fuudtdsufvyvddqa
+                  nullable: true
+                anos_experiencia_minima:
+                  type: integer
+                  description: validation.min.
+                  example: 45
+                  nullable: true
+                anos_experiencia_maxima:
+                  type: integer
+                  description: validation.min.
+                  example: 46
+                  nullable: true
+                salario_minimo:
+                  type: string
+                  description: 'Must match the regex /^\d{1,10}(\.\d{1,2})?$/D.'
+                  example: 27.71$/D
+                  nullable: true
+                salario_maximo:
+                  type: string
+                  description: 'Must match the regex /^\d{1,10}(\.\d{1,2})?$/D.'
+                  example: 27.71$/D
+                  nullable: true
+                salario_visible:
+                  type: string
+                  description: ''
+                  example: '0'
+                  enum:
+                    - '0'
+                    - '1'
+                    - 'true'
+                    - 'false'
+                estado:
+                  type: string
+                  description: ''
+                  example: activa
+                  enum:
+                    - borrador
+                    - en_revision
+                    - activa
+                    - pausada
+                    - cerrada
+                id_area:
+                  type: string
+                  description: ''
+                  example: null
+                  nullable: true
+                id_nivel_formacion:
+                  type: string
+                  description: ''
+                  example: null
+                  nullable: true
+                requisitos:
+                  type: array
+                  description: validation.max.
+                  example: null
+                  items:
+                    type: object
+                    properties:
+                      id_catalogo_item:
+                        type: string
+                        description: ''
+                        example: consequatur
+                      obligatorio:
+                        type: string
+                        description: ''
+                        example: 'true'
+                        enum:
+                          - '0'
+                          - '1'
+                          - 'true'
+                          - 'false'
+                      nivel_requerido:
+                        type: string
+                        description: validation.max.
+                        example: mqeopfuudtdsufvyvddqa
+                        nullable: true
+                    required:
+                      - id_catalogo_item
+                reclutadores:
+                  type: object
+                  description: ''
+                  example: null
+                  properties: {  }
+                asignacion:
+                  type: object
+                  description: ''
+                  example: null
+                  properties:
+                    id_reclutador:
+                      type: integer
+                      description: 'This field is required when <code>asignacion</code> is present. validation.min.'
+                      example: 66
+                    agregar:
+                      type: boolean
+                      description: 'This field is required when <code>asignacion</code> is present.'
+                      example: true
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the oferta.'
+        example: '1562'
+        required: true
+        schema:
+          type: string
+  /api/v1/empresa/reclutadores:
+    get:
+      summary: ''
+      operationId: getApiV1EmpresaReclutadores
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Empresa
+    post:
+      summary: ''
+      operationId: postApiV1EmpresaReclutadores
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Empresa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombres:
+                  type: string
+                  description: validation.max.
+                  example: vmqeopfuudtdsufvyvddq
+                apellidos:
+                  type: string
+                  description: validation.max.
+                  example: amniihfqcoynlazghdtqt
+                email:
+                  type: string
+                  description: 'validation.email validation.max.'
+                  example: andreanne00@example.org
+                cargo:
+                  type: string
+                  description: validation.max.
+                  example: wbpilpmufinllwloauydl
+              required:
+                - nombres
+                - apellidos
+                - email
+                - cargo
+    patch:
+      summary: ''
+      operationId: patchApiV1EmpresaReclutadores
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Empresa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_usuario:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+                estado:
+                  type: string
+                  description: ''
+                  example: inactivo
+                  enum:
+                    - activo
+                    - inactivo
+              required:
+                - id_usuario
+                - estado
+  '/api/v1/empresa/reclutadores/{id}':
+    get:
+      summary: ''
+      operationId: getApiV1EmpresaReclutadoresId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Empresa
+    put:
+      summary: ''
+      operationId: putApiV1EmpresaReclutadoresId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Empresa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                cargo_empresa:
+                  type: string
+                  description: validation.max.
+                  example: vmqeopfuudtdsufvyvddq
+                area_departamento:
+                  type: string
+                  description: validation.max.
+                  example: amniihfqcoynlazghdtqt
+                  nullable: true
+              required:
+                - cargo_empresa
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the reclutadore.'
+        example: '1562'
+        required: true
+        schema:
+          type: string
+  /api/v1/postulante/dashboard:
+    get:
+      summary: ''
+      operationId: getApiV1PostulanteDashboard
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+  /api/v1/postulante/perfil:
+    get:
+      summary: ''
+      operationId: getApiV1PostulantePerfil
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+    put:
+      summary: ''
+      operationId: putApiV1PostulantePerfil
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+  /api/v1/postulante/cv:
+    get:
+      summary: ''
+      operationId: getApiV1PostulanteCv
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+    post:
+      summary: ''
+      operationId: postApiV1PostulanteCv
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                cv:
+                  type: string
+                  format: binary
+                  description: 'Must be a file.'
+              required:
+                - cv
+  /api/v1/postulante/ofertas:
+    get:
+      summary: ''
+      operationId: getApiV1PostulanteOfertas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+  '/api/v1/postulante/ofertas/{id}':
+    get:
+      summary: ''
+      operationId: getApiV1PostulanteOfertasId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the oferta.'
+        example: '1562'
+        required: true
+        schema:
+          type: string
+  /api/v1/postulante/favoritas:
+    get:
+      summary: ''
+      operationId: getApiV1PostulanteFavoritas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+    post:
+      summary: ''
+      operationId: postApiV1PostulanteFavoritas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_oferta_laboral:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+              required:
+                - id_oferta_laboral
+    delete:
+      summary: ''
+      operationId: deleteApiV1PostulanteFavoritas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_oferta_laboral:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+              required:
+                - id_oferta_laboral
+  /api/v1/postulante/postulaciones:
+    get:
+      summary: ''
+      operationId: getApiV1PostulantePostulaciones
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+    post:
+      summary: ''
+      operationId: postApiV1PostulantePostulaciones
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_oferta_laboral:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+                id_curriculum_esperado:
+                  type: integer
+                  description: validation.min.
+                  example: 45
+                  nullable: true
+                pretension_salarial:
+                  type: string
+                  description: 'Must match the regex /^[0-9]{1,10}(\.[0-9]{1,2})?$/D.'
+                  example: 2771717.7$/D
+                  nullable: true
+                moneda_pretension:
+                  type: string
+                  description: 'This field is required when <code>pretension_salarial</code> is present. Must match the regex /^[A-Z]{3}$/D.'
+                  example: EOP$/D
+                  nullable: true
+                disponibilidad:
+                  type: string
+                  description: validation.max.
+                  example: fuudtdsufvyvddqamniih
+                  nullable: true
+                mensaje:
+                  type: string
+                  description: validation.max.
+                  example: fqcoynlazghdtqtqxbajw
+                  nullable: true
+              required:
+                - id_oferta_laboral
+    patch:
+      summary: ''
+      operationId: patchApiV1PostulantePostulaciones
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+  '/api/v1/postulante/postulaciones/{id}':
+    get:
+      summary: ''
+      operationId: getApiV1PostulantePostulacionesId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+    patch:
+      summary: ''
+      operationId: patchApiV1PostulantePostulacionesId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Postulante
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the postulacione.'
+        example: '1562'
+        required: true
+        schema:
+          type: string
+  '/api/v1/cv/{curriculum}/descargar':
+    get:
+      summary: ''
+      operationId: getApiV1CvCurriculumDescargar
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Curriculums (CV)'
+    parameters:
+      -
+        in: path
+        name: curriculum
+        description: ''
+        example: '1562'
+        required: true
+        schema:
+          type: string
+  /api/v1/reclutador/dashboard:
+    get:
+      summary: ''
+      operationId: getApiV1ReclutadorDashboard
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+  /api/v1/reclutador/ofertas:
+    get:
+      summary: ''
+      operationId: getApiV1ReclutadorOfertas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+  '/api/v1/reclutador/ofertas/{id}':
+    get:
+      summary: ''
+      operationId: getApiV1ReclutadorOfertasId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the oferta.'
+        example: '1562'
+        required: true
+        schema:
+          type: string
+  /api/v1/reclutador/candidatos:
+    get:
+      summary: ''
+      operationId: getApiV1ReclutadorCandidatos
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+  /api/v1/reclutador/postulaciones:
+    get:
+      summary: ''
+      operationId: getApiV1ReclutadorPostulaciones
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+    patch:
+      summary: ''
+      operationId: patchApiV1ReclutadorPostulaciones
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_postulacion:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+                estado:
+                  type: string
+                  description: ''
+                  example: entrevista
+                  enum:
+                    - enviada
+                    - en_revision
+                    - preseleccionado
+                    - entrevista
+                    - contratado
+                    - descartado
+                nota:
+                  type: string
+                  description: validation.max.
+                  example: mqeopfuudtdsufvyvddqa
+                  nullable: true
+                visible_postulante:
+                  type: boolean
+                  description: ''
+                  example: true
+              required:
+                - id_postulacion
+                - estado
+  /api/v1/reclutador/entrevistas:
+    get:
+      summary: ''
+      operationId: getApiV1ReclutadorEntrevistas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+    post:
+      summary: ''
+      operationId: postApiV1ReclutadorEntrevistas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_postulacion:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+                fecha_hora:
+                  type: string
+                  description: validation.max.
+                  example: mqeopfuudtdsufvy
+                enlace:
+                  type: string
+                  description: validation.max.
+                  example: vddqamniihfqcoynlazgh
+                  nullable: true
+                mensaje:
+                  type: string
+                  description: validation.max.
+                  example: dtqtqxbajwbpilpmufinl
+                  nullable: true
+              required:
+                - id_postulacion
+                - fecha_hora
+    patch:
+      summary: ''
+      operationId: patchApiV1ReclutadorEntrevistas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_postulacion:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+                id_entrevista:
+                  type: integer
+                  description: validation.min.
+                  example: 45
+                estado:
+                  type: string
+                  description: ''
+                  example: realizada
+                  enum:
+                    - programada
+                    - realizada
+                    - cancelada
+              required:
+                - id_postulacion
+                - id_entrevista
+                - estado
+  /api/v1/reclutador/mensajes:
+    get:
+      summary: ''
+      operationId: getApiV1ReclutadorMensajes
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+    post:
+      summary: ''
+      operationId: postApiV1ReclutadorMensajes
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_postulacion:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+                asunto:
+                  type: string
+                  description: validation.max.
+                  example: mqeopfuudtdsufvyvddqa
+                contenido:
+                  type: string
+                  description: validation.max.
+                  example: mniihfqcoynlazghdtqtq
+              required:
+                - id_postulacion
+                - asunto
+                - contenido
+  /api/v1/reclutador/matching:
+    get:
+      summary: ''
+      operationId: getApiV1ReclutadorMatching
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+    post:
+      summary: ''
+      operationId: postApiV1ReclutadorMatching
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_oferta_laboral:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+                id_postulante:
+                  type: integer
+                  description: validation.min.
+                  example: 45
+                  nullable: true
+                ambito:
+                  type: string
+                  description: ''
+                  example: postulados
+                  enum:
+                    - talentos
+                    - postulados
+                  nullable: true
+                estrategia:
+                  type: string
+                  description: ''
+                  example: baseline_keywords
+                  enum:
+                    - baseline_keywords
+                    - semantic_embeddings
+                    - hybrid_llm
+                  nullable: true
+              required:
+                - id_oferta_laboral
+  /api/v1/reclutador/matching/evaluar:
+    post:
+      summary: ''
+      operationId: postApiV1ReclutadorMatchingEvaluar
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Reclutador y Matching IA'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_oferta_laboral:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+                id_postulante:
+                  type: integer
+                  description: validation.min.
+                  example: 45
+                  nullable: true
+                ambito:
+                  type: string
+                  description: ''
+                  example: postulados
+                  enum:
+                    - talentos
+                    - postulados
+                  nullable: true
+                estrategia:
+                  type: string
+                  description: ''
+                  example: hybrid_llm
+                  enum:
+                    - baseline_keywords
+                    - semantic_embeddings
+                    - hybrid_llm
+                  nullable: true
+              required:
+                - id_oferta_laboral
+  /api/v1/admin/dashboard:
+    get:
+      summary: ''
+      operationId: getApiV1AdminDashboard
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Administrador
+  /api/v1/admin/empresas:
+    get:
+      summary: ''
+      operationId: getApiV1AdminEmpresas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Administrador
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminEmpresas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Administrador
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_empresa:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+                estado_verificacion:
+                  type: string
+                  description: ''
+                  example: pendiente
+                  enum:
+                    - pendiente
+                    - verificada
+                  nullable: true
+                observacion_verificacion:
+                  type: string
+                  description: validation.max.
+                  example: mqeopfuudtdsufvyvddqa
+                  nullable: true
+                suspendida:
+                  type: boolean
+                  description: ''
+                  example: true
+                  nullable: true
+                motivo:
+                  type: string
+                  description: validation.max.
+                  example: mniihfqcoynlazghdtqtq
+                  nullable: true
+              required:
+                - id_empresa
+  /api/v1/admin/cuentas:
+    get:
+      summary: ''
+      operationId: getApiV1AdminCuentas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Administrador
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminCuentas
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Administrador
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_usuario:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+                estado:
+                  type: string
+                  description: ''
+                  example: activo
+                  enum:
+                    - activo
+                    - inactivo
+                motivo:
+                  type: string
+                  description: validation.max.
+                  example: mqeopfuudtdsufvyvddqa
+                  nullable: true
+              required:
+                - id_usuario
+                - estado
+  /api/v1/admin/catalogos:
+    get:
+      summary: ''
+      operationId: getApiV1AdminCatalogos
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Administrador
+    post:
+      summary: ''
+      operationId: postApiV1AdminCatalogos
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Administrador
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                categoria:
+                  type: string
+                  description: ''
+                  example: certificacion
+                  enum:
+                    - area
+                    - habilidad
+                    - tecnologia
+                    - idioma
+                    - formacion
+                    - certificacion
+                codigo:
+                  type: string
+                  description: validation.max.
+                  example: vmqeopfuudtdsufvyvddq
+                  nullable: true
+                nombre:
+                  type: string
+                  description: validation.max.
+                  example: amniihfqcoynlazghdtqt
+                descripcion:
+                  type: string
+                  description: validation.max.
+                  example: qxbajwbpilpmufinllwlo
+                  nullable: true
+                origen:
+                  type: string
+                  description: ''
+                  example: sistema
+                  enum:
+                    - sistema
+                    - usuario
+                  nullable: true
+                estado:
+                  type: string
+                  description: ''
+                  example: activo
+                  enum:
+                    - activo
+                    - inactivo
+                    - pendiente_revision
+                  nullable: true
+              required:
+                - categoria
+                - nombre
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminCatalogos
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Administrador
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                accion:
+                  type: string
+                  description: ''
+                  example: toggle
+                  enum:
+                    - editar
+                    - aprobar
+                    - toggle
+                    - fusionar
+                  nullable: true
+                id_catalogo_item:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+                  nullable: true
+                id_origen:
+                  type: integer
+                  description: validation.min.
+                  example: 45
+                  nullable: true
+                id_destino:
+                  type: integer
+                  description: validation.min.
+                  example: 56
+                  nullable: true
+                codigo:
+                  type: string
+                  description: validation.max.
+                  example: eopfuudtdsufvyvddqamn
+                  nullable: true
+                nombre:
+                  type: string
+                  description: validation.max.
+                  example: iihfqcoynlazghdtqtqxb
+                  nullable: true
+                descripcion:
+                  type: string
+                  description: validation.max.
+                  example: ajwbpilpmufinllwloauy
+                  nullable: true
+                estado:
+                  type: string
+                  description: ''
+                  example: activo
+                  enum:
+                    - activo
+                    - inactivo
+                    - pendiente_revision
+                  nullable: true
+    delete:
+      summary: ''
+      operationId: deleteApiV1AdminCatalogos
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Administrador
+  /api/v1/admin/parametros:
+    get:
+      summary: ''
+      operationId: getApiV1AdminParametros
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Administrador
+    put:
+      summary: ''
+      operationId: putApiV1AdminParametros
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Administrador
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                parametros:
+                  type: object
+                  description: validation.min.
+                  example: []
+                  properties: {  }
+                motivo:
+                  type: string
+                  description: validation.max.
+                  example: vmqeopfuudtdsufvyvddq
+              required:
+                - parametros
+                - motivo
+  /api/v1/admin/experimentos:
+    get:
+      summary: ''
+      operationId: getApiV1AdminExperimentos
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Evaluacion Comparativa IA'
+  '/api/v1/admin/experimentos/{id}':
+    get:
+      summary: ''
+      operationId: getApiV1AdminExperimentosId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Evaluacion Comparativa IA'
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the experimento.'
+        example: '1562'
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/experimentos/{id}/ejecutar':
+    post:
+      summary: ''
+      operationId: postApiV1AdminExperimentosIdEjecutar
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Evaluacion Comparativa IA'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_oferta_laboral:
+                  type: integer
+                  description: validation.min.
+                  example: 73
+                  nullable: true
+                enfoques:
+                  type: array
+                  description: ''
+                  example:
+                    - semantic_embeddings
+                  items:
+                    type: string
+                    enum:
+                      - baseline_keywords
+                      - semantic_embeddings
+                      - hybrid_llm
+                delay_ms:
+                  type: integer
+                  description: 'validation.min validation.max.'
+                  example: 13
+                  nullable: true
+                resume:
+                  type: boolean
+                  description: ''
+                  example: true
+                  nullable: true
+                no_cache:
+                  type: boolean
+                  description: ''
+                  example: false
+                  nullable: true
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the experimento.'
+        example: '1562'
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/experimentos/{id}/exportar':
+    get:
+      summary: ''
+      operationId: getApiV1AdminExperimentosIdExportar
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'Evaluacion Comparativa IA'
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the experimento.'
+        example: '1562'
+        required: true
+        schema:
+          type: string
