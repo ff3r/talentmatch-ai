@@ -37,7 +37,7 @@ return [
 
     'gemini' => [
         'api_key' => env('GEMINI_API_KEY'),
-        'llm_model' => env('GEMINI_LLM_MODEL', 'gemini-2.5-flash'),
+        'llm_model' => env('GEMINI_LLM_MODEL', 'gemini-3.5-flash-lite'),
         'embedding_model' => env('GEMINI_EMBEDDING_MODEL', 'gemini-embedding-001'),
         'timeout' => (int) env('GEMINI_TIMEOUT', 25),
         'free_tier_delay_ms' => (int) env('GEMINI_FREE_TIER_DELAY_MS', 4500),

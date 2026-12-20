@@ -14,6 +14,13 @@ use App\Http\Controllers\Api\V1\Postulante\FavoritaController as PostulanteFavor
 use App\Http\Controllers\Api\V1\Postulante\OfertaController as PostulanteOfertaController;
 use App\Http\Controllers\Api\V1\Postulante\PerfilController as PostulantePerfilController;
 use App\Http\Controllers\Api\V1\Postulante\PostulacionController as PostulantePostulacionController;
+use App\Http\Controllers\Api\V1\Reclutador\CandidatoController as ReclutadorCandidatoController;
+use App\Http\Controllers\Api\V1\Reclutador\DashboardController as ReclutadorDashboardController;
+use App\Http\Controllers\Api\V1\Reclutador\EntrevistaController as ReclutadorEntrevistaController;
+use App\Http\Controllers\Api\V1\Reclutador\MatchingController as ReclutadorMatchingController;
+use App\Http\Controllers\Api\V1\Reclutador\MensajeController as ReclutadorMensajeController;
+use App\Http\Controllers\Api\V1\Reclutador\OfertaController as ReclutadorOfertaController;
+use App\Http\Controllers\Api\V1\Reclutador\PostulacionController as ReclutadorPostulacionController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -86,10 +93,31 @@ Route::prefix('v1')->group(function () {
         ->middleware(['auth:sanctum', 'active.account', 'role:postulante|empresa|reclutador'])
         ->whereNumber('curriculum');
 
+    // modulo reclutador con aislamiento estricto por oferta_reclutador
     Route::prefix('reclutador')
         ->middleware(['auth:sanctum', 'active.account', 'role:reclutador'])
         ->group(function () {
             Route::get('/acceso', [AuthController::class, 'verificarAcceso']);
+            Route::get('/dashboard', ReclutadorDashboardController::class);
+
+            Route::get('/ofertas', [ReclutadorOfertaController::class, 'index']);
+            Route::get('/ofertas/{id}', [ReclutadorOfertaController::class, 'show'])->whereNumber('id');
+
+            Route::get('/candidatos', [ReclutadorCandidatoController::class, 'index']);
+
+            Route::get('/postulaciones', [ReclutadorPostulacionController::class, 'index']);
+            Route::patch('/postulaciones', [ReclutadorPostulacionController::class, 'update']);
+
+            Route::get('/entrevistas', [ReclutadorEntrevistaController::class, 'index']);
+            Route::post('/entrevistas', [ReclutadorEntrevistaController::class, 'store']);
+            Route::patch('/entrevistas', [ReclutadorEntrevistaController::class, 'update']);
+
+            Route::get('/mensajes', [ReclutadorMensajeController::class, 'index']);
+            Route::post('/mensajes', [ReclutadorMensajeController::class, 'store']);
+
+            Route::get('/matching', [ReclutadorMatchingController::class, 'index']);
+            Route::post('/matching', [ReclutadorMatchingController::class, 'evaluar']);
+            Route::post('/matching/evaluar', [ReclutadorMatchingController::class, 'evaluar']);
         });
 
     Route::prefix('admin')

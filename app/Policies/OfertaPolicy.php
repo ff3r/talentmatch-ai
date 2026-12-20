@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Models\OfertaLaboral;
 use App\Models\Usuario;
+use Illuminate\Support\Facades\DB;
 
 class OfertaPolicy
 {
@@ -21,6 +22,20 @@ class OfertaPolicy
     public function update(Usuario $usuario, OfertaLaboral $oferta): bool
     {
         return $this->belongsToSameEmpresa($usuario, $oferta);
+    }
+
+    public function manageAsReclutador(Usuario $usuario, OfertaLaboral $oferta): bool
+    {
+        $reclutador = $usuario->reclutador;
+        if (!$reclutador || (int) $reclutador->id_empresa !== (int) $oferta->id_empresa) {
+            return false;
+        }
+
+        return DB::table('oferta_reclutador')
+            ->where('id_oferta_laboral', $oferta->id_oferta_laboral)
+            ->where('id_reclutador', $reclutador->id_reclutador)
+            ->where('id_empresa', $reclutador->id_empresa)
+            ->exists();
     }
 
     private function belongsToSameEmpresa(Usuario $usuario, OfertaLaboral $oferta): bool

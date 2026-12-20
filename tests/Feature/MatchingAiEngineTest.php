@@ -102,7 +102,7 @@ class MatchingAiEngineTest extends TestCase
     public function test_hybrid_llm_valido_envia_parametros_estrictos_y_respeta_obligatorios_faltantes(): void
     {
         config()->set('services.gemini.api_key', 'clave-prueba-flash');
-        config()->set('services.gemini.llm_model', 'gemini-2.5-flash');
+        config()->set('services.gemini.llm_model', 'gemini-3.5-flash-lite');
 
         $llmPayload = [
             'puntaje_matching' => 91.5,
@@ -142,7 +142,7 @@ class MatchingAiEngineTest extends TestCase
 
         Http::assertSent(function ($request) {
             $body = $request->data();
-            return str_contains($request->url(), 'gemini-2.5-flash:generateContent')
+            return str_contains($request->url(), 'gemini-3.5-flash-lite:generateContent')
                 && $request->hasHeader('x-goog-api-key', 'clave-prueba-flash')
                 && ($body['generationConfig']['temperature'] ?? null) === 0.1
                 && ($body['generationConfig']['responseMimeType'] ?? null) === 'application/json';
