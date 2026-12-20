@@ -145,9 +145,9 @@
                     <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>
                   </svg>
                 </div>
-                <span class="tm-badge tm-badge--warning" id="kpiBadgeEmpresas" style="font-size: 11px; font-weight: 700;">1 pendiente RUC</span>
+                <span class="tm-badge tm-badge--warning" id="kpiBadgeEmpresas" style="font-size: 11px; font-weight: 700;">—</span>
               </div>
-              <p class="tm-kpi-card__value" id="kpiValEmpresas">3</p>
+              <p class="tm-kpi-card__value" id="kpiValEmpresas">—</p>
               <p class="tm-kpi-card__label">Empresas Registradas</p>
             </div>
             <div class="tm-kpi-card__footer">
@@ -166,7 +166,7 @@
                 </div>
                 <span class="tm-badge tm-badge--success" id="kpiBadgeActivos" style="font-size: 11px; font-weight: 700;">Operativas</span>
               </div>
-              <p class="tm-kpi-card__value" id="kpiValActivos">4</p>
+              <p class="tm-kpi-card__value" id="kpiValActivos">—</p>
               <p class="tm-kpi-card__label">Cuentas Activas en Plataforma</p>
             </div>
             <div class="tm-kpi-card__footer">
@@ -185,12 +185,12 @@
                 </div>
                 <span class="tm-badge tm-badge--info" id="kpiBadgeOfertas" style="font-size: 11px; font-weight: 700;">En curso</span>
               </div>
-              <p class="tm-kpi-card__value" id="kpiValOfertas">1</p>
+              <p class="tm-kpi-card__value" id="kpiValOfertas">—</p>
               <p class="tm-kpi-card__label">Ofertas Laborales Activas</p>
             </div>
             <div class="tm-kpi-card__footer">
-              <span id="kpiSubOfertas">1 publicada • 0 cerradas</span>
-              <span id="kpiPostCount" style="color: var(--color-primary-700); font-weight: 600;">1 postulación</span>
+              <span id="kpiSubOfertas">—</span>
+              <span id="kpiPostCount" style="color: var(--color-primary-700); font-weight: 600;">—</span>
             </div>
           </div>
 
@@ -204,11 +204,11 @@
                 </div>
                 <span class="tm-badge tm-badge--warning" id="kpiBadgeCatalogos" style="font-size: 11px; font-weight: 700;">Por curar</span>
               </div>
-              <p class="tm-kpi-card__value" id="kpiValCatalogos">2</p>
+              <p class="tm-kpi-card__value" id="kpiValCatalogos">—</p>
               <p class="tm-kpi-card__label">Términos de Catálogo Pendientes</p>
             </div>
             <div class="tm-kpi-card__footer">
-              <span id="kpiSubSeguridad">1 acceso fallido registrado</span>
+              <span id="kpiSubSeguridad">—</span>
               <a href="{{ url('/admin/catalogos') }}" style="color: var(--color-primary-700); font-weight: 700; text-decoration: none;">Curar</a>
             </div>
           </div>
@@ -310,12 +310,24 @@
                 <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Base de Datos MySQL</span>
                 <span class="tm-health-indicator" id="healthDbLabel">
                   <span class="tm-health-dot"></span>
-                  Conectado PDO
+                  Conectado Laravel
                 </span>
               </div>
               <div class="tm-health-row">
                 <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Afinidad promedio vigente</span>
-                <span id="healthMatchAvg" style="font-size: var(--text-caption); font-weight: 700; color: var(--color-neutral-800);">95.0%</span>
+                <span id="healthMatchAvg" style="font-size: var(--text-caption); font-weight: 700; color: var(--color-neutral-800);">—</span>
+              </div>
+              <div class="tm-health-row">
+                <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Evaluaciones IA (trazas)</span>
+                <span id="healthIaTotal" style="font-size: var(--text-caption); font-weight: 700; color: var(--color-neutral-800);">—</span>
+              </div>
+              <div class="tm-health-row">
+                <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Latencia promedio IA</span>
+                <span id="healthIaLatencia" style="font-size: var(--text-caption); font-weight: 700; color: var(--color-neutral-800);">—</span>
+              </div>
+              <div class="tm-health-row">
+                <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Tasa de fallback IA</span>
+                <span id="healthIaFallback" style="font-size: var(--text-caption); font-weight: 700; color: #2E7D32;">—</span>
               </div>
               <div class="tm-health-row">
                 <span style="font-size: var(--text-caption); font-weight: 600; color: var(--color-neutral-700);">Auditoría de Accesos</span>
@@ -538,7 +550,7 @@
         const res = await ApiClient.getAdminDashboard('all');
         if (!res || !res.success || !res.data) return;
 
-        const { kpis, distribucion, eventos } = res.data;
+        const { kpis, ia_resumen: iaResumen, distribucion, eventos } = res.data;
 
         document.getElementById('kpiValEmpresas').textContent = kpis.empresas_total;
         document.getElementById('kpiBadgeEmpresas').textContent = `${kpis.empresas_pendientes} pendiente${kpis.empresas_pendientes === 1 ? '' : 's'} RUC`;
@@ -554,6 +566,15 @@
         document.getElementById('kpiValCatalogos').textContent = kpis.catalogos_pendientes;
         document.getElementById('kpiSubSeguridad').textContent = `${kpis.login_fallidos} accesos fallidos registrados`;
         document.getElementById('healthMatchAvg').textContent = `${kpis.match_promedio || 0}%`;
+
+        const iaEval = iaResumen?.evaluaciones_ia ?? kpis.ia_evaluaciones_total ?? 0;
+        const iaLat = iaResumen?.latencia_promedio_ms ?? kpis.ia_latencia_promedio_ms ?? 0;
+        const iaFb = iaResumen?.tasa_fallback ?? kpis.ia_tasa_fallback ?? 0;
+        document.getElementById('healthIaTotal').textContent = `${iaEval}`;
+        document.getElementById('healthIaLatencia').textContent = iaEval > 0 ? `${iaLat} ms` : 'Sin trazas';
+        const fbEl = document.getElementById('healthIaFallback');
+        fbEl.textContent = iaEval > 0 ? `${iaFb}%` : '0%';
+        fbEl.style.color = iaFb > 20 ? '#C62828' : '#2E7D32';
 
         // actualizar barras operativas reales
         const empPct = kpis.empresas_total > 0 ? Math.round((kpis.empresas_verificadas / kpis.empresas_total) * 100) : 0;

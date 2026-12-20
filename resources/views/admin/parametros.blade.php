@@ -337,12 +337,25 @@
                 </div>
               </div>
 
+              <div class="tm-param-field" style="border-top: 1.5px solid var(--color-neutral-100); padding-top: var(--space-4);">
+                <label class="tm-param-field__label" for="paramEstrategiaDefault">Estrategia de Matching por Defecto</label>
+                <p class="tm-param-field__desc">Define qué motor se ejecuta automáticamente al evaluar nuevas postulaciones.</p>
+                <select id="paramEstrategiaDefault" class="tm-param-input-lg" style="margin-top: 4px;">
+                  <option value="hybrid_llm">Híbrido + LLM (Gemini)</option>
+                  <option value="semantic_embeddings">Embeddings Semánticos (Gemini)</option>
+                  <option value="baseline_keywords">Línea Base (Palabras Clave)</option>
+                </select>
+              </div>
+
               <div class="tm-param-row-switch" style="margin-top: auto;">
                 <div>
-                  <strong style="font-size: 0.98rem; color: var(--color-neutral-900); display: block;">Equivalencias Semánticas</strong>
-                  <p class="tm-param-field__desc">El ranking actual compara los requisitos del catálogo y los niveles registrados.</p>
+                  <strong style="font-size: 0.98rem; color: var(--color-neutral-900); display: block;">Análisis Semántico con IA</strong>
+                  <p class="tm-param-field__desc">Si se desactiva, el motor opera temporalmente solo con la línea base determinística.</p>
                 </div>
-                <span class="tm-badge tm-badge--info">Pendiente</span>
+                <label class="tm-param-checkbox-label" style="margin: 0; white-space: nowrap;">
+                  <input type="checkbox" id="paramAnalisisSemantico" checked>
+                  Activo
+                </label>
               </div>
             </div>
 
@@ -374,10 +387,13 @@
 
               <div class="tm-param-row-switch" style="margin-top: auto;">
                 <div>
-                  <strong style="font-size: 1rem; color: var(--color-neutral-900); display: block;">Escaneo Automático de CV (Parser)</strong>
-                  <p class="tm-param-field__desc">El postulante registra su experiencia y competencias en el perfil.</p>
+                  <strong style="font-size: 1rem; color: var(--color-neutral-900); display: block;">Escaneo Automático de CV (Parser PDF)</strong>
+                  <p class="tm-param-field__desc">Extrae el texto seleccionable de cada CV PDF cargado para alimentar el motor de matching.</p>
                 </div>
-                <span class="tm-badge tm-badge--info">Pendiente</span>
+                <label class="tm-param-checkbox-label" style="margin: 0; white-space: nowrap;">
+                  <input type="checkbox" id="paramOcrParserCv" checked>
+                  Activo
+                </label>
               </div>
 
             </div>
@@ -592,8 +608,12 @@
           document.getElementById('pesoCom').value = p.peso_competencias ?? 20;
           document.getElementById('pesoIdi').value = p.peso_idiomas ?? 10;
 
+          document.getElementById('paramEstrategiaDefault').value = p.estrategia_matching_default || 'hybrid_llm';
+          document.getElementById('paramAnalisisSemantico').checked = p.analisis_semantico !== '0';
+
           document.getElementById('formatPdf').checked = p.formato_pdf !== '0';
           document.getElementById('paramMaxFileSize').value = p.max_file_size_mb ?? 10;
+          document.getElementById('paramOcrParserCv').checked = p.ocr_parser_cv !== '0';
 
           document.getElementById('paramLimiteOfertas').value = p.limite_ofertas_empresa ?? 10;
           document.getElementById('paramDiasExpiracion').value = p.dias_expiracion_oferta ?? 30;
@@ -635,8 +655,11 @@
         peso_formacion: parseInt(document.getElementById('pesoFor').value, 10) || 0,
         peso_competencias: parseInt(document.getElementById('pesoCom').value, 10) || 0,
         peso_idiomas: parseInt(document.getElementById('pesoIdi').value, 10) || 0,
+        estrategia_matching_default: document.getElementById('paramEstrategiaDefault').value,
+        analisis_semantico: document.getElementById('paramAnalisisSemantico').checked,
         formato_pdf: fPdf,
         max_file_size_mb: parseInt(document.getElementById('paramMaxFileSize').value, 10),
+        ocr_parser_cv: document.getElementById('paramOcrParserCv').checked,
         limite_ofertas_empresa: parseInt(document.getElementById('paramLimiteOfertas').value, 10),
         dias_expiracion_oferta: parseInt(document.getElementById('paramDiasExpiracion').value, 10),
         session_timeout_min: parseInt(document.getElementById('paramSessionTimeout').value, 10),

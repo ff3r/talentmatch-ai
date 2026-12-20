@@ -138,7 +138,7 @@
                 </div>
                 <span class="tm-badge tm-badge--primary" style="font-weight: 700;">Directorio B2B</span>
               </div>
-              <p class="tm-kpi-card__value" id="kpiTotalEmpresas">3</p>
+              <p class="tm-kpi-card__value" id="kpiTotalEmpresas">—</p>
               <p class="tm-kpi-card__label">Empresas Registradas</p>
             </div>
             <div class="tm-kpi-card__footer">
@@ -156,7 +156,7 @@
                 </div>
                 <span class="tm-badge tm-badge--warning" style="font-weight: 700;">Revisión RUC</span>
               </div>
-              <p class="tm-kpi-card__value" id="kpiPendientesEmpresas">1</p>
+              <p class="tm-kpi-card__value" id="kpiPendientesEmpresas">—</p>
               <p class="tm-kpi-card__label">Pendientes de Verificación</p>
             </div>
             <div class="tm-kpi-card__footer">
@@ -174,7 +174,7 @@
                 </div>
                 <span class="tm-badge tm-badge--success" style="font-weight: 700;">Habilitadas</span>
               </div>
-              <p class="tm-kpi-card__value" id="kpiVerificadasEmpresas">1</p>
+              <p class="tm-kpi-card__value" id="kpiVerificadasEmpresas">—</p>
               <p class="tm-kpi-card__label">Empresas Verificadas</p>
             </div>
             <div class="tm-kpi-card__footer">
@@ -192,7 +192,7 @@
                 </div>
                 <span class="tm-badge tm-badge--error" style="font-weight: 700;">Control</span>
               </div>
-              <p class="tm-kpi-card__value" id="kpiSuspendidasEmpresas" style="color: #C62828;">1</p>
+              <p class="tm-kpi-card__value" id="kpiSuspendidasEmpresas" style="color: #C62828;">—</p>
               <p class="tm-kpi-card__label">Empresas Suspendidas</p>
             </div>
             <div class="tm-kpi-card__footer">

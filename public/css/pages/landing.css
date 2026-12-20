@@ -106,6 +106,8 @@ section[id],
 
 .tm-landing-navbar__logo {
   height: 48px;
+  max-height: 42vh;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -183,7 +185,7 @@ section[id],
 
 .tm-hero {
   text-align: center;
-  padding: var(--space-16) var(--space-8);
+  padding: clamp(1.75rem, 5vh, 4rem) var(--space-8);
   min-height: calc(100vh - 88px);
   background-color: var(--color-neutral-50);
   background-image:
@@ -198,11 +200,11 @@ section[id],
 
 .tm-hero__title {
   font-family: var(--font-family-heading);
-  font-size: clamp(2.8rem, 5.8vw, 4.4rem);
+  font-size: clamp(2.4rem, min(5.6vw, 7.5vh), 4.4rem);
   color: var(--color-neutral-900);
   line-height: 1.15;
-  padding-bottom: 0.15em; /* evita que los descendentes de Bungee se recorten */
-  margin-bottom: var(--space-6);
+  padding-bottom: 0.15em; /* evita que los descendentes de bungee se recorten */
+  margin-bottom: clamp(1rem, 2.5vh, 1.5rem);
   max-width: 980px;
   overflow: visible;
   animation: tm-fade-in var(--duration-slow) var(--ease-decelerate) 80ms both;
@@ -213,10 +215,10 @@ section[id],
 }
 
 .tm-hero__subtitle {
-  font-size: clamp(1.125rem, 2vw, 1.35rem);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
   color: var(--color-neutral-700);
   max-width: 660px;
-  margin-bottom: var(--space-10);
+  margin-bottom: clamp(1.5rem, 3.5vh, 2.5rem);
   line-height: var(--leading-relaxed);
   animation: tm-fade-in var(--duration-slow) var(--ease-decelerate) 160ms both;
 }

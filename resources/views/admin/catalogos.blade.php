@@ -185,7 +185,7 @@
                     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
                   </svg>
                 </div>
-                <span class="tm-badge tm-badge--primary" style="font-weight: 700;">5 catálogos</span>
+                <span class="tm-badge tm-badge--primary" style="font-weight: 700;">6 catálogos</span>
               </div>
               <p class="tm-kpi-card__value" id="kpiTotalItems">0</p>
               <p class="tm-kpi-card__label">Total Opciones</p>
