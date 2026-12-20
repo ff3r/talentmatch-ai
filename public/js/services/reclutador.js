@@ -2,19 +2,28 @@ const ReclutadorUI = (() => {
   const $ = selector => document.querySelector(selector);
   const esc = escapeHtml;
   const params = new URLSearchParams(location.search);
-  const page = location.pathname.split('/').pop();
+  const page = location.pathname.split('/').filter(Boolean).pop()?.replace(/\.html$/, '') || '';
   const etapas = { enviada: 'Enviada', en_revision: 'En revisión', preseleccionado: 'Preseleccionado',
     entrevista: 'Entrevista', contratado: 'Contratado', descartado: 'Descartado', retirada: 'Retirada' };
+  const enfoques = {
+    hybrid_llm: 'Híbrido + LLM',
+    semantic_embeddings: 'Embeddings Semánticos',
+    baseline_keywords: 'Línea Base (Palabras Clave)'
+  };
   const etiqueta = value => etapas[value] || value || 'Sin postulación';
   const iniciales = value => value.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
   const ubicacion = p => [p.ciudad, p.pais].filter(Boolean).join(', ');
   const porcentaje = n => n == null ? 'No aplica' : Number(n) + '%';
   const color = n => n >= 80 ? 'high' : n >= 60 ? 'medium' : 'low';
-  const link = (vista, oferta, extras = {}) => vista + '.html?' + new URLSearchParams({ oferta, ...extras });
+  const link = (vista, oferta, extras = {}) => ApiClient.appUrl('reclutador/' + vista + '?' + new URLSearchParams({ oferta, ...extras }));
   const perfilUrl = (oferta, id) => link('candidato-detalle', oferta, { id });
   const lista = (rows, render, vacio = 'Sin registros.') => rows.length ? rows.map(render).join('') : '<p>' + esc(vacio) + '</p>';
   const tags = rows => rows.map(r => `<span class="tm-tag">${esc([r.nombre, r.nivel].filter(Boolean).join(' · '))}</span>`).join(' ');
-  const contexto = () => ({ id_oferta_laboral: $('#ofertaSelect').value, ambito: $('#ambito')?.value || 'talentos' });
+  const contexto = () => ({
+    id_oferta_laboral: $('#ofertaSelect').value,
+    ambito: $('#ambito')?.value || 'talentos',
+    ...($('#estrategiaSelect') ? { estrategia: $('#estrategiaSelect').value } : {})
+  });
 
   async function api(resource, fields = {}, method = 'GET') {
     const result = await ApiClient.reclutador(resource, method, fields);
@@ -61,7 +70,7 @@ const ReclutadorUI = (() => {
 
   function card(row, oferta, panel) {
     const url = perfilUrl(oferta, row.id_postulante);
-    const accion = panel
+    const accionBtn = panel
       ? `<button class="tm-btn tm-btn--secondary tm-btn--sm" data-panel="${Number(row.id_postulante)}">Ver resumen</button>`
       : `<a class="tm-btn tm-btn--secondary tm-btn--sm" href="${esc(url)}">Ver perfil completo</a>`;
     return `<article class="tm-card tm-candidato-card">
@@ -72,12 +81,39 @@ const ReclutadorUI = (() => {
           <p class="tm-candidato-card__meta">${esc(ubicacion(row))} · ${Number(row.anos_experiencia)} años exp.</p></div></div>
         <div class="tm-candidato-card__match">${anillo(row)}<span class="tm-match-score__label">${esc(row.clasificacion || 'Pendiente')}</span></div></div>
       <div class="tm-candidato-card__skills">${tags(row.postulante_competencia)}</div>
-      ${alerta(row)}<div style="margin-top:var(--space-4)">${accion}</div></article>`;
+      ${alerta(row)}<div style="margin-top:var(--space-4)">${accionBtn}</div></article>`;
   }
 
   function alerta(row) {
-    const alerta = row.justificacion_semantica?.split('\n')[0] || '';
-    return alerta.startsWith('Obligatorios faltantes:') ? `<p class="tm-badge tm-badge--warning">${esc(alerta)}</p>` : '';
+    const faltantes = Array.isArray(row.obligatorios_faltantes) ? row.obligatorios_faltantes : [];
+    if (faltantes.length) {
+      return `<div class="tm-matching-alert" role="alert"><strong>Requisitos obligatorios faltantes</strong>${esc(faltantes.join(', '))}</div>`;
+    }
+    const primeraLinea = row.justificacion_semantica?.split('\n')[0] || '';
+    return primeraLinea.startsWith('Obligatorios faltantes:')
+      ? `<div class="tm-matching-alert" role="alert"><strong>Alerta de requisitos</strong>${esc(primeraLinea)}</div>`
+      : '';
+  }
+
+  function trazaHtml(traza) {
+    if (!traza) return '';
+    const estadoBadge = traza.estado === 'ok'
+      ? '<span class="tm-badge tm-badge--success">ok</span>'
+      : `<span class="tm-badge tm-badge--warning">${esc(traza.estado)}</span>`;
+    const tokens = (traza.tokens_entrada != null || traza.tokens_salida != null)
+      ? `${traza.tokens_entrada ?? 0} entrada / ${traza.tokens_salida ?? 0} salida`
+      : '0 / 0';
+    return `<details class="tm-matching-trace">
+      <summary><span>Ver traza técnica IA</span>${estadoBadge}</summary>
+      <div class="tm-matching-trace__grid">
+        <div class="tm-matching-trace__item"><span class="tm-matching-trace__label">Estrategia</span><span class="tm-matching-trace__value">${esc(enfoques[traza.enfoque] || traza.enfoque)}</span></div>
+        <div class="tm-matching-trace__item"><span class="tm-matching-trace__label">Modelo</span><span class="tm-matching-trace__value">${esc(traza.modelo)}</span></div>
+        <div class="tm-matching-trace__item"><span class="tm-matching-trace__label">Latencia</span><span class="tm-matching-trace__value">${Number(traza.latencia_ms)} ms</span></div>
+        <div class="tm-matching-trace__item"><span class="tm-matching-trace__label">Tokens</span><span class="tm-matching-trace__value">${esc(tokens)}</span></div>
+        <div class="tm-matching-trace__item"><span class="tm-matching-trace__label">Estado</span><span class="tm-matching-trace__value">${esc(traza.estado)}${traza.cache_hit ? ' (cache)' : ''}</span></div>
+      </div>
+      ${traza.error_detalle ? `<p style="margin-top:var(--space-2);color:var(--color-warning-700, #B45309);">Detalle fallback: ${esc(traza.error_detalle)}</p>` : ''}
+    </details>`;
   }
 
   function mostrarOfertas(rows) {
@@ -146,22 +182,28 @@ const ReclutadorUI = (() => {
     return `<div class="tm-matching-table-wrapper"><table class="tm-matching-table">
       <thead><tr><th>Criterio</th><th>La oferta pide</th><th>El candidato tiene</th><th>Resultado</th></tr></thead>
       <tbody>${detalles.map(d => `<tr><td>${esc(d.criterio)}</td><td>${esc(d.valor_oferta || '—')}</td><td>${esc(d.valor_postulante || '—')}</td>
-        <td>${porcentaje(d.puntaje)} · ${esc(d.observacion)}</td></tr>`).join('')}</tbody></table></div>`;
+        <td style="white-space:pre-wrap;">${porcentaje(d.puntaje)} · ${esc(d.observacion)}</td></tr>`).join('')}</tbody></table></div>`;
   }
 
   function rankingCard(row, oferta) {
     const id = Number(row.id_postulante);
     const puntuacion = row.puntaje_matching;
+    const explicacion = row.justificacion_semantica
+      ? `<div class="tm-matching-explanation">${esc(row.justificacion_semantica)}<div class="tm-matching-explanation__meta">Apoyo a la decisión humana · Motor: ${esc(row.modelo_ia_utilizado || 'Sin evaluar')}</div></div>`
+      : '';
     return `<article class="tm-matching-card" data-candidato="${id}">
       <div class="tm-matching-card__header"><div class="tm-matching-card__profile"><span class="tm-avatar">${esc(iniciales(row.nombre_completo))}</span>
       <div><h3 class="tm-text-h4">${esc(row.nombre_completo)}</h3><p class="tm-text-body-sm">${esc(row.titular_profesional)}</p></div></div>
       <div class="tm-matching-card__score-badge"><span>${esc(row.clasificacion || 'Pendiente')}</span>
       <span class="tm-matching-card__score-text text-${{Alto:'high',Medio:'medium',Bajo:'low'}[row.clasificacion] || 'low'}">${puntuacion == null ? '—' : porcentaje(puntuacion)}</span></div></div>
-      ${alerta(row)}<div class="tm-matching-card__body">${row.detalle.map(d => `<div class="tm-matching-category"><div class="tm-matching-category__header">
+      ${alerta(row)}
+      <div class="tm-matching-card__body">${row.detalle.map(d => `<div class="tm-matching-category"><div class="tm-matching-category__header">
         <span class="tm-matching-category__name">${esc(d.criterio)}</span><span class="tm-matching-category__value">${porcentaje(d.puntaje)}</span></div>
         <div class="tm-matching-category__bar-bg"><div class="tm-matching-category__bar-fill bg-${color(d.puntaje)}" style="width:${Number(d.puntaje)}%"></div></div></div>`).join('')}</div>
+      ${explicacion}
+      ${trazaHtml(row.traza)}
       <div class="tm-matching-card__footer"><a class="tm-btn tm-btn--secondary" href="${esc(perfilUrl(oferta,id))}">Ver perfil</a>
-      <button class="tm-btn tm-btn--secondary" data-recalcular>Reevaluar</button>
+      <button class="tm-btn tm-btn--secondary" data-recalcular>Evaluar candidato</button>
       <button class="tm-btn tm-btn--secondary tm-btn-match-detail" data-historial aria-expanded="false">Detalle e historial</button></div>
       <div data-versiones hidden></div></article>`;
   }
@@ -170,13 +212,14 @@ const ReclutadorUI = (() => {
     const actual = ++revision;
     cerrarPanel();
     const fields = contexto();
-    const matching = page === 'matching.html';
-    const dash = page === 'dashboard.html';
+    const matching = page === 'matching';
+    const dash = page === 'dashboard';
     const target = matching ? $('.tm-matching-list') : dash ? $('.tm-reclutador-dashboard__candidatos') : $('.tm-candidatos-grid');
     target.replaceChildren();
-    const rows = fields.id_oferta_laboral ? await api(matching ? 'matching' : 'candidatos', fields) : [];
+    const queryFields = { id_oferta_laboral: fields.id_oferta_laboral, ambito: fields.ambito };
+    const rows = fields.id_oferta_laboral ? await api(matching ? 'matching' : 'candidatos', queryFields) : [];
     if (actual !== revision) return;
-    const visibles = page === 'candidatos.html' ? filtrar(rows) : rows;
+    const visibles = page === 'candidatos' ? filtrar(rows) : rows;
     if (dash) $('.tm-reclutador-dashboard__section-header .tm-badge').textContent = visibles.length + ' candidatos';
     target.innerHTML = lista(visibles, row => matching ? rankingCard(row, fields.id_oferta_laboral) : card(row, fields.id_oferta_laboral, dash), 'Sin candidatos para esta selección.');
   }
@@ -187,7 +230,7 @@ const ReclutadorUI = (() => {
     list.inert = header.inert = true;
     list.setAttribute('aria-busy', 'true');
     try {
-      await api('matching', fields, 'POST');
+      await api('matching/evaluar', fields, 'POST');
       await actualizar();
     } finally {
       list.inert = header.inert = false;
@@ -203,7 +246,7 @@ const ReclutadorUI = (() => {
 
   async function iniciar() {
     const ofertas = await api('ofertas');
-    if (page === 'ofertas.html') { mostrarOfertas(ofertas); return; }
+    if (page === 'ofertas') { mostrarOfertas(ofertas); return; }
     const seleccion = params.get('oferta');
     if (seleccion && !ofertas.some(r => String(r.id_oferta_laboral) === seleccion)) throw new Error('Esta oferta no está asignada a tu cuenta.');
     opcionesOfertas(ofertas, seleccion);
@@ -233,8 +276,8 @@ const ReclutadorUI = (() => {
 
   document.addEventListener('click', event => {
     const menu = $('#profileDropdownMenu');
-    if ($('#profileDropdownBtn').contains(event.target)) menu.classList.toggle('is-active');
-    else if (!menu.contains(event.target)) menu.classList.remove('is-active');
+    if ($('#profileDropdownBtn')?.contains(event.target)) menu?.classList.toggle('is-active');
+    else if (menu && !menu.contains(event.target)) menu.classList.remove('is-active');
     const btn = event.target.closest('button');
     if (!btn) return;
     if (btn.matches('.tm-navbar__toggle')) $('.tm-dashboard-layout').classList.toggle('tm-sidebar-collapsed');
@@ -246,14 +289,14 @@ const ReclutadorUI = (() => {
     if (btn.hasAttribute('data-historial')) accion(async () => {
       const box = article.querySelector('[data-versiones]');
       if (box.hidden) {
-        const [row] = await api('matching', fields);
-        box.innerHTML = lista(row.historial, v => `<section><h4 class="tm-text-h4">${esc(v.fecha_evaluacion)} UTC · ${porcentaje(v.puntaje_matching)} · ${esc(v.clasificacion)}</h4>
-          <p>${esc(v.modelo_ia_utilizado || 'Registro anterior sin motor identificado')}</p><p>${esc(v.justificacion_semantica)}</p>${tabla(v.detalle)}</section>`, 'Todavía no hay evaluaciones.');
+        const [row] = await api('matching', { id_oferta_laboral: fields.id_oferta_laboral, ambito: fields.ambito, id_postulante: fields.id_postulante });
+        box.innerHTML = lista(row.historial, v => `<section style="margin-top:var(--space-4);"><h4 class="tm-text-h4">${esc(v.fecha_evaluacion)} UTC · ${porcentaje(v.puntaje_matching)} · ${esc(v.clasificacion)}</h4>
+          <p>${esc(v.modelo_ia_utilizado || 'Registro anterior sin motor identificado')}</p><p style="white-space:pre-wrap;">${esc(v.justificacion_semantica)}</p>${trazaHtml(v.traza)}${tabla(v.detalle)}</section>`, 'Todavía no hay evaluaciones.');
       }
       box.hidden = !box.hidden;
       btn.setAttribute('aria-expanded', String(!box.hidden));
     }, btn);
   });
-  if (page !== 'candidato-detalle.html') accion(iniciar);
+  if (page !== 'candidato-detalle') accion(iniciar);
   return { $, esc, params, etapas, etiqueta, iniciales, ubicacion, api, accion, aviso, valores, anillo, barras, tags, lista, link };
 })();

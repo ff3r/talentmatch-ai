@@ -51,7 +51,8 @@
     valores(document, {...p, iniciales: iniciales(p.nombre_completo), estado: etiqueta(p.estado), ubicacion: ubicacion(p),
       experiencia: Number(p.anos_experiencia) + ' años de experiencia', salario:p.salario_minimo == null ? 'Pretensión sin registrar' : [p.moneda_salario,p.salario_minimo].join(' '),
       cvEstado:p.url_cv ? 'PDF de la postulación' : 'Archivo no disponible'});
-    $('main a[href="candidatos.html"]').href = link('candidatos', oferta);
+    const backLink = $('main a[href$="/reclutador/candidatos"]') || $('main a[href="candidatos.html"]');
+    if (backLink) backLink.href = link('candidatos', oferta);
     $('#puntaje').innerHTML = anillo(p);
     $('#explicacion').textContent = p.justificacion_semantica || 'Pendiente de evaluación.';
     $('#experiencias').innerHTML = trayectoria(p.experiencia, 'experiencia');

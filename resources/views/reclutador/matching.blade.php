@@ -39,9 +39,89 @@
       padding: var(--space-6);
       margin-bottom: var(--space-6);
       display: flex;
-      gap: var(--space-6);
+      flex-wrap: wrap;
+      gap: var(--space-4);
       align-items: flex-end;
       box-shadow: var(--shadow-sm);
+    }
+
+    .tm-matching-alert {
+      background-color: var(--color-warning-50, #FFF8E1);
+      border: 1px solid var(--color-warning-500, #F59E0B);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      color: var(--color-neutral-900);
+      font-size: var(--text-body-sm);
+    }
+
+    .tm-matching-alert strong {
+      display: block;
+      margin-bottom: var(--space-1);
+      color: var(--color-warning-700, #B45309);
+    }
+
+    .tm-matching-explanation {
+      background-color: var(--color-neutral-50);
+      border: 1px solid var(--color-neutral-200);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      font-size: var(--text-body-sm);
+      color: var(--color-neutral-800);
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+
+    .tm-matching-explanation__meta {
+      margin-top: var(--space-2);
+      font-size: var(--text-caption);
+      color: var(--color-neutral-500);
+    }
+
+    .tm-matching-trace {
+      border: 1px solid var(--color-neutral-200);
+      border-radius: var(--radius-md);
+      background-color: var(--color-neutral-50);
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-body-sm);
+    }
+
+    .tm-matching-trace summary {
+      cursor: pointer;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary-700);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .tm-matching-trace__grid {
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--color-neutral-200);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .tm-matching-trace__item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tm-matching-trace__label {
+      font-size: var(--text-caption);
+      color: var(--color-neutral-500);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tm-matching-trace__value {
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-neutral-900);
+      word-break: break-word;
     }
     
     .tm-matching-list {
@@ -307,11 +387,25 @@
         </div>
 
         <div class="tm-matching-header">
-          <div class="tm-form__group" style="flex: 1; margin: 0;">
+          <div class="tm-form__group" style="flex: 1 1 260px; margin: 0;">
             <label class="tm-form__label" for="ofertaSelect">Seleccionar Oferta</label>
             <select id="ofertaSelect" class="tm-form__input" style="font-weight: var(--font-weight-bold);"></select>
           </div>
-          <label class="tm-form__group">Candidatos<select id="ambito" class="tm-form__input"><option value="talentos">Base de talentos</option><option value="postulados">Postulados a esta oferta</option></select></label>
+          <div class="tm-form__group" style="flex: 0 1 210px; margin: 0;">
+            <label class="tm-form__label" for="ambito">Candidatos</label>
+            <select id="ambito" class="tm-form__input">
+              <option value="talentos">Base de talentos</option>
+              <option value="postulados">Postulados a esta oferta</option>
+            </select>
+          </div>
+          <div class="tm-form__group" style="flex: 0 1 240px; margin: 0;">
+            <label class="tm-form__label" for="estrategiaSelect">Estrategia de evaluación</label>
+            <select id="estrategiaSelect" class="tm-form__input">
+              <option value="hybrid_llm">Híbrido + LLM (Gemini)</option>
+              <option value="semantic_embeddings">Embeddings Semánticos (Gemini)</option>
+              <option value="baseline_keywords">Línea Base (Palabras Clave)</option>
+            </select>
+          </div>
           <button id="evaluarTodos" class="tm-btn tm-btn--primary" style="height: 48px;">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
             Recalcular ranking
