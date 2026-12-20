@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1\Postulante;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Postulante\StorePostulacionRequest;
+use App\Jobs\EvaluatePostulacionJob;
 use App\Models\Curriculum;
 use App\Models\HistorialPostulacion;
 use App\Models\Postulacion;
@@ -162,6 +163,9 @@ class PostulacionController extends Controller
             $status = in_array($e->getCode(), [400, 404, 409, 422], true) ? $e->getCode() : 422;
             return $this->error($e->getMessage(), $status);
         }
+
+        // encola la evaluacion asincrona solo despues de confirmar la postulacion en bd
+        EvaluatePostulacionJob::dispatch($result['id_postulacion'])->afterCommit();
 
         return response()->json([
             'success' => true,
