@@ -13,6 +13,8 @@
 !/storage/cv/.htaccess
 /storage/app/private/cv/*
 !/storage/app/private/cv/.gitkeep
+/storage/app/exports/*
+!/storage/app/exports/.gitkeep
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml

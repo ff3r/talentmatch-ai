@@ -83,12 +83,13 @@ class MatchingAiEngineTest extends TestCase
         $cv = Curriculum::query()->where('id_postulante', 1)->where('es_actual', true)->first();
 
         $orchestrator = app(MatchingOrchestratorService::class);
+        $cacheAntes = EmbeddingCache::query()->count();
 
         $primera = $orchestrator->evaluateAndPersist($oferta, $postulante, $cv, 'semantic_embeddings');
         $this->assertSame('semantic_embeddings', $primera['enfoque']);
         $this->assertSame('ok', $primera['traza']['estado']);
         $this->assertFalse($primera['traza']['cache_hit']);
-        $this->assertSame(2, EmbeddingCache::query()->count());
+        $this->assertSame($cacheAntes + 2, EmbeddingCache::query()->count());
         Http::assertSentCount(2);
 
         // la segunda corrida con mismos textos debe resolver 100 por ciento desde embedding_cache
