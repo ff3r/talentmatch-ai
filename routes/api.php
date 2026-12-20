@@ -2,11 +2,18 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CatalogoController;
+use App\Http\Controllers\Api\V1\CurriculumDownloadController;
 use App\Http\Controllers\Api\V1\Empresa\DashboardController as EmpresaDashboardController;
 use App\Http\Controllers\Api\V1\Empresa\OfertaController as EmpresaOfertaController;
 use App\Http\Controllers\Api\V1\Empresa\PerfilController as EmpresaPerfilController;
 use App\Http\Controllers\Api\V1\Empresa\ReclutadorController as EmpresaReclutadorController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\Postulante\CurriculumController as PostulanteCurriculumController;
+use App\Http\Controllers\Api\V1\Postulante\DashboardController as PostulanteDashboardController;
+use App\Http\Controllers\Api\V1\Postulante\FavoritaController as PostulanteFavoritaController;
+use App\Http\Controllers\Api\V1\Postulante\OfertaController as PostulanteOfertaController;
+use App\Http\Controllers\Api\V1\Postulante\PerfilController as PostulantePerfilController;
+use App\Http\Controllers\Api\V1\Postulante\PostulacionController as PostulantePostulacionController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -48,11 +55,36 @@ Route::prefix('v1')->group(function () {
             Route::put('/reclutadores/{id}', [EmpresaReclutadorController::class, 'update'])->whereNumber('id');
         });
 
+    // modulo postulante con carga segura y extraccion real de pdf
     Route::prefix('postulante')
         ->middleware(['auth:sanctum', 'active.account', 'role:postulante'])
         ->group(function () {
             Route::get('/acceso', [AuthController::class, 'verificarAcceso']);
+            Route::get('/dashboard', PostulanteDashboardController::class);
+
+            Route::get('/perfil', [PostulantePerfilController::class, 'show']);
+            Route::match(['put', 'post', 'delete'], '/perfil', [PostulantePerfilController::class, 'mutate']);
+
+            Route::get('/cv', [PostulanteCurriculumController::class, 'index']);
+            Route::post('/cv', [PostulanteCurriculumController::class, 'store']);
+
+            Route::get('/ofertas', [PostulanteOfertaController::class, 'index']);
+            Route::get('/ofertas/{id}', [PostulanteOfertaController::class, 'show'])->whereNumber('id');
+
+            Route::get('/favoritas', [PostulanteFavoritaController::class, 'index']);
+            Route::post('/favoritas', [PostulanteFavoritaController::class, 'store']);
+            Route::delete('/favoritas', [PostulanteFavoritaController::class, 'destroy']);
+
+            Route::get('/postulaciones', [PostulantePostulacionController::class, 'index']);
+            Route::post('/postulaciones', [PostulantePostulacionController::class, 'store']);
+            Route::patch('/postulaciones', [PostulantePostulacionController::class, 'retirar']);
+            Route::get('/postulaciones/{id}', [PostulantePostulacionController::class, 'show'])->whereNumber('id');
+            Route::patch('/postulaciones/{id}', [PostulantePostulacionController::class, 'retirar'])->whereNumber('id');
         });
+
+    Route::get('/cv/{curriculum}/descargar', CurriculumDownloadController::class)
+        ->middleware(['auth:sanctum', 'active.account', 'role:postulante|empresa|reclutador'])
+        ->whereNumber('curriculum');
 
     Route::prefix('reclutador')
         ->middleware(['auth:sanctum', 'active.account', 'role:reclutador'])

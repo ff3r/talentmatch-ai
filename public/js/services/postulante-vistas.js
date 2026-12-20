@@ -1,7 +1,7 @@
 (() => {
   const { $, all, esc, query, estados, clases, nombreEstado, initials, fecha, hora, score, ofertaUrl, solicitudUrl, salario,
     data, text, notice, action, modal, progress, select, safeLink } = PostulanteUI;
-  const page = location.pathname.split('/').at(-1);
+  const page = location.pathname.split('/').filter(Boolean).at(-1)?.replace(/\.html$/, '') || '';
   const terminal = ['contratado', 'descartado', 'retirada'];
   let offer;
   let application;
@@ -27,7 +27,7 @@
       const result = await data(ApiClient.postulanteSave('favoritas', item.guardada ? 'DELETE' : 'POST', { id_oferta_laboral:item.id_oferta_laboral }));
       item.guardada = result.guardada;
       bookmark(button, item.guardada);
-      if (page === 'ofertas-disponibles.html' && activePill === 'favoritas') await refreshOffers();
+      if (page === 'ofertas-disponibles' && activePill === 'favoritas') await refreshOffers();
     }, button);
   }
 
@@ -156,7 +156,7 @@
     await refreshOffers();
   }
 
-  const quick = page === 'ofertas-disponibles.html';
+  const quick = page === 'ofertas-disponibles';
   const applyId = quick ? 'modalPostulacion' : 'modalAplicar';
   const formId = quick ? '#formPostulacionRapida' : '#formPostulacion';
   const successId = quick ? '#modalExitoState' : '#postulacionExitosa';
@@ -199,7 +199,7 @@
       if (!cv) {
         const link = document.createElement('a');
         link.className = 'tm-btn tm-btn--ghost tm-btn--sm';
-        link.href = 'perfil.html#tabCV';
+        link.href = ApiClient.appUrl('postulante/perfil#tabCV');
         link.textContent = 'Cargar CV';
         $('#modalCvEstado').append(' ', link);
       }
@@ -404,7 +404,7 @@
     if (query.has('id')) await showApplication(query.get('id'));
   }
 
-  const handlers = { 'dashboard.html':dashboard, 'ofertas-disponibles.html':availableOffers,
-    'oferta-detalle.html':offerDetails, 'aplicaciones.html':applicationsPage };
+  const handlers = { dashboard, 'ofertas-disponibles':availableOffers,
+    'oferta-detalle':offerDetails, aplicaciones:applicationsPage };
   action(handlers[page]);
 })();

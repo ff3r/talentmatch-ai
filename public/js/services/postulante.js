@@ -12,8 +12,8 @@ const PostulanteUI = (() => {
   const fecha = value => value ? value.slice(0, 10) : '—';
   const hora = value => value ? value.slice(0, 16) + ' UTC' : '—';
   const score = item => item.puntaje_matching == null ? 'Sin evaluación' : Number(item.puntaje_matching) + '%';
-  const ofertaUrl = item => 'oferta-detalle.html?id=' + encodeURIComponent(item.id_oferta_laboral);
-  const solicitudUrl = item => 'aplicaciones.html?id=' + encodeURIComponent(item.id_postulacion);
+  const ofertaUrl = item => ApiClient.appUrl('postulante/oferta-detalle?id=' + encodeURIComponent(item.id_oferta_laboral));
+  const solicitudUrl = item => ApiClient.appUrl('postulante/aplicaciones?id=' + encodeURIComponent(item.id_postulacion));
   const salario = item => {
     const amounts = [item.salario_minimo, item.salario_maximo].filter(value => value != null);
     return amounts.length ? [item.moneda_salario, amounts.join(' – ')].filter(Boolean).join(' ') : 'Salario reservado';
