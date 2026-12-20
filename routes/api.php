@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\Admin\CatalogoController as AdminCatalogoControl
 use App\Http\Controllers\Api\V1\Admin\CuentaController as AdminCuentaController;
 use App\Http\Controllers\Api\V1\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Api\V1\Admin\EmpresaController as AdminEmpresaController;
+use App\Http\Controllers\Api\V1\Admin\ExperimentoController as AdminExperimentoController;
 use App\Http\Controllers\Api\V1\Admin\ParametroController as AdminParametroController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CatalogoController;
@@ -147,5 +148,10 @@ Route::prefix('v1')->group(function () {
 
             Route::get('/parametros', [AdminParametroController::class, 'index']);
             Route::match(['put', 'post'], '/parametros', [AdminParametroController::class, 'update']);
+
+            Route::get('/experimentos', [AdminExperimentoController::class, 'index']);
+            Route::get('/experimentos/{id}', [AdminExperimentoController::class, 'show'])->whereNumber('id');
+            Route::post('/experimentos/{id}/ejecutar', [AdminExperimentoController::class, 'ejecutar'])->whereNumber('id');
+            Route::get('/experimentos/{id}/exportar', [AdminExperimentoController::class, 'exportar'])->whereNumber('id');
         });
 });

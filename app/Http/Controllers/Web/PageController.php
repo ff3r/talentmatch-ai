@@ -45,6 +45,7 @@ class PageController extends Controller
             'usuarios',
             'catalogos',
             'parametros',
+            'evaluacion-ia',
         ],
     ];
 

@@ -198,5 +198,21 @@ const ApiClient = window.ApiClient = {
 
   async guardarAdminParametros(parametros, motivo) {
     return this.request('admin/parametros', 'PUT', { parametros, motivo });
+  },
+
+  async getAdminExperimentos() {
+    return this.request('admin/experimentos');
+  },
+
+  async getAdminExperimento(id) {
+    return this.request('admin/experimentos/' + encodeURIComponent(id));
+  },
+
+  async ejecutarAdminExperimento(id, payload = {}) {
+    return this.request('admin/experimentos/' + encodeURIComponent(id) + '/ejecutar', 'POST', payload);
+  },
+
+  exportarAdminExperimentoUrl(id, formato = 'resumen_csv') {
+    return this.apiUrl('admin/experimentos/' + encodeURIComponent(id) + '/exportar?formato=' + encodeURIComponent(formato));
   }
 };
