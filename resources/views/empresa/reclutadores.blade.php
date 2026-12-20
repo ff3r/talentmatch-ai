@@ -394,7 +394,7 @@
         try {
           const res = await ApiClient.invitarReclutador({ nombres: nombre, apellidos: document.getElementById('invApellidos').value.trim(), email });
           if (!res.success) throw new Error(res.message);
-          const enlace = new URL('../' + res.data.link_activacion, location.href).href;
+          const enlace = ApiClient.appUrl(res.data.link_activacion);
           cerrarInvitacion();
           await cargarLista();
           try {

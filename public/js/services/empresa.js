@@ -1,5 +1,5 @@
 (() => {
-  const page = location.pathname.split('/').pop().replace('.html', '');
+  const page = location.pathname.split('/').filter(Boolean).pop().replace('.html', '');
   const query = new URLSearchParams(location.search);
   const id = query.get('id');
   const $ = selector => document.querySelector(selector);
@@ -35,9 +35,9 @@
   const initials = name => String(name || '').trim().split(/\s+/).slice(0, 2).map(word => word.charAt(0)).join('').toUpperCase();
   const label = value => labels[value] || String(value || '').replaceAll('_', ' ');
   const badge = state => `<span class="tm-badge tm-badge--${({activa:'success', en_revision:'warning', pausada:'warning'})[state] || 'neutral'}">${esc(label(state))}</span>`;
-  const detailUrl = item => 'oferta-detalle.html?id=' + encodeURIComponent(item.id_oferta_laboral);
-  const editUrl = id => 'oferta-formulario.html?id=' + encodeURIComponent(id);
-  const recUrl = item => 'reclutador-detalle.html?id=' + encodeURIComponent(item.id_reclutador);
+  const detailUrl = item => ApiClient.appUrl('empresa/oferta-detalle?id=' + encodeURIComponent(item.id_oferta_laboral));
+  const editUrl = id => ApiClient.appUrl('empresa/oferta-formulario?id=' + encodeURIComponent(id));
+  const recUrl = item => ApiClient.appUrl('empresa/reclutador-detalle?id=' + encodeURIComponent(item.id_reclutador));
 
   function offerCard(item, extra = '') {
     return `<div class="tm-card tm-oferta-card">
