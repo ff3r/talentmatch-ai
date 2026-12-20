@@ -1,0 +1,103 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: talentmatch_app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      APP_DEBUG: ${APP_DEBUG:-true}
+      APP_URL: ${APP_URL:-http://localhost:8000}
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-talentmatch_u3}
+      DB_USERNAME: ${DB_USERNAME:-talentmatch}
+      DB_PASSWORD: ${DB_PASSWORD:-talentmatch_local}
+      QUEUE_CONNECTION: database
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_LLM_MODEL: ${GEMINI_LLM_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
+      GEMINI_FREE_TIER_DELAY_MS: ${GEMINI_FREE_TIER_DELAY_MS:-4500}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - talentmatch
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: talentmatch_nginx
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:80"
+    volumes:
+      - ./:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - talentmatch
+
+  mysql:
+    image: mysql:8.0
+    container_name: talentmatch_mysql
+    restart: unless-stopped
+    ports:
+      - "${DB_FORWARD_PORT:-3307}:3306"
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-talentmatch_u3}
+      MYSQL_USER: ${DB_USERNAME:-talentmatch}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-talentmatch_local}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_local}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    networks:
+      - talentmatch
+
+  queue-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: talentmatch_queue
+    restart: unless-stopped
+    working_dir: /var/www/html
+    command: ["php", "artisan", "queue:work", "database", "--sleep=3", "--tries=3", "--timeout=90"]
+    volumes:
+      - ./:/var/www/html
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-talentmatch_u3}
+      DB_USERNAME: ${DB_USERNAME:-talentmatch}
+      DB_PASSWORD: ${DB_PASSWORD:-talentmatch_local}
+      QUEUE_CONNECTION: database
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_LLM_MODEL: ${GEMINI_LLM_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
+      GEMINI_FREE_TIER_DELAY_MS: ${GEMINI_FREE_TIER_DELAY_MS:-4500}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      app:
+        condition: service_started
+    networks:
+      - talentmatch
+
+volumes:
+  mysql_data:
+
+networks:
+  talentmatch:
+    driver: bridge
