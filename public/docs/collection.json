@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "TalentMatch AI API v1",
-        "_postman_id": "ea4c1f54-ee5b-450e-af5d-912771de383e",
+        "_postman_id": "6bbc8557-de91-4dd5-91b9-0f647c300341",
         "description": "API REST de TalentMatch AI (Unidad III) sobre Laravel 11 MVC, Sanctum, extraccion real de CVs PDF y motor de matching con Gemini.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json",
         "version": "3.0.0"
@@ -63,7 +63,7 @@
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"success\":true,\"message\":\"Servicio operativo\",\"data\":{\"status\":\"ok\",\"app\":\"TalentMatch AI\",\"environment\":\"local\",\"laravel_version\":\"11.57.2\",\"php_version\":\"8.2.12\",\"database\":\"talentmatch_u3\",\"bd_conectada\":true,\"tablas_operativas\":38,\"estrategia_matching_default\":\"hybrid_llm\"},\"timestamp\":\"2026-12-20T20:42:25+00:00\"}",
+                            "body": "{\"success\":true,\"message\":\"Servicio operativo\",\"data\":{\"status\":\"ok\",\"app\":\"TalentMatch AI\",\"environment\":\"local\",\"laravel_version\":\"11.57.2\",\"php_version\":\"8.2.12\",\"database\":\"talentmatch_u3\",\"bd_conectada\":true,\"tablas_operativas\":38,\"estrategia_matching_default\":\"hybrid_llm\"},\"timestamp\":\"2026-12-22T17:29:19+00:00\"}",
                             "name": ""
                         }
                     ]
@@ -118,7 +118,7 @@
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"success\":true,\"message\":\"Operaci\\u00f3n exitosa\",\"data\":[{\"id_catalogo_item\":12,\"categoria\":\"tecnologia\",\"codigo\":\"FIG\",\"nombre\":\"Figma\",\"descripcion\":null},{\"id_catalogo_item\":9,\"categoria\":\"tecnologia\",\"codigo\":\"JS\",\"nombre\":\"JavaScript\",\"descripcion\":null},{\"id_catalogo_item\":18,\"categoria\":\"tecnologia\",\"codigo\":\"LAR\",\"nombre\":\"Laravel\",\"descripcion\":\"Framework backend PHP moderno\"},{\"id_catalogo_item\":8,\"categoria\":\"tecnologia\",\"codigo\":\"SQL\",\"nombre\":\"MySQL\",\"descripcion\":null},{\"id_catalogo_item\":7,\"categoria\":\"tecnologia\",\"codigo\":\"PHP\",\"nombre\":\"PHP\",\"descripcion\":null},{\"id_catalogo_item\":19,\"categoria\":\"tecnologia\",\"codigo\":\"PBI\",\"nombre\":\"Power BI\",\"descripcion\":\"Inteligencia de negocios y visualizacion de datos\"},{\"id_catalogo_item\":10,\"categoria\":\"tecnologia\",\"codigo\":\"PY\",\"nombre\":\"Python\",\"descripcion\":null},{\"id_catalogo_item\":11,\"categoria\":\"tecnologia\",\"codigo\":\"REA\",\"nombre\":\"React\",\"descripcion\":null}],\"timestamp\":\"2026-12-20T20:42:26+00:00\"}",
+                            "body": "{\"success\":true,\"message\":\"Operaci\\u00f3n exitosa\",\"data\":[{\"id_catalogo_item\":12,\"categoria\":\"tecnologia\",\"codigo\":\"FIG\",\"nombre\":\"Figma\",\"descripcion\":null},{\"id_catalogo_item\":9,\"categoria\":\"tecnologia\",\"codigo\":\"JS\",\"nombre\":\"JavaScript\",\"descripcion\":null},{\"id_catalogo_item\":18,\"categoria\":\"tecnologia\",\"codigo\":\"LAR\",\"nombre\":\"Laravel\",\"descripcion\":\"Framework backend PHP moderno\"},{\"id_catalogo_item\":8,\"categoria\":\"tecnologia\",\"codigo\":\"SQL\",\"nombre\":\"MySQL\",\"descripcion\":null},{\"id_catalogo_item\":7,\"categoria\":\"tecnologia\",\"codigo\":\"PHP\",\"nombre\":\"PHP\",\"descripcion\":null},{\"id_catalogo_item\":19,\"categoria\":\"tecnologia\",\"codigo\":\"PBI\",\"nombre\":\"Power BI\",\"descripcion\":\"Inteligencia de negocios y visualizacion de datos\"},{\"id_catalogo_item\":10,\"categoria\":\"tecnologia\",\"codigo\":\"PY\",\"nombre\":\"Python\",\"descripcion\":null},{\"id_catalogo_item\":11,\"categoria\":\"tecnologia\",\"codigo\":\"REA\",\"nombre\":\"React\",\"descripcion\":null}],\"timestamp\":\"2026-12-22T17:29:19+00:00\"}",
                             "name": ""
                         }
                     ]
@@ -166,7 +166,7 @@
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"success\":true,\"message\":\"Operaci\\u00f3n exitosa\",\"data\":{\"empresas_verificadas\":3,\"ofertas_activas\":15,\"postulantes_registrados\":38,\"evaluaciones_registradas\":25},\"timestamp\":\"2026-12-20T20:42:26+00:00\"}",
+                            "body": "{\"success\":true,\"message\":\"Operaci\\u00f3n exitosa\",\"data\":{\"empresas_verificadas\":3,\"ofertas_activas\":15,\"postulantes_registrados\":38,\"evaluaciones_registradas\":25},\"timestamp\":\"2026-12-22T17:29:19+00:00\"}",
                             "name": ""
                         }
                     ]
@@ -292,7 +292,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"email\":\"qkunze@example.com\",\"token\":\"opfuudtdsufvyvddqamni\",\"consultar\":false,\"numero_documento\":\"15627717$\\\/D\",\"password\":\"O[2UZ5ij-e\\\/dl4m{o,\"}"
+                            "raw": "{\"email\":\"qkunze@example.com\",\"token\":\"opfuudtdsufvyvddqamni\",\"consultar\":true,\"numero_documento\":\"15627717$\\\/D\",\"password\":\"O[2UZ5ij-e\\\/dl4m{o,\"}"
                         },
                         "description": "",
                         "auth": {
@@ -582,7 +582,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"titulo_puesto\":\"vmqeopfuudtdsufvyvddq\",\"descripcion\":\"amniihfqcoynlazghdtqt\",\"funciones\":\"qxbajwbpilpmufinllwlo\",\"ubicacion\":\"auydlsmsjuryvojcybzvr\",\"beneficios\":\"byickznkygloigmkwxphl\",\"modalidad\":\"Hibrido\",\"moneda_salario\":\"EOP$\\\/D\",\"fecha_vencimiento\":\"fuudtdsufvyvddqa\",\"anos_experiencia_minima\":45,\"anos_experiencia_maxima\":46,\"salario_minimo\":\"27.71$\\\/D\",\"salario_maximo\":\"27.71$\\\/D\",\"salario_visible\":\"1\",\"estado\":\"pausada\",\"asignacion\":{\"id_reclutador\":66,\"agregar\":true},\"requisitos\":[{\"id_catalogo_item\":\"consequatur\",\"obligatorio\":\"1\",\"nivel_requerido\":\"mqeopfuudtdsufvyvddqa\"}]}"
+                            "raw": "{\"titulo_puesto\":\"vmqeopfuudtdsufvyvddq\",\"descripcion\":\"amniihfqcoynlazghdtqt\",\"funciones\":\"qxbajwbpilpmufinllwlo\",\"ubicacion\":\"auydlsmsjuryvojcybzvr\",\"beneficios\":\"byickznkygloigmkwxphl\",\"modalidad\":\"Remoto\",\"moneda_salario\":\"EOP$\\\/D\",\"fecha_vencimiento\":\"fuudtdsufvyvddqa\",\"anos_experiencia_minima\":45,\"anos_experiencia_maxima\":46,\"salario_minimo\":\"27.71$\\\/D\",\"salario_maximo\":\"27.71$\\\/D\",\"salario_visible\":\"0\",\"estado\":\"cerrada\",\"asignacion\":{\"id_reclutador\":66,\"agregar\":false},\"requisitos\":[{\"id_catalogo_item\":\"consequatur\",\"obligatorio\":\"1\",\"nivel_requerido\":\"mqeopfuudtdsufvyvddqa\"}]}"
                         },
                         "description": ""
                     },
@@ -651,7 +651,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"titulo_puesto\":\"vmqeopfuudtdsufvyvddq\",\"descripcion\":\"amniihfqcoynlazghdtqt\",\"funciones\":\"qxbajwbpilpmufinllwlo\",\"ubicacion\":\"auydlsmsjuryvojcybzvr\",\"beneficios\":\"byickznkygloigmkwxphl\",\"modalidad\":\"Hibrido\",\"moneda_salario\":\"EOP$\\\/D\",\"fecha_vencimiento\":\"fuudtdsufvyvddqa\",\"anos_experiencia_minima\":45,\"anos_experiencia_maxima\":46,\"salario_minimo\":\"27.71$\\\/D\",\"salario_maximo\":\"27.71$\\\/D\",\"salario_visible\":\"true\",\"estado\":\"cerrada\",\"asignacion\":{\"id_reclutador\":66,\"agregar\":true},\"requisitos\":[{\"id_catalogo_item\":\"consequatur\",\"obligatorio\":\"0\",\"nivel_requerido\":\"mqeopfuudtdsufvyvddqa\"}]}"
+                            "raw": "{\"titulo_puesto\":\"vmqeopfuudtdsufvyvddq\",\"descripcion\":\"amniihfqcoynlazghdtqt\",\"funciones\":\"qxbajwbpilpmufinllwlo\",\"ubicacion\":\"auydlsmsjuryvojcybzvr\",\"beneficios\":\"byickznkygloigmkwxphl\",\"modalidad\":\"Hibrido\",\"moneda_salario\":\"EOP$\\\/D\",\"fecha_vencimiento\":\"fuudtdsufvyvddqa\",\"anos_experiencia_minima\":45,\"anos_experiencia_maxima\":46,\"salario_minimo\":\"27.71$\\\/D\",\"salario_maximo\":\"27.71$\\\/D\",\"salario_visible\":\"1\",\"estado\":\"activa\",\"asignacion\":{\"id_reclutador\":66,\"agregar\":true},\"requisitos\":[{\"id_catalogo_item\":\"consequatur\",\"obligatorio\":\"false\",\"nivel_requerido\":\"mqeopfuudtdsufvyvddqa\"}]}"
                         },
                         "description": ""
                     },
@@ -687,7 +687,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"titulo_puesto\":\"vmqeopfuudtdsufvyvddq\",\"descripcion\":\"amniihfqcoynlazghdtqt\",\"funciones\":\"qxbajwbpilpmufinllwlo\",\"ubicacion\":\"auydlsmsjuryvojcybzvr\",\"beneficios\":\"byickznkygloigmkwxphl\",\"modalidad\":\"Presencial\",\"moneda_salario\":\"EOP$\\\/D\",\"fecha_vencimiento\":\"fuudtdsufvyvddqa\",\"anos_experiencia_minima\":45,\"anos_experiencia_maxima\":46,\"salario_minimo\":\"27.71$\\\/D\",\"salario_maximo\":\"27.71$\\\/D\",\"salario_visible\":\"0\",\"estado\":\"activa\",\"asignacion\":{\"id_reclutador\":66,\"agregar\":true},\"requisitos\":[{\"id_catalogo_item\":\"consequatur\",\"obligatorio\":\"true\",\"nivel_requerido\":\"mqeopfuudtdsufvyvddqa\"}]}"
+                            "raw": "{\"titulo_puesto\":\"vmqeopfuudtdsufvyvddq\",\"descripcion\":\"amniihfqcoynlazghdtqt\",\"funciones\":\"qxbajwbpilpmufinllwlo\",\"ubicacion\":\"auydlsmsjuryvojcybzvr\",\"beneficios\":\"byickznkygloigmkwxphl\",\"modalidad\":\"Hibrido\",\"moneda_salario\":\"EOP$\\\/D\",\"fecha_vencimiento\":\"fuudtdsufvyvddqa\",\"anos_experiencia_minima\":45,\"anos_experiencia_maxima\":46,\"salario_minimo\":\"27.71$\\\/D\",\"salario_maximo\":\"27.71$\\\/D\",\"salario_visible\":\"false\",\"estado\":\"pausada\",\"asignacion\":{\"id_reclutador\":66,\"agregar\":false},\"requisitos\":[{\"id_catalogo_item\":\"consequatur\",\"obligatorio\":\"0\",\"nivel_requerido\":\"mqeopfuudtdsufvyvddqa\"}]}"
                         },
                         "description": ""
                     },
@@ -1466,7 +1466,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"id_postulacion\":73,\"estado\":\"entrevista\",\"nota\":\"mqeopfuudtdsufvyvddqa\",\"visible_postulante\":true}"
+                            "raw": "{\"id_postulacion\":73,\"estado\":\"enviada\",\"nota\":\"mqeopfuudtdsufvyvddqa\",\"visible_postulante\":false}"
                         },
                         "description": ""
                     },
@@ -1681,7 +1681,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"id_oferta_laboral\":73,\"id_postulante\":45,\"ambito\":\"postulados\",\"estrategia\":\"hybrid_llm\"}"
+                            "raw": "{\"id_oferta_laboral\":73,\"id_postulante\":45,\"ambito\":\"talentos\",\"estrategia\":\"baseline_keywords\"}"
                         },
                         "description": ""
                     },
@@ -1765,7 +1765,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"id_empresa\":73,\"estado_verificacion\":\"pendiente\",\"observacion_verificacion\":\"mqeopfuudtdsufvyvddqa\",\"suspendida\":true,\"motivo\":\"mniihfqcoynlazghdtqtq\"}"
+                            "raw": "{\"id_empresa\":73,\"estado_verificacion\":\"verificada\",\"observacion_verificacion\":\"mqeopfuudtdsufvyvddqa\",\"suspendida\":false,\"motivo\":\"mniihfqcoynlazghdtqtq\"}"
                         },
                         "description": ""
                     },
@@ -1818,7 +1818,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"id_usuario\":73,\"estado\":\"activo\",\"motivo\":\"mqeopfuudtdsufvyvddqa\"}"
+                            "raw": "{\"id_usuario\":73,\"estado\":\"inactivo\",\"motivo\":\"mqeopfuudtdsufvyvddqa\"}"
                         },
                         "description": ""
                     },
@@ -1871,7 +1871,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"categoria\":\"certificacion\",\"codigo\":\"vmqeopfuudtdsufvyvddq\",\"nombre\":\"amniihfqcoynlazghdtqt\",\"descripcion\":\"qxbajwbpilpmufinllwlo\",\"origen\":\"sistema\",\"estado\":\"activo\"}"
+                            "raw": "{\"categoria\":\"idioma\",\"codigo\":\"vmqeopfuudtdsufvyvddq\",\"nombre\":\"amniihfqcoynlazghdtqt\",\"descripcion\":\"qxbajwbpilpmufinllwlo\",\"origen\":\"usuario\",\"estado\":\"pendiente_revision\"}"
                         },
                         "description": ""
                     },
@@ -1899,7 +1899,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"accion\":\"toggle\",\"id_catalogo_item\":73,\"id_origen\":45,\"id_destino\":56,\"codigo\":\"eopfuudtdsufvyvddqamn\",\"nombre\":\"iihfqcoynlazghdtqtqxb\",\"descripcion\":\"ajwbpilpmufinllwloauy\",\"estado\":\"activo\"}"
+                            "raw": "{\"accion\":\"toggle\",\"id_catalogo_item\":73,\"id_origen\":45,\"id_destino\":56,\"codigo\":\"eopfuudtdsufvyvddqamn\",\"nombre\":\"iihfqcoynlazghdtqtqxb\",\"descripcion\":\"ajwbpilpmufinllwloauy\",\"estado\":\"inactivo\"}"
                         },
                         "description": ""
                     },
@@ -2077,7 +2077,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"id_oferta_laboral\":73,\"enfoques\":[\"semantic_embeddings\"],\"delay_ms\":13,\"resume\":true,\"no_cache\":false}"
+                            "raw": "{\"id_oferta_laboral\":73,\"enfoques\":[\"semantic_embeddings\"],\"delay_ms\":13,\"resume\":false,\"no_cache\":true}"
                         },
                         "description": ""
                     },

@@ -141,7 +141,8 @@
 
 .tm-navbar__title {
   font-family: var(--font-family-heading);
-  font-size: 2.5rem;
+  font-size: clamp(1.35rem, 2.1vw, 2.25rem);
+  line-height: 1.15;
   font-weight: var(--font-weight-bold);
   color: var(--color-neutral-900);
   text-transform: uppercase;
@@ -153,6 +154,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .tm-navbar__user {
@@ -165,6 +168,7 @@
   font-size: var(--text-body-sm);
   font-weight: var(--font-weight-medium);
   color: var(--color-neutral-700);
+  white-space: nowrap;
 }
 
 /* ============================================
@@ -361,10 +365,16 @@
 
 select.tm-form__input {
   cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B6B8D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right var(--space-3) center;
+  background-size: 16px 16px;
   padding-right: var(--space-10);
 }
 

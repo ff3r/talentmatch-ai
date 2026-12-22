@@ -12,14 +12,14 @@ return [
     'description' => 'API REST de TalentMatch AI (Unidad III) sobre Laravel 11 MVC, Sanctum, extraccion real de CVs PDF y motor de matching con Gemini.',
 
     'intro_text' => <<<'INTRO'
-            Documentacion tecnica de los endpoints `/api/v1/*` de TalentMatch AI.
+Documentacion tecnica de los endpoints `/api/v1/*` de TalentMatch AI.
 
-            La API soporta autenticacion dual mediante **Laravel Sanctum**:
-            - **Navegador (stateful):** cookie de sesion `HttpOnly` + cabecera `X-CSRF-TOKEN` (o `X-XSRF-TOKEN`) tras iniciar sesion en `POST /api/v1/auth/login`.
-            - **Clientes REST / Postman:** cabecera `Authorization: Bearer {token}` emitida al enviar `"issue_token": true` en el login.
+La API soporta autenticacion dual mediante **Laravel Sanctum**:
+- **Navegador (stateful):** cookie de sesion `HttpOnly` + cabecera `X-CSRF-TOKEN` (o `X-XSRF-TOKEN`) tras iniciar sesion en `POST /api/v1/auth/login`.
+- **Clientes REST / Postman:** cabecera `Authorization: Bearer {token}` emitida al enviar `"issue_token": true` en el login.
 
-            <aside>Las respuestas siguen un formato JSON uniforme con las claves `success`, `message`, `data` y `timestamp`. Las evaluaciones de IA actuan como apoyo a la decision humana y nunca ocultan requisitos obligatorios faltantes.</aside>
-        INTRO,
+<aside>Las respuestas siguen un formato JSON uniforme con las claves `success`, `message`, `data` y `timestamp`. Las evaluaciones de IA actuan como apoyo a la decision humana y nunca ocultan requisitos obligatorios faltantes.</aside>
+INTRO,
 
     'base_url' => config('app.url'),
 

@@ -127,7 +127,7 @@
             <h2 class="tm-text-h2">Gestión de Ofertas</h2>
             <div style="display: flex; gap: var(--space-4); flex-wrap: wrap;">
               <input type="text" class="tm-form__input" id="buscarOferta" aria-label="Buscar oferta" placeholder="Buscar oferta..." style="width: 250px;">
-              <select id="filtroOferta" aria-label="Estado de oferta" class="tm-form__input" style="width: 180px;">
+              <select id="filtroOferta" aria-label="Estado de oferta" class="tm-form__input" style="min-width: 210px; width: auto;">
                 <option value="">Todas las ofertas</option>
               </select>
               <button class="tm-btn tm-btn--primary" onclick="window.location.href='{{ url('/empresa/oferta-formulario') }}'">

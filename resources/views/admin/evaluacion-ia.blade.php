@@ -325,7 +325,7 @@
               <h3 class="tm-chart-card__title">Desglose por Oferta y Caso PDF</h3>
               <p class="tm-chart-card__subtitle">Compara los puntajes obtenidos por cada enfoque e inspecciona la traza técnica IA de cada candidato.</p>
             </div>
-            <select id="filtroEscenario" class="tm-form__input" style="width: 220px;" onchange="renderizarCasos()">
+            <select id="filtroEscenario" class="tm-form__input" style="min-width: 240px; width: auto;" onchange="renderizarCasos()">
               <option value="">Todos los escenarios</option>
               <option value="match_ideal">match_ideal</option>
               <option value="sinonimo_semantico">sinonimo_semantico</option>

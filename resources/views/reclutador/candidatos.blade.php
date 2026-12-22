@@ -126,8 +126,17 @@
                 <option value="70">Desde 70%</option>
               </select>
             </div>
-            <label class="tm-form__group">Oferta asignada<select id="ofertaSelect" class="tm-form__input" required></select></label>
-            <label class="tm-form__group">Candidatos<select id="ambito" class="tm-form__input"><option value="talentos">Base de talentos</option><option value="postulados">Postulados a esta oferta</option></select></label>
+            <div class="tm-form__group" style="flex: 2; min-width: 280px; margin: 0;">
+              <label class="tm-form__label" for="ofertaSelect">Oferta asignada</label>
+              <select id="ofertaSelect" class="tm-form__input" required></select>
+            </div>
+            <div class="tm-form__group" style="flex: 1; min-width: 170px; margin: 0;">
+              <label class="tm-form__label" for="ambito">Candidatos</label>
+              <select id="ambito" class="tm-form__input">
+                <option value="talentos">Base de talentos</option>
+                <option value="postulados">Postulados a esta oferta</option>
+              </select>
+            </div>
             <button type="submit" class="tm-btn tm-btn--primary" style="height: 48px;">
               Filtrar
             </button>
