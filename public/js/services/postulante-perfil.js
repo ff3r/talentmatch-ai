@@ -63,9 +63,17 @@
     text('.tm-perfil__avatar', initials(current.nombre_completo || current.email));
     text('.tm-perfil__headline', current.titular_profesional || 'Añade tu titular profesional');
     text('#perfilUbicacion', [current.ciudad, current.pais].filter(Boolean).join(', '));
-    text('#perfilExperiencia', current.anos_experiencia + ' años de experiencia');
+    const anos = Number(current.anos_experiencia || 0);
+    const anosTexto = Number.isInteger(anos) ? String(anos) : anos.toFixed(1);
+    text('#perfilExperiencia', anosTexto + ' años de experiencia');
     text('#perfilCv', cv() ? 'CV vigente' : 'Sin CV disponible');
-    text('#perfilEstado', current.disponibilidad ? 'Disponibilidad registrada' : 'Disponibilidad pendiente');
+    const estadoBadge = $('#perfilEstado');
+    if (estadoBadge) {
+      const hasDisp = Boolean(current.disponibilidad);
+      estadoBadge.textContent = hasDisp ? 'Disponibilidad registrada' : 'Disponibilidad pendiente';
+      estadoBadge.classList.toggle('tm-badge--success', hasDisp);
+      estadoBadge.classList.toggle('tm-badge--warning', !hasDisp);
+    }
     text('#cvNameDisplay', cv()?.nombre_archivo || 'Sin CV actual disponible');
     const extractionLabel = {
       procesado: 'PDF procesado y listo para análisis IA',
@@ -84,10 +92,25 @@
     } else {
       text('#cvInfo', 'Sube un PDF para postular.');
     }
-    $('#cvVersiones').innerHTML = current.curriculos.map(item => `<div class="tm-form__group">
-      <span>${esc(item.nombre_archivo)} · ${esc(fecha(item.fecha_carga))} · ${item.disponible ? (item.es_actual ? 'Actual' : 'Anterior') : 'Archivo no disponible'} ${item.disponible ? extractionBadge(item) : ''}</span>
-      ${item.disponible ? `<a class="tm-btn tm-btn--secondary tm-btn--sm" href="${esc(ApiClient.cvUrl(item.id_curriculum))}">Descargar CV</a>` : ''}
-    </div>`).join('');
+    const anteriores = current.curriculos.filter(item => !item.es_actual);
+    const cvActualHtml = cv()
+      ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;">
+          <span style="font-size:0.85rem;color:var(--color-neutral-600);">Versión vigente guardada en servidor.</span>
+          <a class="tm-btn tm-btn--secondary tm-btn--sm" style="width:auto;flex-shrink:0;" href="${esc(ApiClient.cvUrl(cv().id_curriculum))}">Descargar CV actual</a>
+        </div>`
+      : '';
+    const historialHtml = anteriores.length
+      ? `<details style="margin-top:12px;border-top:1px solid var(--color-neutral-200);padding-top:10px;">
+          <summary style="cursor:pointer;font-size:0.85rem;font-weight:600;color:var(--color-neutral-600);">Ver versiones anteriores (${anteriores.length})</summary>
+          <div style="margin-top:8px;">
+            ${anteriores.map(item => `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--color-neutral-100);">
+              <span style="font-size:0.85rem;color:var(--color-neutral-700);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">${esc(item.nombre_archivo)} · ${esc(fecha(item.fecha_carga))} · ${item.disponible ? extractionBadge(item) : 'Archivo no disponible'}</span>
+              ${item.disponible ? `<a class="tm-btn tm-btn--ghost tm-btn--sm" style="width:auto;flex-shrink:0;" href="${esc(ApiClient.cvUrl(item.id_curriculum))}">Descargar</a>` : ''}
+            </div>`).join('')}
+          </div>
+        </details>`
+      : '';
+    $('#cvVersiones').innerHTML = cvActualHtml + historialHtml;
     for (const [section, cfg] of Object.entries(details)) {
       $('#' + cfg.target).innerHTML = current[section].map(row => {
         const detail = row.fecha_inicio ? fecha(row.fecha_inicio) + ' – ' + (row.fecha_fin ? fecha(row.fecha_fin) : 'Actualidad') :
@@ -275,14 +298,37 @@
     }, true);
     form.addEventListener('submit', event => {
       event.preventDefault();
+      const saveStatus = $('#perfilSaveStatus');
+      const showStatus = (msg, ok) => {
+        if (!saveStatus) return;
+        saveStatus.textContent = msg;
+        saveStatus.style.display = 'inline-block';
+        saveStatus.style.background = ok ? '#dcfce7' : '#fee2e2';
+        saveStatus.style.color = ok ? '#166534' : '#991b1b';
+        saveStatus.style.border = ok ? '1px solid #86efac' : '1px solid #fca5a5';
+        clearTimeout(saveStatus._timer);
+        saveStatus._timer = setTimeout(() => { saveStatus.style.display = 'none'; }, 6000);
+      };
       action(async () => {
-        const values = Object.fromEntries(new FormData(form));
-        delete values.email;
-        delete values.inputCertAnio;
-        current = await data(ApiClient.postulanteSave('perfil', 'PUT', values));
-        render();
-        text('.tm-navbar__username', current.nombre_completo);
-        notice('Perfil actualizado.');
+        try {
+          const values = Object.fromEntries(new FormData(form));
+          delete values.email;
+          delete values.inputCertAnio;
+          current = await data(ApiClient.postulanteSave('perfil', 'PUT', values));
+          render();
+          text('.tm-navbar__username', current.nombre_completo);
+          const toast = $('#perfilToast');
+          if (toast) {
+            toast.style.display = 'flex';
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => { toast.style.display = 'none'; }, 5000);
+          }
+          showStatus('Cambios guardados correctamente.', true);
+          notice('Perfil actualizado correctamente.');
+        } catch (err) {
+          showStatus(err.message || 'No se pudieron guardar los cambios.', false);
+          throw err;
+        }
       }, event.submitter);
     });
     connectModal('formNuevaExperiencia', 'modalExperiencia', () => save('experiencia', {

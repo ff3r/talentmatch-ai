@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
   <link rel="stylesheet" href="{{ asset('css/components.css') }}">
   <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/pages/postulante.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/pages/postulante.css') }}?v={{ filemtime(public_path('css/pages/postulante.css')) }}">
 </head>
 <body class="tm-postulante-page">
   <div class="tm-dashboard-layout">
@@ -492,7 +492,8 @@
           </div>
 
           <!-- Acciones de Formulario (Siempre visibles abajo) -->
-          <div class="tm-perfil__actions">
+          <div class="tm-perfil__actions" style="flex-wrap: wrap; align-items: center;">
+            <span id="perfilSaveStatus" role="status" aria-live="polite" style="display:none;margin-right:auto;padding:8px 14px;border-radius:8px;font-size:0.9rem;font-weight:700;"></span>
             <a href="{{ url('/postulante/dashboard') }}" class="tm-btn tm-btn--ghost">Cancelar</a>
             <button type="submit" class="tm-btn tm-btn--primary" id="btnGuardarPerfil" style="padding: 12px 28px; font-size: 1rem;">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
@@ -617,7 +618,7 @@
   </div>
 
 
-  <script src="{{ asset('js/services/postulante.js') }}" defer></script>
-  <script src="{{ asset('js/services/postulante-perfil.js') }}" defer></script>
+  <script src="{{ asset('js/services/postulante.js') }}?v={{ filemtime(public_path('js/services/postulante.js')) }}" defer></script>
+  <script src="{{ asset('js/services/postulante-perfil.js') }}?v={{ filemtime(public_path('js/services/postulante-perfil.js')) }}" defer></script>
 </body>
 </html>

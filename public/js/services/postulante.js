@@ -31,8 +31,18 @@ const PostulanteUI = (() => {
   }
 
   function notice(message, target = $('#postulanteAviso')) {
+    if (!target) return;
     target.textContent = message;
     target.hidden = !message;
+    if (target.id === 'postulanteAviso') {
+      const isError = /error|revisa|ingresa|selecciona|necesitas|inválid|no se pudo|venció|permiso/i.test(message || '');
+      target.classList.toggle('is-error', isError && Boolean(message));
+      target.classList.toggle('is-success', !isError && Boolean(message));
+      if (message) {
+        clearTimeout(notice._timer);
+        notice._timer = setTimeout(() => { target.hidden = true; }, 5000);
+      }
+    }
   }
 
   async function action(task, button = null, target) {

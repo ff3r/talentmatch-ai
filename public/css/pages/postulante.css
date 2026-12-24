@@ -337,6 +337,32 @@
   box-shadow: 0 0 0 4px var(--color-primary-100);
 }
 
+/* aviso flotante visible aunque el usuario este al final del formulario */
+#postulanteAviso {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  max-width: min(420px, calc(100vw - 48px));
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+#postulanteAviso.is-success {
+  background: #15803d;
+  color: #ffffff;
+}
+
+#postulanteAviso.is-error {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
 .tm-form__input:disabled {
   background-color: var(--color-neutral-100);
   color: var(--color-neutral-500);
